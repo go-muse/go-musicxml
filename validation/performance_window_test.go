@@ -171,7 +171,7 @@ func TestPerformanceRecordArrayChargeIsExact(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	if got, want := p.charged, int64(cap(p.records))*512; got != want {
+	if got, want := p.charged, performanceArrayBytes[performanceWindowRecord](cap(p.records)); got != want {
 		t.Fatalf("record array charged %d, want %d", got, want)
 	}
 	owned := int64(0)

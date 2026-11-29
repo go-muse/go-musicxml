@@ -72,6 +72,22 @@ func allocationSlack(n int64) int64 {
 	return n + n/4 + 24
 }
 
+// heapArrayBytes is the heap of one allocation of n bytes, for storage whose
+// charge is released when it is dropped and so must not exceed what dropping
+// it frees. A large object takes whole 8 KiB pages; a small one its size
+// class, which the runtime keeps within an eighth of the request plus a few
+// bytes. allocationSlack overestimates a large array by a quarter.
+func heapArrayBytes(n int64) int64 {
+	const page, small = 8 << 10, 32 << 10
+	switch {
+	case n <= 0:
+		return 0
+	case n <= small:
+		return min(n+n/8+16, small)
+	}
+	return (n + page - 1) / page * page
+}
+
 // ownedStringBytes is the heap of a copied string.
 func ownedStringBytes(s string) int64 { return allocationSlack(int64(len(s))) }
 
