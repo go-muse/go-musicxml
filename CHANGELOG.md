@@ -7,6 +7,22 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-11-29
+
+The library is unchanged from 0.2.0, whose changes are listed below. The
+v0.2.0 tag exists, but its release checks did not complete and no GitHub
+release was published for it.
+
+### Fixed
+
+- **Release workflow.** Run whole on each platform, the checks exceeded
+  `go test`'s ten-minute package limit on macOS and the 25-minute job limit on
+  Windows, and on the newest Ubuntu image the external XSD oracle tests met a
+  libxml2 they are not calibrated against. The release now runs every check
+  stage on Linux (`ubuntu-24.04`), macOS and Windows in separate jobs: the
+  tests in two shards and the race detector in five, and publishes only when
+  all of them succeed.
+
 ## [0.2.0] - 2026-11-29
 
 ### Breaking changes
@@ -1261,7 +1277,8 @@ The option types `DictionaryAssessmentOptions`,
 - The MXL fuzz target includes the realistic compressed corpus fixture and
   accepts inputs up to 64 KiB.
 
-[Unreleased]: https://github.com/go-muse/musicxml/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/go-muse/musicxml/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/go-muse/musicxml/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/go-muse/musicxml/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/go-muse/musicxml/releases/tag/v0.1.0
 
