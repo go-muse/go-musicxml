@@ -516,47 +516,86 @@ func TestRaceShardingLeavesLocalStagesAndReleaseUnchanged(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !raceReleaseRetainsFullChecks(string(release)) {
-		t.Fatal("release must retain the full unsharded check sequence")
+	// The release still runs every local stage, now split into jobs; see
+	// release_workflow_test.go.
+	if problems := releaseWorkflowProblems(t, string(release)); len(problems) != 0 {
+		t.Fatalf("release does not run every local stage: %q", problems)
 	}
 }
 
-func raceReleaseRetainsFullChecks(release string) bool {
-	// Git may check YAML out with CRLF on Windows. Only normalize that pair;
-	// keep command changes and other whitespace significant.
-	release = strings.ReplaceAll(release, "\r\n", "\n")
-	return !strings.Contains(release, "RACE_SHARD") && strings.Contains(release, "          bash scripts/check-all.sh\n")
-}
-
-func TestRaceReleaseWorkflowLineEndingGuard(t *testing.T) {
-	raw, err := os.ReadFile(".github/workflows/release.yml")
+// The release splits the root package's race run in four parts: root-1 to
+// root-3 select a range with -run, root-4 skips all three. Each root test,
+// example and fuzz seed of the real package runs in exactly one part, and no
+// part is nearly empty.
+func TestRaceRootPartsPartitionTheRootPackage(t *testing.T) {
+	const root = "example.org/musicxml"
+	f := newRaceShardFixture(t)
+	var selections []string
+	for _, shard := range []string{"root-1", "root-2", "root-3", "root-4"} {
+		status, calls, output := f.run(t, &shard, root+"\n", root+"\n"+root+"/validation\n", 0, 0, 0)
+		if status != 0 || len(calls) != 3 || !reflect.DeepEqual(calls[:2], [][]string{{"list", "-race", "."}, {"list", "-race", "./..."}}) {
+			t.Fatalf("%s: status=%d calls=%q output=%s", shard, status, calls, output)
+		}
+		test := calls[2]
+		if len(test) != 6 || !reflect.DeepEqual(test[:4], []string{"test", "-race", "-count=1", "-timeout=15m"}) || test[5] != root {
+			t.Fatalf("%s: test argv %q", shard, test)
+		}
+		selections = append(selections, test[4])
+	}
+	var parts []*regexp.Regexp
+	for i, selection := range selections[:3] {
+		pattern, found := strings.CutPrefix(selection, "-run=")
+		if !found || pattern == "" || strings.Contains(pattern, "/") {
+			t.Fatalf("root-%d selects %q", i+1, selection)
+		}
+		parts = append(parts, regexp.MustCompile(pattern))
+	}
+	skipped, found := strings.CutPrefix(selections[3], "-skip=")
+	want := parts[0].String() + "|" + parts[1].String() + "|" + parts[2].String()
+	if !found || skipped != want {
+		t.Fatalf("root-4 skips %q, want the three ranges %q", selections[3], want)
+	}
+	names, err := filepath.Glob("*_test.go")
 	if err != nil {
 		t.Fatal(err)
 	}
-	lf := strings.ReplaceAll(string(raw), "\r\n", "\n")
-	const command = "          bash scripts/check-all.sh\n"
-	if strings.Count(lf, command) != 1 {
-		t.Fatal("expected exactly one unchanged full-check command in release fixture")
-	}
-	for _, tc := range []struct {
-		name, workflow string
-		want           bool
-	}{
-		{"unchanged", lf, true},
-		{"named stage instead of full sequence", strings.Replace(lf, command, "          bash scripts/check-all.sh race\n", 1), false},
-		{"different command", strings.Replace(lf, command, "          bash scripts/check-fast.sh\n", 1), false},
-		{"missing command", strings.Replace(lf, command, "", 1), false},
-		{"shard enabled", "env:\n  RACE_SHARD: root\n" + lf, false},
-		{"embedded carriage return", strings.Replace(lf, command, "          bash scripts/check-\rall.sh\n", 1), false},
-		{"lone carriage returns", strings.ReplaceAll(lf, "\n", "\r"), false},
-	} {
-		for _, ending := range []struct{ name, newline string }{{"LF", "\n"}, {"CRLF", "\r\n"}} {
-			t.Run(tc.name+"/"+ending.name, func(t *testing.T) {
-				workflow := strings.ReplaceAll(tc.workflow, "\n", ending.newline)
-				if got := raceReleaseRetainsFullChecks(workflow); got != tc.want {
-					t.Fatalf("release full-check guard = %t, want %t", got, tc.want)
+	declaration := regexp.MustCompile(`(?m)^func ((?:Test|Example|Fuzz)\w*)\(`)
+	counts := make([]int, 4)
+	for _, name := range names {
+		source, err := os.ReadFile(name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, match := range declaration.FindAllSubmatch(source, -1) {
+			in := []int{}
+			for i, part := range parts {
+				if part.Match(match[1]) {
+					in = append(in, i)
 				}
-			})
+			}
+			switch len(in) {
+			case 0:
+				counts[3]++
+			case 1:
+				counts[in[0]]++
+			default:
+				t.Fatalf("%s is in parts %v", match[1], in)
+			}
+		}
+	}
+	for i, n := range counts {
+		if n < 100 {
+			t.Fatalf("root-%d has %d tests: %v", i+1, n, counts)
+		}
+	}
+}
+
+func TestRaceRootPartsRejectOtherValues(t *testing.T) {
+	f := newRaceShardFixture(t)
+	for _, shard := range []string{"root-0", "root-5", "root-", "root-1 ", "root1", "packages-1"} {
+		status, calls, output := f.run(t, &shard, "example/root\n", "example/root\nexample/pkg\n", 0, 0, 0)
+		if status != 2 || len(calls) != 0 {
+			t.Errorf("shard %q: status=%d calls=%q output=%s", shard, status, calls, output)
 		}
 	}
 }
