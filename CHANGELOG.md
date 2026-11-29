@@ -7,8 +7,16 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-29
+
 ### Breaking changes
 
+- **The module path is `github.com/go-muse/musicxml`.** It was
+  `github.com/go-muse/go-musicxml`; the package name, `musicxml`, is
+  unchanged. Replace the import paths (`github.com/go-muse/go-musicxml` and
+  its `validation` and `validation/inventory` subpackages) with the new path.
+  `v0.1.0` stays available under the old path; later versions are published
+  under the new one only.
 - **Children before a content-model error keep their declarations.** When an
   element's children do not match its content model, every child before the
   first one the model rejects is now bound to the declaration that the
@@ -1253,7 +1261,8 @@ The option types `DictionaryAssessmentOptions`,
 - The MXL fuzz target includes the realistic compressed corpus fixture and
   accepts inputs up to 64 KiB.
 
-[Unreleased]: https://github.com/go-muse/musicxml/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/go-muse/musicxml/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/go-muse/musicxml/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/go-muse/musicxml/releases/tag/v0.1.0
 
 [bundled-data-notices]: THIRD_PARTY_NOTICES.md#embedded-copies-of-the-pinned-dictionary-data
