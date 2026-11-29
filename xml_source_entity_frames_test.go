@@ -12,7 +12,7 @@ import (
 	"unicode/utf16"
 	"unsafe"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 func TestSourceEntityFrameAdmissionAndWork(t *testing.T) {

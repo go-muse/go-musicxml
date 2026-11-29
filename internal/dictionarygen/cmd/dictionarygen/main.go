@@ -6,7 +6,7 @@ import (
 	"flag"
 	"log"
 
-	"github.com/go-muse/go-musicxml/internal/dictionarygen"
+	"github.com/go-muse/musicxml/internal/dictionarygen"
 )
 
 func main() {

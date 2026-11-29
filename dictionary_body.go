@@ -6,7 +6,7 @@ import (
 	"io"
 	"math"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // dictionaryLimitedBody preserves the transferred stream's single close while

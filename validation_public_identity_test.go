@@ -4,12 +4,12 @@ import (
 	"reflect"
 	"testing"
 
-	musicxml "github.com/go-muse/go-musicxml"
+	musicxml "github.com/go-muse/musicxml"
 )
 
 func TestValidationIssueKeepsPublicNamedIdentity(t *testing.T) {
 	typ := reflect.TypeOf(musicxml.ValidationIssue{})
-	if typ.PkgPath() != "github.com/go-muse/go-musicxml" || typ.Name() != "ValidationIssue" {
+	if typ.PkgPath() != "github.com/go-muse/musicxml" || typ.Name() != "ValidationIssue" {
 		t.Fatalf("public named type moved: %v (%s)", typ, typ.PkgPath())
 	}
 	issue := musicxml.ValidationIssue{Path: "/score", Constraint: "required", Message: "missing"}

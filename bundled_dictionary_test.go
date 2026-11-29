@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	musicxml "github.com/go-muse/go-musicxml"
-	"github.com/go-muse/go-musicxml/validation"
+	musicxml "github.com/go-muse/musicxml"
+	"github.com/go-muse/musicxml/validation"
 )
 
 var bundledManifestIDs = []validation.DictionaryManifestID{

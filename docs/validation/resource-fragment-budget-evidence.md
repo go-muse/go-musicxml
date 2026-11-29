@@ -162,7 +162,7 @@ less refuses at the same point). They characterize this generated family, not
 all MusicXML documents of the same byte size, number of measures or number of
 nodes.
 
-The [reviewer's comparison](https://github.com/go-muse/go-musicxml/pull/41#discussion_r4293498146)
+The [reviewer's comparison](https://github.com/go-muse/musicxml/pull/41#discussion_r4293498146)
 reported an earlier boundary of 494 measures (about 66 KB), the corrected
 500-measure case at 62.9 MB of the 67.1 MB allowance, and comparison capacities of
 about 114 KB for standalone `ProfileSourceInternalDTDDictionaries` and 168 KB

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/go-muse/go-musicxml"
+	"github.com/go-muse/musicxml"
 )
 
 func ExampleDecode() {

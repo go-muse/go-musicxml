@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 const aggregateBudgetOpus = `<opus version="4.0" xmlns:xlink="http://www.w3.org/1999/xlink"><score xlink:href="first.musicxml"/><score xlink:href="second.musicxml"/></opus>`

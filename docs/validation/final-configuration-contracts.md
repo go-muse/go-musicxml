@@ -251,5 +251,5 @@ focused receipt. The separate [PR 42 receipt][pr42-initial-receipt], dated
 `195c5ebc82acc22bddcdde46c9394fc060659c2a` only; it does not certify subsequent
 review corrections.
 
-[published-configuration-tests]: https://github.com/go-muse/go-musicxml/commit/daec7bcf517aed450c50ea90c28fff0886373063
-[pr42-initial-receipt]: https://github.com/go-muse/go-musicxml/pull/42#issuecomment-6216656081
+[published-configuration-tests]: https://github.com/go-muse/musicxml/commit/daec7bcf517aed450c50ea90c28fff0886373063
+[pr42-initial-receipt]: https://github.com/go-muse/musicxml/pull/42#issuecomment-6216656081

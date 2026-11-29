@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 func dictionaryConsumerSet(t *testing.T, a *validation.Account, ranges bool) *validation.DictionarySet {

@@ -1,6 +1,6 @@
 package musicxml
 
-import "github.com/go-muse/go-musicxml/validation"
+import "github.com/go-muse/musicxml/validation"
 
 // SourceOptions configures InspectXML and the assessment of DecodeAssessed.
 // An empty Profile selects the full semantic source profile, with the bundled

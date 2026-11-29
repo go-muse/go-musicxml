@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 func independentRepeatContent(t *testing.T, report validation.Report, kind validation.RepeatStyleKind) *validation.RepeatContextResult {

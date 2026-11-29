@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 const performanceWindowScore = `<score-partwise version="4.0"><part-list><score-part id="P1"><part-name>A</part-name></score-part>SECOND_PART</part-list><part id="P1">MEASURES</part>SECOND_BODY</score-partwise>`

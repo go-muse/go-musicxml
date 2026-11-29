@@ -52,7 +52,7 @@ and broader deferred contracts below are not a claim of completed validation.
 
 ## XML-reading follow-ups
 
-The XML-declaration-ordering follow-up from [PR #14 review](https://github.com/go-muse/go-musicxml/pull/14#pullrequestreview-5459364076)
+The XML-declaration-ordering follow-up from [PR #14 review](https://github.com/go-muse/musicxml/pull/14#pullrequestreview-5459364076)
 is now repaired in the existing readers by
 [`xml_source.go`](../../xml_source.go). A declaration must be
 first after any encoding signature; whitespace, comments, processing
@@ -75,7 +75,7 @@ DTD syntax, broader XML/namespace conformance and strict-source integration
 remain outside this repair.
 
 The **non-XML whitespace outside the root** follow-up from
-[PR #22 review](https://github.com/go-muse/go-musicxml/pull/22#discussion_r4229843345)
+[PR #22 review](https://github.com/go-muse/musicxml/pull/22#discussion_r4229843345)
 is now repaired at the four character-data checks in `readRoot`,
 `readDocumentTail`, `parseValidationDocument` and `readValidationTail` in
 [`decode.go`](../../decode.go) and [`validation.go`](../../validation.go).
@@ -119,7 +119,7 @@ cannot distinguish. Full declaration/DTD/namespace conformance and strict-source
 integration remain open; planning JSON completion semantics are unchanged.
 
 **Typed numeric source whitespace remains a separate deferred follow-up**, as
-recorded in [PR #23 review](https://github.com/go-muse/go-musicxml/pull/23#discussion_r4230227524).
+recorded in [PR #23 review](https://github.com/go-muse/musicxml/pull/23#discussion_r4230227524).
 `xmlDecimal.UnmarshalText` and `parseXMLUnsignedText` in
 [`xml_numeric.go`](../../xml_numeric.go) still use `strings.TrimSpace`, and
 ordinary integer decoding in `encoding/xml` likewise trims Unicode whitespace.
@@ -144,7 +144,7 @@ The following review follow-up is still explicitly **deferred**:
 
 Until that evidence contract is designed, the existing-reader evidence for
 `REQ-DEF-XML-ATTR`, `REQ-DEF-XML-DOCTYPE`, `REQ-DEF-XML-SKIP` and their matching
-`TEST-DEF-XML-*` contracts is [PR #14](https://github.com/go-muse/go-musicxml/pull/14),
+`TEST-DEF-XML-*` contracts is [PR #14](https://github.com/go-muse/musicxml/pull/14),
 [`xml_wellformedness_test.go`](../../xml_wellformedness_test.go)
 (`TestXMLWellFormednessDecodePaths`, `TestXMLWellFormednessContainer`,
 `TestXMLWellFormednessValidationParser`, `TestXMLWellFormednessLinkedResources`,
@@ -1269,14 +1269,14 @@ the later identity prerequisite supplies its separately tested fact gates.
 
 | Existing component | Proposed use | Required adaptation or verification |
 | --- | --- | --- |
-| [`internal/xsdgen/generate_validation.go`](https://github.com/go-muse/go-musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/internal/xsdgen/generate_validation.go), generated score and opus schemas | Reuse schema extraction and generated contract data where verified | Preserve source IDs and version fingerprints; map generated facts to the shared catalog without creating a second independent XSD rule set |
-| [`matchParticle` and related matchers](https://github.com/go-muse/go-musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/validation.go#L1747-L1952) | Candidate shared content-grammar operators | Verify sequence/choice, repetitions, nullable branches, and resource bounds against the catalog |
-| [`validateSimple`, `validateBuiltin`, and facet helpers](https://github.com/go-muse/go-musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/validation.go#L1080-L1745) | Candidate scalar-domain operators | Verify exact value spaces, union normalization, pattern semantics and facet layers; remove confusion between bounded Go representation and unbounded XSD integer domains |
-| [`validateAttributes`](https://github.com/go-muse/go-musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/validation.go#L889-L984) | Reuse permitted/required/default/fixed attribute logic | Cover attributes on simple-typed elements as well as complex types; implement the separate contracts for all four standard xsi attributes |
-| [`recordIdentity` and `validateIdentityReferences`](https://github.com/go-muse/go-musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/validation.go#L1018-L1078) | Reuse document-wide ID indexing and reference resolution | Add prose-defined target kinds and part/instrument/player scope; ID existence alone is insufficient |
-| [`newDocumentDecoder`](https://github.com/go-muse/go-musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/decode.go#L147-L183), [`xml_decoder.go`](https://github.com/go-muse/go-musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/xml_decoder.go), [`xml_namespace.go`](https://github.com/go-muse/go-musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/xml_namespace.go) | Feed source facts and model decoding from the same XML parse | Observe unfiltered expanded names and attributes before permissive filtering; enforce the missing XML checks and finish at EOF |
-| Current [`Validate`](https://github.com/go-muse/go-musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/validation.go#L70-L125) | Preserve an explicit model-validation entry point while adapting its implementation | Replace its Encode → parse route with a direct model-fact adapter. This requirement does not imply discarding every existing matcher or scalar helper |
-| [`mxl.go`](https://github.com/go-muse/go-musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/mxl.go#L173-L329), [`options.go`](https://github.com/go-muse/go-musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/options.go), [`document_depth.go`](https://github.com/go-muse/go-musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/document_depth.go) | Retain useful package checks, XML/MXL budgets, and model traversal guards | Map existing path, mimetype, container/rootfile, depth, and cycle checks to appropriate categories; do not claim full ZIP/JAR semantics |
+| [`internal/xsdgen/generate_validation.go`](https://github.com/go-muse/musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/internal/xsdgen/generate_validation.go), generated score and opus schemas | Reuse schema extraction and generated contract data where verified | Preserve source IDs and version fingerprints; map generated facts to the shared catalog without creating a second independent XSD rule set |
+| [`matchParticle` and related matchers](https://github.com/go-muse/musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/validation.go#L1747-L1952) | Candidate shared content-grammar operators | Verify sequence/choice, repetitions, nullable branches, and resource bounds against the catalog |
+| [`validateSimple`, `validateBuiltin`, and facet helpers](https://github.com/go-muse/musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/validation.go#L1080-L1745) | Candidate scalar-domain operators | Verify exact value spaces, union normalization, pattern semantics and facet layers; remove confusion between bounded Go representation and unbounded XSD integer domains |
+| [`validateAttributes`](https://github.com/go-muse/musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/validation.go#L889-L984) | Reuse permitted/required/default/fixed attribute logic | Cover attributes on simple-typed elements as well as complex types; implement the separate contracts for all four standard xsi attributes |
+| [`recordIdentity` and `validateIdentityReferences`](https://github.com/go-muse/musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/validation.go#L1018-L1078) | Reuse document-wide ID indexing and reference resolution | Add prose-defined target kinds and part/instrument/player scope; ID existence alone is insufficient |
+| [`newDocumentDecoder`](https://github.com/go-muse/musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/decode.go#L147-L183), [`xml_decoder.go`](https://github.com/go-muse/musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/xml_decoder.go), [`xml_namespace.go`](https://github.com/go-muse/musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/xml_namespace.go) | Feed source facts and model decoding from the same XML parse | Observe unfiltered expanded names and attributes before permissive filtering; enforce the missing XML checks and finish at EOF |
+| Current [`Validate`](https://github.com/go-muse/musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/validation.go#L70-L125) | Preserve an explicit model-validation entry point while adapting its implementation | Replace its Encode → parse route with a direct model-fact adapter. This requirement does not imply discarding every existing matcher or scalar helper |
+| [`mxl.go`](https://github.com/go-muse/musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/mxl.go#L173-L329), [`options.go`](https://github.com/go-muse/musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/options.go), [`document_depth.go`](https://github.com/go-muse/musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/document_depth.go) | Retain useful package checks, XML/MXL budgets, and model traversal guards | Map existing path, mimetype, container/rootfile, depth, and cycle checks to appropriate categories; do not claim full ZIP/JAR semantics |
 
 The target is one shared rule implementation with source and model adapters.
 Reuse is contract-by-contract. Neither a wholesale rewrite nor the sufficiency
@@ -1289,10 +1289,10 @@ identify the original implementation work; completed repairs are called out
 explicitly below, while other limits remain open.
 
 - **Attributes on simple-typed elements** (ordinary-attribute slice repaired by
-  [PR #16](https://github.com/go-muse/go-musicxml/pull/16)): unrecognized attributes
+  [PR #16](https://github.com/go-muse/musicxml/pull/16)): unrecognized attributes
   on `staves` and `step`, such as `rubbish="x"`, passed the internal
   source-validation path at the pinned review baseline. At that baseline,
-  [`validateType`](https://github.com/go-muse/go-musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/validation.go#L569-L620)
+  [`validateType`](https://github.com/go-muse/musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/validation.go#L569-L620)
   checked text and children in its simple/builtin branches, with attribute
   validation reached only through the complex-type branch. The existing validator
   now rejects these ordinary attributes through `validateSimpleElementAttributes`;
@@ -1302,7 +1302,7 @@ explicitly below, while other limits remain open.
   recorded namespace-declaration lookalike gap. Complex-type attributes such
   as `measure/@implicit="maybe"` were already rejected at the baseline and remain
   rejected.
-- **XML well-formedness** (repaired by [PR #14](https://github.com/go-muse/go-musicxml/pull/14)):
+- **XML well-formedness** (repaired by [PR #14](https://github.com/go-muse/musicxml/pull/14)):
   duplicate attributes and a DOCTYPE inside the root were accepted at the
   pinned review baseline. The existing decoding/internal parsing paths now
   reject them through [`xml_source.go`](../../xml_source.go),
@@ -1316,7 +1316,7 @@ explicitly below, while other limits remain open.
   current internal validator; `xsi:type` and its nil interaction remain open.
 - **Integer value space:** `staves=18446744073709551616` is accepted by libxml2
   against the pinned schema but rejected by the current scalar checker.
-  Its [`ParseInt`/unsigned parsing branches](https://github.com/go-muse/go-musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/validation.go#L1410-L1440)
+  Its [`ParseInt`/unsigned parsing branches](https://github.com/go-muse/musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/validation.go#L1410-L1440)
   use machine-width limits even for unbounded XSD integer families. A Go-model
   representation limit must not be reported as a normative XSD violation.
 - **Additional prose conditions:** a `part/@id` pointing at an ID of the wrong
@@ -1349,7 +1349,7 @@ as incomplete/unknown/unsupported rather than silently treated as a pass.
 
 ## Existing tests and security behavior
 
-[`TestEncodedCorpusConformsToMusicXMLSchema`](https://github.com/go-muse/go-musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/external_validation_test.go#L47-L87)
+[`TestEncodedCorpusConformsToMusicXMLSchema`](https://github.com/go-muse/musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/external_validation_test.go#L47-L87)
 checks 146 fixtures after **Decode → Encode**, then supplies the exported bytes
 to `xmllint --nonet`. This is useful evidence about generated output. It is not
 proof that arbitrary original source XML is fully validated by the library.
@@ -1371,10 +1371,10 @@ categories. This is a proposed compatibility policy for review, not a completed
 API commitment. A future migration must test existing callers and document any
 necessary change explicitly.
 
-- [`ValidationError.Unwrap`](https://github.com/go-muse/go-musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/validation.go#L61-L64)
+- [`ValidationError.Unwrap`](https://github.com/go-muse/musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/validation.go#L61-L64)
   currently exposes `ErrInvalidDocument`. Preserve that recognition for genuine
   validation failures while making individual diagnoses more precise.
-- [`ErrXMLTooDeep`, `ErrDocumentTooDeep`, and `ErrMXLTooLarge`](https://github.com/go-muse/go-musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/errors.go)
+- [`ErrXMLTooDeep`, `ErrDocumentTooDeep`, and `ErrMXLTooLarge`](https://github.com/go-muse/musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/errors.go)
   represent resource limits; they do not by themselves prove malformed XML or
   a normatively invalid model. Existing wrapping relationships may need to
   coexist with a more accurate new category.

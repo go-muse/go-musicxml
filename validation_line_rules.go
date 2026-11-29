@@ -1,6 +1,6 @@
 package musicxml
 
-import "github.com/go-muse/go-musicxml/validation"
+import "github.com/go-muse/musicxml/validation"
 
 // ruleLineGroups assigns every rule revision of every public profile to the
 // validation line that owns it, with the reason. A new rule needs a row:

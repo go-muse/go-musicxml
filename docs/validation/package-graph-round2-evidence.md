@@ -1,8 +1,8 @@
 # Round 2 graph boundary corrections
 
 This record covers review comments
-[4259638309](https://github.com/go-muse/go-musicxml/pull/37#discussion_r4259638309)
-and [4259638320](https://github.com/go-muse/go-musicxml/pull/37#discussion_r4259638320).
+[4259638309](https://github.com/go-muse/musicxml/pull/37#discussion_r4259638309)
+and [4259638320](https://github.com/go-muse/musicxml/pull/37#discussion_r4259638320).
 The inspected baseline is `861aec472c61ae284c25908684ad680dd32d4060`, tree
 `2faaa347078bc1be8ee27ec526e75d265bc2ed4a`, the same tree as published
 `a9a53a135fd9214cc5a60818add27dc6108bf2e4`. This is local correction evidence,

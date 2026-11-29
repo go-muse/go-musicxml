@@ -1,6 +1,6 @@
 package validation
 
-import "github.com/go-muse/go-musicxml/internal/validationlink"
+import "github.com/go-muse/musicxml/internal/validationlink"
 
 // The adapter entry points of the root package are registered rather than
 // exported. Each is a typed function; a method takes its receiver first.

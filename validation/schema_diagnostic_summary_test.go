@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/internal/xsd"
+	"github.com/go-muse/musicxml/internal/xsd"
 )
 
 func schemaDiagnosticSession(t *testing.T, budgets Budgets) (*Session, RuleDefinition) {

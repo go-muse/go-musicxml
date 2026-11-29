@@ -4,7 +4,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/go-muse/go-musicxml/internal/xsd"
+	"github.com/go-muse/musicxml/internal/xsd"
 )
 
 func resourceHintAttribute(r *contextReader, n *factNode, name string, scratch *int64) (out ResourceAttribute, observed bool) {

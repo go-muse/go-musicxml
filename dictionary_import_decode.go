@@ -5,7 +5,7 @@ import (
 	"context"
 	"unicode/utf8"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // dictionaryJSON is a fixed-depth scanner for hash-certified corpus bytes, not

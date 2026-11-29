@@ -47,11 +47,11 @@ inspectable; the original external execution receipts remain historical.
 | Unpublished local checkpoint `229e4fd` | [`5b655bea5ca952144c478dd3051bbe18c6a2dca0`][published-wrappers]: the one exact whole-tree mapping verified here, both tree `e551c355aa24a3703a88cd06716f8cc796c97da3` |
 | Unpublished local checkpoints `4245de5`, `548734f` | [`a772914750cb802a092d67f27a9b9b3e602cf7c4`][published-head]: four rendering test groups; the supplement file is identical, not the entire earlier trees |
 
-[published-head]: https://github.com/go-muse/go-musicxml/commit/a772914750cb802a092d67f27a9b9b3e602cf7c4
-[published-core]: https://github.com/go-muse/go-musicxml/commit/fd08b0b96e9e1f937c30d75b535fbc91393b2ac8
-[published-importer]: https://github.com/go-muse/go-musicxml/commit/adfc5c806164aca56710c1d3a0605f427e439312
-[published-consumers]: https://github.com/go-muse/go-musicxml/commit/c8c110d57152ca2584935d1f9e1751ab8e37c0ef
-[published-wrappers]: https://github.com/go-muse/go-musicxml/commit/5b655bea5ca952144c478dd3051bbe18c6a2dca0
+[published-head]: https://github.com/go-muse/musicxml/commit/a772914750cb802a092d67f27a9b9b3e602cf7c4
+[published-core]: https://github.com/go-muse/musicxml/commit/fd08b0b96e9e1f937c30d75b535fbc91393b2ac8
+[published-importer]: https://github.com/go-muse/musicxml/commit/adfc5c806164aca56710c1d3a0605f427e439312
+[published-consumers]: https://github.com/go-muse/musicxml/commit/c8c110d57152ca2584935d1f9e1751ab8e37c0ef
+[published-wrappers]: https://github.com/go-muse/musicxml/commit/5b655bea5ca952144c478dd3051bbe18c6a2dca0
 
 ## Read-only baseline and compatibility comparisons
 

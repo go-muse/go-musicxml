@@ -9,7 +9,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // These fixtures are record-level regressions, independent of archive/zip.Writer.

@@ -2,7 +2,7 @@ package musicxml
 
 import (
 	"context"
-	"github.com/go-muse/go-musicxml/internal/xsd"
+	"github.com/go-muse/musicxml/internal/xsd"
 	"sort"
 	"strings"
 	"testing"

@@ -38,9 +38,9 @@ func TestPublicAPISnapshot(t *testing.T) {
 		path   string
 		golden string
 	}{
-		{"github.com/go-muse/go-musicxml", "musicxml.txt"},
-		{"github.com/go-muse/go-musicxml/validation", "validation.txt"},
-		{"github.com/go-muse/go-musicxml/validation/inventory", "inventory.txt"},
+		{"github.com/go-muse/musicxml", "musicxml.txt"},
+		{"github.com/go-muse/musicxml/validation", "validation.txt"},
+		{"github.com/go-muse/musicxml/validation/inventory", "inventory.txt"},
 	} {
 		t.Run(test.golden, func(t *testing.T) {
 			pkg, err := imp.Import(test.path)

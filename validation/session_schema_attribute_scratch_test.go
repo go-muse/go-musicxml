@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/internal/xsd"
+	"github.com/go-muse/musicxml/internal/xsd"
 )
 
 func schemaAttributeScratchFixture(t *testing.T, invalid ...bool) (*Session, *factNode, xsd.Use, xsd.Binding) {

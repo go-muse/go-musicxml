@@ -10,14 +10,14 @@ remain explicit. B5-PERF-01 is not closed by these measurements.
 A later incremental checkpoint was published on 13 October 2026 at 10:41 UTC:
 `e8db43747d46f4af42c0796e4fc71159b95e729e` (tree
 `ce61d65026931569aef1141398c8f4e1e671c638`). Publication was confirmed by the
-10:42:04 UTC PR readback. [CI run 38385055748](https://github.com/go-muse/go-musicxml/actions/runs/38385055748)
+10:42:04 UTC PR readback. [CI run 38385055748](https://github.com/go-muse/musicxml/actions/runs/38385055748)
 was in progress at the separate 10:44 UTC observation.
 This dated checkpoint is not final acceptance and does not transfer the archived
 candidate's execution results to the published tree.
 
 A subsequent readback confirmed that run 38385055748 completed with failure. The
 stale all-assembly discovery test expected Unknown for an observed odd hint list;
-[commit 6b2bc2953d40ddcbc79f97f8b919548b4b95e1a6](https://github.com/go-muse/go-musicxml/commit/6b2bc2953d40ddcbc79f97f8b919548b4b95e1a6)
+[commit 6b2bc2953d40ddcbc79f97f8b919548b4b95e1a6](https://github.com/go-muse/musicxml/commit/6b2bc2953d40ddcbc79f97f8b919548b4b95e1a6)
 corrected that expectation to the reviewed Known(false) pairing contract and
 updated only its current test-file hashes. The 10:44 UTC in-progress observation
 above remains historical; this terminal outcome neither rewrites it nor certifies

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 const dictionaryRepresentationTestID validation.DictionaryManifestID = "ipa-2015-unicode13-representation-v1"

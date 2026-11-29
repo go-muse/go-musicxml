@@ -1,6 +1,6 @@
 package validation
 
-import "github.com/go-muse/go-musicxml/internal/xsd"
+import "github.com/go-muse/musicxml/internal/xsd"
 
 // The Schema* types describe XML-neutral XSD metadata for CompileSchema. Build
 // values with keyed composite literals, because fields may be added. Expanded

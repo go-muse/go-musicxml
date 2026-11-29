@@ -418,11 +418,11 @@ Historical profile-identity tables, design proposals, measurements and execution
 receipts remain evidence for their stated revisions. They do not verify this
 later loading migration; verification must use the changed tree.
 
-[review-corpus]: https://github.com/go-muse/go-musicxml/pull/46#discussion_r4302240891
-[review-import]: https://github.com/go-muse/go-musicxml/pull/46#discussion_r4302240900
-[review-budget]: https://github.com/go-muse/go-musicxml/pull/46#discussion_r4302240905
-[review-architecture]: https://github.com/go-muse/go-musicxml/pull/46#discussion_r4302240930
-[review-mozart]: https://github.com/go-muse/go-musicxml/pull/46#discussion_r4302240934
+[review-corpus]: https://github.com/go-muse/musicxml/pull/46#discussion_r4302240891
+[review-import]: https://github.com/go-muse/musicxml/pull/46#discussion_r4302240900
+[review-budget]: https://github.com/go-muse/musicxml/pull/46#discussion_r4302240905
+[review-architecture]: https://github.com/go-muse/musicxml/pull/46#discussion_r4302240930
+[review-mozart]: https://github.com/go-muse/musicxml/pull/46#discussion_r4302240934
 [bundled-notices]: ../../THIRD_PARTY_NOTICES.md#embedded-copies-of-the-pinned-dictionary-data
 [capacity-history]: resource-fragment-budget-evidence.md#official-utf-16be-sample-and-standalone-composition
 

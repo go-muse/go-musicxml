@@ -12,8 +12,8 @@ import (
 	"reflect"
 	"sync"
 
-	"github.com/go-muse/go-musicxml/internal/xsd"
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/internal/xsd"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // ValidationIssue describes one validation failure. Every operation that

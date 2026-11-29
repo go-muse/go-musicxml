@@ -9,7 +9,7 @@ import (
 	"io"
 	"math"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // ValidationError reports retained normative or model-representation findings.

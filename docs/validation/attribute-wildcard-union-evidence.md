@@ -140,5 +140,5 @@ implementation head before this narrow CI selector amendment.
 The [dated integrated receipt](source-declarations-evidence.md#dated-integrated-receipt)
 records the initial combined-tree local and hosted acceptance. Subsequent
 review corrections have their own exact-head receipts in
-[PR 41](https://github.com/go-muse/go-musicxml/pull/41); the initial receipt
+[PR 41](https://github.com/go-muse/musicxml/pull/41); the initial receipt
 does not certify later trees.

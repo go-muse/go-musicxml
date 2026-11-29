@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	musicxml "github.com/go-muse/go-musicxml"
+	musicxml "github.com/go-muse/musicxml"
 )
 
 func ExampleInspectXMLWithResources() {

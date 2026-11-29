@@ -1,7 +1,7 @@
 package musicxml
 
 import (
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 	"strconv"
 	"strings"
 	"testing"

@@ -1,6 +1,6 @@
 package musicxml
 
-import "github.com/go-muse/go-musicxml/validation"
+import "github.com/go-muse/musicxml/validation"
 
 // Added only by new explicit completion compositions. Frozen context catalogs
 // and their binding/profile digests deliberately do not select this predicate.

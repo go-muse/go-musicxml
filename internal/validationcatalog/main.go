@@ -201,8 +201,8 @@ func planningCommand(planDir string) (*exec.Cmd, error) {
 		data, readErr := os.ReadFile(filepath.Join(root, "go.mod"))
 		if readErr == nil {
 			fields := strings.Fields(string(data))
-			if len(fields) < 2 || fields[0] != "module" || fields[1] != "github.com/go-muse/go-musicxml" {
-				return nil, fmt.Errorf("inventory generation requires the go-musicxml module checkout")
+			if len(fields) < 2 || fields[0] != "module" || fields[1] != "github.com/go-muse/musicxml" {
+				return nil, fmt.Errorf("inventory generation requires the musicxml module checkout")
 			}
 			if info, statErr := os.Stat(filepath.Join(root, "internal", "validationplan", "main.go")); statErr != nil || !info.Mode().IsRegular() {
 				return nil, fmt.Errorf("local planning checker is unavailable")
@@ -214,7 +214,7 @@ func planningCommand(planDir string) (*exec.Cmd, error) {
 		}
 		parent := filepath.Dir(root)
 		if parent == root {
-			return nil, fmt.Errorf("inventory generation requires the go-musicxml module checkout")
+			return nil, fmt.Errorf("inventory generation requires the musicxml module checkout")
 		}
 		root = parent
 	}

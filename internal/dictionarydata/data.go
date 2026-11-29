@@ -8,7 +8,7 @@ package dictionarydata
 import (
 	"embed"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // Strings keep the shared embedded storage immutable. A source must give each

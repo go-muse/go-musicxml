@@ -66,7 +66,7 @@ jobs:
         if: runner.os == 'Linux'
         shell: bash
         run: |
-          install="go get github.com/go-muse/go-musicxml@$GITHUB_REF_NAME"
+          install="go get github.com/go-muse/musicxml@$GITHUB_REF_NAME"
           if ! grep -Fxq -- "$install" README.md; then
             echo "README.md installation command must use $GITHUB_REF_NAME"
             exit 1
@@ -150,5 +150,5 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" \
             --verify-tag \
-            --title "go-musicxml $GITHUB_REF_NAME" \
+            --title "musicxml $GITHUB_REF_NAME" \
             --notes-file "$RELEASE_NOTES"

@@ -8,7 +8,7 @@ on 2026-10-16, 19:23:49–19:50:48 UTC: module consistency, generation,
 formatting, uncached tests, vet, full uncached race tests, and all 11 fuzz
 targets at the repository's default execution-count budgets. The toolchain was
 Go 1.27.2 linux/amd64 with required real xmllint 2.9.14. The exact-head
-[hosted CI run](https://github.com/go-muse/go-musicxml/actions/runs/38958016526)
+[hosted CI run](https://github.com/go-muse/musicxml/actions/runs/38958016526)
 completed at 19:57:51 UTC with all 11 checks successful, including actual
 386 source/validation test execution. These are dated results for that tree;
 subsequent review corrections require their own exact-head acceptance receipt.

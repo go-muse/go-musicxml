@@ -4,7 +4,7 @@ import (
 	"context"
 	"io"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // startDictionaryResourceGraph validates every option before caller I/O, then

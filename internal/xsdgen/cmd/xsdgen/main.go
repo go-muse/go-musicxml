@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/go-muse/go-musicxml/internal/xsdgen"
+	"github.com/go-muse/musicxml/internal/xsdgen"
 )
 
 func main() {

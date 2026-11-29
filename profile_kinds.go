@@ -1,6 +1,6 @@
 package musicxml
 
-import "github.com/go-muse/go-musicxml/validation"
+import "github.com/go-muse/musicxml/validation"
 
 // SourceProfile names a built-in profile that assesses one original MusicXML
 // document as bytes: the ProfileSource* constants, accepted by InspectXML and,

@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	musicxml "github.com/go-muse/go-musicxml"
-	"github.com/go-muse/go-musicxml/validation"
+	musicxml "github.com/go-muse/musicxml"
+	"github.com/go-muse/musicxml/validation"
 )
 
 const singletonRepeatHeader = `<part-list><score-part id="P1"><part-name>Audit</part-name><score-instrument id="I1"><instrument-name>Audit instrument</instrument-name></score-instrument></score-part></part-list>`

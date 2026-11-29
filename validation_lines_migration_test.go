@@ -3,7 +3,7 @@ package musicxml
 import (
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // The validation lines split strict loading into line 2, ProfileSourceLine,

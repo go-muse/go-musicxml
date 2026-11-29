@@ -55,7 +55,7 @@ caller must not mutate a model or resolver's backing data during assessment.
 ## 2. Proposed entry points and return rules
 
 These signatures belong to root `musicxml`; `v` denotes the proposed
-`github.com/go-muse/go-musicxml/validation` subpackage. `Document` and
+`github.com/go-muse/musicxml/validation` subpackage. `Document` and
 `DecodeOptions` are the existing root-package types.
 
 ```go

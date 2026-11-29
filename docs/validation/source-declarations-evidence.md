@@ -5,7 +5,7 @@
 Canonical baseline is merged PR40 commit
 `5295080b2030be6d616c714e7c8bcad47185c742`, tree
 `b463a3e22b6a65e6ef1d14356c4e9a79d8d7dbf7`.
-[Its main CI](https://github.com/go-muse/go-musicxml/actions/runs/38519205492)
+[Its main CI](https://github.com/go-muse/musicxml/actions/runs/38519205492)
 passed all eleven checks. This is baseline evidence, not acceptance of this change.
 
 ## Dated integrated receipt
@@ -20,7 +20,7 @@ fuzz were rerun successfully through the unchanged stage interface on the same
 clean tree.
 
 The published PR41 head `159dd6e` has that same tree. Its
-[hosted CI run](https://github.com/go-muse/go-musicxml/actions/runs/38594018729)
+[hosted CI run](https://github.com/go-muse/musicxml/actions/runs/38594018729)
 passed all eleven checks, including actual platform execution. This dated
 receipt covers the published candidate, not later review corrections. It does
 not rewrite the earlier component observations below or claim broader normative

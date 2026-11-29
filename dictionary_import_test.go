@@ -8,7 +8,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 type dictionaryImportSourceFunc func(context.Context, DictionaryComponentRequest) (DictionaryComponentResult, error)

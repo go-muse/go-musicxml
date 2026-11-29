@@ -3,7 +3,7 @@ package musicxml
 import (
 	"strings"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // modelDecimalContract names how model assessment reads float64 decimal

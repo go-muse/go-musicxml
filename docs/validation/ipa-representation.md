@@ -125,7 +125,7 @@ including local-header mimetype scope, have separate identity changes.
 
 ### Published package baseline
 
-The public baseline is [main at `5295080`](https://github.com/go-muse/go-musicxml/commit/5295080b2030be6d616c714e7c8bcad47185c742).
+The public baseline is [main at `5295080`](https://github.com/go-muse/musicxml/commit/5295080b2030be6d616c714e7c8bcad47185c742).
 These are `CatalogDigest` values, not hashes of complete Profile JSON. Each row
 covers all three graph/raw-MXL/current-MXL profiles. The ordinary package change
 comes from the local-header mimetype correction; the dictionary package change

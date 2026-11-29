@@ -51,7 +51,7 @@ func TestProfileKindsAreDistinctTypes(t *testing.T) {
 		`_ = m.ModelOptions{DTD: nil}`,
 	}
 	var b strings.Builder
-	b.WriteString("package probe\n\nimport m \"github.com/go-muse/go-musicxml\"\n\nfunc _() {\n")
+	b.WriteString("package probe\n\nimport m \"github.com/go-muse/musicxml\"\n\nfunc _() {\n")
 	first := 6
 	for _, line := range append(append([]string{}, valid...), invalid...) {
 		b.WriteString("\t" + line + "\n")

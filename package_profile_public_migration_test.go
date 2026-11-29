@@ -7,7 +7,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // This fixture was executed and captured from published main 5295080, not an

@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	musicxml "github.com/go-muse/go-musicxml"
+	musicxml "github.com/go-muse/musicxml"
 )
 
 func ExampleAssessModel() {

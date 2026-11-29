@@ -5,8 +5,8 @@ import (
 	"io/fs"
 	"strings"
 
-	"github.com/go-muse/go-musicxml/internal/dictionarydata"
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/internal/dictionarydata"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // BundledDictionarySource returns an offline source for the five existing pinned
