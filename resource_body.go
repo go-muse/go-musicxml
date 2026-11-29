@@ -8,7 +8,7 @@ import (
 	"io"
 	"math"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // assessmentResourceBody owns only returned stream bytes. Every newly returned

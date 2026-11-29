@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // MXLPackage is a compressed MusicXML document and its related files.

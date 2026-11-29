@@ -5,7 +5,7 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // bundledDictionaryCache holds the required selections of the bundled source,

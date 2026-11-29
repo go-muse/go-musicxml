@@ -9,7 +9,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // Inspect only identity, without exposing or mutating the sealed role table.

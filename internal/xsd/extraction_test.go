@@ -21,7 +21,7 @@ func TestKernelExtractionBoundary(t *testing.T) {
 	for name, f := range p.Files {
 		for _, i := range f.Imports {
 			path, _ := strconv.Unquote(i.Path.Value)
-			if strings.Contains(path, "go-musicxml") || path == "encoding/xml" || path == "net" || (strings.HasPrefix(path, "net/") && path != "net/url" && path != "net/netip") {
+			if strings.Contains(path, "go-muse/musicxml") || path == "encoding/xml" || path == "net" || (strings.HasPrefix(path, "net/") && path != "net/url" && path != "net/netip") {
 				t.Errorf("forbidden kernel dependency %s in %s", path, name)
 			}
 		}

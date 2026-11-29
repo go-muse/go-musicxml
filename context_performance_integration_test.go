@@ -2,7 +2,7 @@ package musicxml
 
 import (
 	"context"
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 	"strings"
 	"testing"
 )

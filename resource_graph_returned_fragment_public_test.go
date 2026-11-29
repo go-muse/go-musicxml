@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	musicxml "github.com/go-muse/go-musicxml"
-	"github.com/go-muse/go-musicxml/validation"
+	musicxml "github.com/go-muse/musicxml"
+	"github.com/go-muse/musicxml/validation"
 )
 
 type returnedFragmentResolver func(context.Context, validation.ResourceRequest) (validation.ResourceResult, error)

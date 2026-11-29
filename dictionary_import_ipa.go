@@ -3,7 +3,7 @@ package musicxml
 import (
 	"bytes"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 func decodeDictionaryIPA(c *dictionaryJSON) (*validation.IPAPositiveDictionaryData, error) {

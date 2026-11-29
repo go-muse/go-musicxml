@@ -11,7 +11,7 @@ import (
 	"testing"
 	"unsafe"
 
-	"github.com/go-muse/go-musicxml/internal/xsd"
+	"github.com/go-muse/musicxml/internal/xsd"
 )
 
 func TestRetainedFactNodeCompactEnvelope(t *testing.T) {

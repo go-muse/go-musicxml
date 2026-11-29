@@ -1,6 +1,6 @@
 # Third-party notices
 
-The project license applies to the `go-musicxml` library code. The following
+The project license applies to the `musicxml` library code. The following
 bundled material retains its upstream terms and notices.
 
 ## MusicXML 4.0 schemas
@@ -148,8 +148,8 @@ Generation changes neither source bytes nor authority: the two IPA components
 remain reviewed derived bundles, not the original publications or a complete
 grammar.
 
-[ipa-positive-ledger]: https://github.com/go-muse/go-musicxml/blob/0b5a2f24b89ef628d2d09b361cbcbe390b9f01b9/testdata/dictionaries/ipa-positive/positive-ledger.json
-[ipa-representation-ledger]: https://github.com/go-muse/go-musicxml/blob/0b5a2f24b89ef628d2d09b361cbcbe390b9f01b9/testdata/dictionaries/ipa-representation/source-ledger.md
-[ipa-source-pins]: https://github.com/go-muse/go-musicxml/blob/0b5a2f24b89ef628d2d09b361cbcbe390b9f01b9/testdata/dictionaries/ipa-representation/source-pins.json
-[ipa-row-ledger]: https://github.com/go-muse/go-musicxml/blob/0b5a2f24b89ef628d2d09b361cbcbe390b9f01b9/testdata/dictionaries/ipa-representation/source-row-ledger.json
-[ipa-manifest-pins]: https://github.com/go-muse/go-musicxml/blob/0b5a2f24b89ef628d2d09b361cbcbe390b9f01b9/testdata/dictionaries/ipa-representation/manifest-pins.json
+[ipa-positive-ledger]: https://github.com/go-muse/musicxml/blob/0b5a2f24b89ef628d2d09b361cbcbe390b9f01b9/testdata/dictionaries/ipa-positive/positive-ledger.json
+[ipa-representation-ledger]: https://github.com/go-muse/musicxml/blob/0b5a2f24b89ef628d2d09b361cbcbe390b9f01b9/testdata/dictionaries/ipa-representation/source-ledger.md
+[ipa-source-pins]: https://github.com/go-muse/musicxml/blob/0b5a2f24b89ef628d2d09b361cbcbe390b9f01b9/testdata/dictionaries/ipa-representation/source-pins.json
+[ipa-row-ledger]: https://github.com/go-muse/musicxml/blob/0b5a2f24b89ef628d2d09b361cbcbe390b9f01b9/testdata/dictionaries/ipa-representation/source-row-ledger.json
+[ipa-manifest-pins]: https://github.com/go-muse/musicxml/blob/0b5a2f24b89ef628d2d09b361cbcbe390b9f01b9/testdata/dictionaries/ipa-representation/manifest-pins.json

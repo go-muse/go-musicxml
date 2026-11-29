@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/internal/xsd"
+	"github.com/go-muse/musicxml/internal/xsd"
 )
 
 // The source representability rule must judge each numeric built-in type by

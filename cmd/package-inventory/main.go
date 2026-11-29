@@ -2,7 +2,7 @@
 package main
 
 import (
-	"github.com/go-muse/go-musicxml/internal/packageinventory"
+	"github.com/go-muse/musicxml/internal/packageinventory"
 	"os"
 )
 

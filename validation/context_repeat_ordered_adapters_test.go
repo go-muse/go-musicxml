@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	musicxml "github.com/go-muse/go-musicxml"
-	"github.com/go-muse/go-musicxml/validation"
+	musicxml "github.com/go-muse/musicxml"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // Different voices encoded with backups may have identical musical content in

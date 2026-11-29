@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // These are complete import costs, including the core's independently admitted

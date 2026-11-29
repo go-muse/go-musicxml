@@ -5,7 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/binary"
 
-	"github.com/go-muse/go-musicxml/internal/xsd"
+	"github.com/go-muse/musicxml/internal/xsd"
 )
 
 // contextReader borrows admitted schema facts. It owns only its first error;

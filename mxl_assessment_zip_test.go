@@ -11,7 +11,7 @@ import (
 	"hash/crc32"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // This builder writes records directly. In particular archive/zip.Writer is

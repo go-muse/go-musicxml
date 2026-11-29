@@ -5,7 +5,7 @@ import (
 	"errors"
 	"unsafe"
 
-	"github.com/go-muse/go-musicxml/internal/xsd"
+	"github.com/go-muse/musicxml/internal/xsd"
 )
 
 // Under the windowed strategy a session assesses a document window by window.

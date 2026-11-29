@@ -4,7 +4,7 @@ import (
 	"context"
 	"io"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // DictionaryOptions selects fixed dictionary components supplied by the caller.

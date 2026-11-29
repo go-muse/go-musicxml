@@ -776,8 +776,8 @@ or changed identifier to its replacement.
 
 - Publish the bounded model/local scope and executable-evidence ledger with
   unchanged planning contracts and remaining batches 6–9. Batch-5 combined
-  review and aggregate checks passed; [PR #34](https://github.com/go-muse/go-musicxml/pull/34)
-  merged as `146400c`, with all nine [postmerge CI jobs](https://github.com/go-muse/go-musicxml/actions/runs/38202157871)
+  review and aggregate checks passed; [PR #34](https://github.com/go-muse/musicxml/pull/34)
+  merged as `146400c`, with all nine [postmerge CI jobs](https://github.com/go-muse/musicxml/actions/runs/38202157871)
   passing on that exact main commit. This historical checkpoint does not close
   batch-6 acceptance or B5-PERF-01, or claim complete MusicXML conformance.
 
@@ -1253,8 +1253,8 @@ The option types `DictionaryAssessmentOptions`,
 - The MXL fuzz target includes the realistic compressed corpus fixture and
   accepts inputs up to 64 KiB.
 
-[Unreleased]: https://github.com/go-muse/go-musicxml/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/go-muse/go-musicxml/releases/tag/v0.1.0
+[Unreleased]: https://github.com/go-muse/musicxml/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/go-muse/musicxml/releases/tag/v0.1.0
 
 [bundled-data-notices]: THIRD_PARTY_NOTICES.md#embedded-copies-of-the-pinned-dictionary-data
 

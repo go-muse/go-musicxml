@@ -3,7 +3,7 @@ package musicxml
 import (
 	"sync"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // ProfileSourceXSDPreview explicitly selects the developmental single-pass

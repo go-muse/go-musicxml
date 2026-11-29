@@ -3,8 +3,8 @@ package musicxml
 import (
 	"context"
 
-	"github.com/go-muse/go-musicxml/internal/validationlink"
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/internal/validationlink"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // The adapter entry points of package validation, registered by it rather

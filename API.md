@@ -4,7 +4,7 @@ This document describes the public contract for the `v0.1` release line.
 
 ## Compatibility
 
-`go-musicxml` follows semantic import versioning. The module is still below
+`musicxml` follows semantic import versioning. The module is still below
 `v1`, so later minor releases may contain intentional breaking changes. Patch
 releases in the `v0.1.x` line should preserve source compatibility unless a
 security or data-integrity defect requires otherwise.
@@ -1166,7 +1166,7 @@ The [independent resource checkpoint](docs/validation/evidence/timeline-resource
 records ranges, allocation counts and controls. Shared-host timing noise remains;
 the medians do not establish universal throughput or default-budget capacity.
 
-The [PR 35 review](https://github.com/go-muse/go-musicxml/pull/35#discussion_r4246488604)
+The [PR 35 review](https://github.com/go-muse/musicxml/pull/35#discussion_r4246488604)
 additionally reported these matched local/timeline figures at `632a969`:
 
 | Model fixture | Local time | Timeline time | Cumulative allocation, local → timeline |

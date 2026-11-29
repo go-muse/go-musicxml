@@ -60,7 +60,7 @@ A follow-up comparison at repository commit
 
 - Pinned [upstream opus.xsd](https://github.com/w3c-cg/musicxml/blob/799e2defb2ece0ae7bafe08dcbcac25b2c631d53/schema/opus.xsd)
   has SHA-256 `e8256607b9255075f16c1d70ed53f8384ab6e3b9dc4c1f81291cdd1d56b0474a`.
-- The [repository copy](https://github.com/go-muse/go-musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/schema/musicxml-4.0/opus.xsd)
+- The [repository copy](https://github.com/go-muse/musicxml/blob/e486735cd6e4537e839ff67704b7768a9df3bdb3/schema/musicxml-4.0/opus.xsd)
   has SHA-256 `e490ee703d40a27616a36ca3c3f482649e6dbc9a46870c647f4557d2193f66bd`.
 - Named opus occurrence line locations and three annotation text hashes differ
   against the local copy. The difference includes annotation wording as

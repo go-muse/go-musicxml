@@ -158,10 +158,10 @@ Source support does not close XSD ENTITY membership, DTD ID domains, general
 validating-DTD semantics, external retrieval, dictionary consumers, original
 source history of current models, or the final performance obligation.
 
-[integrated-commit]: https://github.com/go-muse/go-musicxml/commit/2a00ad3294c44ec505edfd5312b5b6b642d5f4b2
-[implementation-commit]: https://github.com/go-muse/go-musicxml/commit/dcd148c1c80e2f179373571fa51f1537f08c218c
-[ci-commit]: https://github.com/go-muse/go-musicxml/commit/2c9d37be780287bd64d9f781f8ae77d615d4c501
-[ci-run]: https://github.com/go-muse/go-musicxml/actions/runs/38453204915/attempts/2
+[integrated-commit]: https://github.com/go-muse/musicxml/commit/2a00ad3294c44ec505edfd5312b5b6b642d5f4b2
+[implementation-commit]: https://github.com/go-muse/musicxml/commit/dcd148c1c80e2f179373571fa51f1537f08c218c
+[ci-commit]: https://github.com/go-muse/musicxml/commit/2c9d37be780287bd64d9f781f8ae77d615d4c501
+[ci-run]: https://github.com/go-muse/musicxml/actions/runs/38453204915/attempts/2
 
 ## Round 1 focused capacity and oracle evidence
 

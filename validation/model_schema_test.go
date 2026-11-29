@@ -6,7 +6,7 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/internal/xsd"
+	"github.com/go-muse/musicxml/internal/xsd"
 )
 
 func TestModelSchemaBridgeKeepsCurrentValue(t *testing.T) {

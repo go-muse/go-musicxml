@@ -2,7 +2,7 @@ package musicxml
 
 import (
 	"errors"
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 func (g *resourceGraphRun) walkImage(item graphExpansion, index uint64, v validation.ContextResult) error {

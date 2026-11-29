@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 var noticePaths = []string{
@@ -41,9 +41,9 @@ func TestVendoringRetainsExactDictionaryNotices(t *testing.T) {
 	}
 	consumer := t.TempDir()
 	files := map[string]string{
-		"go.mod": fmt.Sprintf("module example.com/bundled-dictionary-consumer\n\ngo %s\n\nrequire github.com/go-muse/go-musicxml v0.0.0\n\nreplace github.com/go-muse/go-musicxml => %q\n", goVersion, root),
+		"go.mod": fmt.Sprintf("module example.com/bundled-dictionary-consumer\n\ngo %s\n\nrequire github.com/go-muse/musicxml v0.0.0\n\nreplace github.com/go-muse/musicxml => %q\n", goVersion, root),
 		// Even a consumer that never calls BundledDictionarySource vendors its data.
-		"main.go": "package main\n\nimport _ \"github.com/go-muse/go-musicxml\"\n\nfunc main() {}\n",
+		"main.go": "package main\n\nimport _ \"github.com/go-muse/musicxml\"\n\nfunc main() {}\n",
 	}
 	for name, content := range files {
 		if err := os.WriteFile(filepath.Join(consumer, name), []byte(content), 0600); err != nil {
@@ -61,7 +61,7 @@ func TestVendoringRetainsExactDictionaryNotices(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		vendored := filepath.Join(consumer, "vendor", "github.com", "go-muse", "go-musicxml", "internal", "dictionarydata", "data", filepath.FromSlash(path))
+		vendored := filepath.Join(consumer, "vendor", "github.com", "go-muse", "musicxml", "internal", "dictionarydata", "data", filepath.FromSlash(path))
 		got, err := os.ReadFile(vendored)
 		if err != nil || !bytes.Equal(got, want) {
 			t.Errorf("vendored notice %s differs from its original bytes: %v", path, err)

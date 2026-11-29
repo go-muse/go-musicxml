@@ -5,7 +5,7 @@ import (
 	"math"
 	"strings"
 
-	"github.com/go-muse/go-musicxml/internal/xsd"
+	"github.com/go-muse/musicxml/internal/xsd"
 )
 
 type retainedLocationMeta struct {

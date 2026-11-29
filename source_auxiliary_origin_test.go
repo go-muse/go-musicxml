@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 func auxiliaryOriginTestEngine(t *testing.T, assembly validation.Assembly, projections ...validation.Plan) (*validation.Engine, validation.RuleKey) {

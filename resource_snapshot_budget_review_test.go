@@ -7,7 +7,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 func resourceReviewSampleRun(data []byte, graph bool, budget int64) error {

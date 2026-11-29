@@ -1,6 +1,6 @@
 package musicxml
 
-import "github.com/go-muse/go-musicxml/validation"
+import "github.com/go-muse/musicxml/validation"
 
 // A non-XML sentinel is exposed only to the DTD parser's between-declarations
 // dispatch. Read never crosses it, so a declaration cannot borrow caller input.

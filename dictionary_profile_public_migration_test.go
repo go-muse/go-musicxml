@@ -7,7 +7,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // This capture was executed from published main 5295080. It preserves complete

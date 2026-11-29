@@ -3,8 +3,8 @@ package musicxml
 import (
 	"testing"
 
-	"github.com/go-muse/go-musicxml/internal/xsd"
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/internal/xsd"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // publicValidationSchema converts a generated schema into the validation

@@ -3,7 +3,7 @@ package musicxml
 import (
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // This characterizes the bounded duration clause's note-element interpretation,

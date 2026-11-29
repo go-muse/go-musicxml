@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	v "github.com/go-muse/go-musicxml/validation"
+	v "github.com/go-muse/musicxml/validation"
 )
 
 // This is a caller-defined synthetic fact profile, not a MusicXML conformance

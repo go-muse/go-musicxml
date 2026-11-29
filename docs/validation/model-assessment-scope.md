@@ -424,7 +424,7 @@ The final initial-publication local snapshot
 150,000 counted fuzz executions and the required 27-root/8,548-subtest xmllint
 selection with zero skips/failures. Its equivalent published head
 `60c7a7702016630d68263f827716c77b5380d50f` subsequently passed all nine jobs in
-[CI run 38170367439](https://github.com/go-muse/go-musicxml/actions/runs/38170367439),
+[CI run 38170367439](https://github.com/go-muse/musicxml/actions/runs/38170367439),
 including **actual all-package 386 execution** in the Ubuntu test job and the
 required real-xmllint job. Local 386 compilation alone was not the runtime proof.
 
@@ -437,7 +437,7 @@ integrated. Final matched measurements exist in [API.md](../../API.md) and
 [CHANGELOG.md](../../CHANGELOG.md); no universal per-node cost is claimed.
 The pre-publication gates below are a historical snapshot. The corrected head
 `4c739e275bc68566ad7d20a4c8e2171ea11e6ad7` passed all nine jobs in
-[CI run 38174422528](https://github.com/go-muse/go-musicxml/actions/runs/38174422528),
+[CI run 38174422528](https://github.com/go-muse/musicxml/actions/runs/38174422528),
 including actual 386 execution and required real xmllint. The reviewer accepted
 the residual performance tradeoff for this batch subject to retaining the owned
 follow-up below. Initial-head CI does not accept later corrections or close the
@@ -484,7 +484,7 @@ median **27.02 ms / 11,705,376 allocated bytes/op / 123,632 allocations/op**
 versus **100.73 ms / 33,374,378 allocated bytes/op / 181,857 allocations/op**,
 or **3.73× / 2.85× / 1.47×**. These are fixture-specific warmed costs, not
 retained-budget or peak-memory figures. [API.md](../../API.md) retains the ranges
-and methodological caveats; the [review discussion](https://github.com/go-muse/go-musicxml/pull/34#discussion_r4243223274)
+and methodological caveats; the [review discussion](https://github.com/go-muse/musicxml/pull/34#discussion_r4243223274)
 records the conditional batch-5 acceptance and follow-up request.
 
 Closure requires matched remeasurement and a reviewed improvement or explicit

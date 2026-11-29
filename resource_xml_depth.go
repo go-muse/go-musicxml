@@ -3,7 +3,7 @@ package musicxml
 import (
 	"errors"
 	"fmt"
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // intrinsicXMLDepth deliberately applies MXLOptions to each XML representation

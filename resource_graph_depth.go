@@ -1,6 +1,6 @@
 package musicxml
 
-import "github.com/go-muse/go-musicxml/validation"
+import "github.com/go-muse/musicxml/validation"
 
 type graphDocumentTarget struct {
 	resource *graphResource

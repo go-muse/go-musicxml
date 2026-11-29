@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 func reviewGraphSource(t *testing.T, ctx context.Context, source string, options LinkedAssessmentOptions) (*resourceGraphRun, resourceIntrinsicResult, validation.ResourcePin, string) {

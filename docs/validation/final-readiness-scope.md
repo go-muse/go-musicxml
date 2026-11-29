@@ -69,4 +69,4 @@ tree; it is not an acceptance receipt for subsequent review corrections. Each
 later candidate requires its own exact-tree checks. These scope boundaries do
 not change with a successful verification run.
 
-[pr42-initial-receipt]: https://github.com/go-muse/go-musicxml/pull/42#issuecomment-6216656081
+[pr42-initial-receipt]: https://github.com/go-muse/musicxml/pull/42#issuecomment-6216656081

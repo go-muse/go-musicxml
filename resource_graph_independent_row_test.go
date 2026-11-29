@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 func finalQAFinding(b validation.AssessmentBundle, reason validation.Code, outcome validation.Outcome) bool {

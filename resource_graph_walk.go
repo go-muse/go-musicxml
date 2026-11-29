@@ -5,7 +5,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 type graphCanonicalKey struct {

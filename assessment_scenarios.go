@@ -1,6 +1,6 @@
 package musicxml
 
-import "github.com/go-muse/go-musicxml/validation"
+import "github.com/go-muse/musicxml/validation"
 
 // requiredDictionarySelections are the dictionary relations that the semantic
 // profiles require: canonical SMuFL names and IPA representation.

@@ -59,7 +59,7 @@ func TestBundledDictionaryLinkage(t *testing.T) {
 		if err := os.Mkdir(dir, 0o755); err != nil {
 			t.Fatal(err)
 		}
-		program := "package main\n\nimport (\n\t\"context\"\n\t\"io\"\n\t\"strings\"\n\n\t\"github.com/go-muse/go-musicxml\"\n)\n\n" +
+		program := "package main\n\nimport (\n\t\"context\"\n\t\"io\"\n\t\"strings\"\n\n\t\"github.com/go-muse/musicxml\"\n)\n\n" +
 			"func main() {\n\tctx := context.Background()\n\tr := strings.NewReader(\"<opus/>\")\n\t_, _, _ = ctx, r, io.Discard\n\t_, _ = " + call + "\n}\n"
 		if err := os.WriteFile(filepath.Join(dir, "main.go"), []byte(program), 0o644); err != nil {
 			t.Fatal(err)

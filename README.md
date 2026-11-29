@@ -1,11 +1,11 @@
-# go-musicxml
+# musicxml
 
-[![CI](https://github.com/go-muse/go-musicxml/actions/workflows/ci.yml/badge.svg)](https://github.com/go-muse/go-musicxml/actions/workflows/ci.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/go-muse/go-musicxml.svg)](https://pkg.go.dev/github.com/go-muse/go-musicxml)
-[![GitHub Release](https://img.shields.io/github/v/release/go-muse/go-musicxml)](https://github.com/go-muse/go-musicxml/releases/latest)
+[![CI](https://github.com/go-muse/musicxml/actions/workflows/ci.yml/badge.svg)](https://github.com/go-muse/musicxml/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/go-muse/musicxml.svg)](https://pkg.go.dev/github.com/go-muse/musicxml)
+[![GitHub Release](https://img.shields.io/github/v/release/go-muse/musicxml)](https://github.com/go-muse/musicxml/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-`go-musicxml` is a typed, pure-Go implementation of the MusicXML 4.0 data
+`musicxml` is a typed, pure-Go implementation of the MusicXML 4.0 data
 model. It reads, writes, validates, and constructs partwise scores, timewise
 scores, opus documents, and compressed `.mxl` packages.
 
@@ -27,7 +27,7 @@ race detection.
 ## Installation
 
 ```bash
-go get github.com/go-muse/go-musicxml@v0.1.0
+go get github.com/go-muse/musicxml@v0.1.0
 ```
 
 ## Quick start
@@ -40,7 +40,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/go-muse/go-musicxml"
+	"github.com/go-muse/musicxml"
 )
 
 func main() {
@@ -61,7 +61,7 @@ func main() {
 		len(score.Part),
 	)
 
-	score.MovementTitle = musicxml.Ptr("Edited with go-musicxml")
+	score.MovementTitle = musicxml.Ptr("Edited with musicxml")
 
 	if err := score.Validate(); err != nil {
 		log.Fatal(err)

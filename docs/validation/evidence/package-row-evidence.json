@@ -6749,469 +6749,469 @@
       "function": "TestAssessmentRunAccountedBytesStillChargeParsing",
       "line": 102,
       "end_line_bound": 123,
-      "file_sha256": "e4e0dca5834f10c07e2cff353e8eac29dbcdc0c15d9ecad0f894f8932ae78e91"
+      "file_sha256": "aaf524d9c21e6af57516234b05fe9260029405a151fce8f850eab3c02a18844b"
     },
     "assessment_run_test.go::TestAssessmentRunConfigurationBeforeInput": {
       "file": "assessment_run_test.go",
       "function": "TestAssessmentRunConfigurationBeforeInput",
       "line": 328,
       "end_line_bound": 363,
-      "file_sha256": "e4e0dca5834f10c07e2cff353e8eac29dbcdc0c15d9ecad0f894f8932ae78e91"
+      "file_sha256": "aaf524d9c21e6af57516234b05fe9260029405a151fce8f850eab3c02a18844b"
     },
     "assessment_run_test.go::TestAssessmentRunInterruptionsAndFinalizationBudgets": {
       "file": "assessment_run_test.go",
       "function": "TestAssessmentRunInterruptionsAndFinalizationBudgets",
       "line": 471,
       "end_line_bound": 566,
-      "file_sha256": "e4e0dca5834f10c07e2cff353e8eac29dbcdc0c15d9ecad0f894f8932ae78e91"
+      "file_sha256": "aaf524d9c21e6af57516234b05fe9260029405a151fce8f850eab3c02a18844b"
     },
     "assessment_run_test.go::TestAssessmentRunMixedChildrenShareNodesAndWork": {
       "file": "assessment_run_test.go",
       "function": "TestAssessmentRunMixedChildrenShareNodesAndWork",
       "line": 124,
       "end_line_bound": 205,
-      "file_sha256": "e4e0dca5834f10c07e2cff353e8eac29dbcdc0c15d9ecad0f894f8932ae78e91"
+      "file_sha256": "aaf524d9c21e6af57516234b05fe9260029405a151fce8f850eab3c02a18844b"
     },
     "assessment_run_test.go::TestAssessmentRunModelPreflightLifecycleAndNoEncoding": {
       "file": "assessment_run_test.go",
       "function": "TestAssessmentRunModelPreflightLifecycleAndNoEncoding",
       "line": 418,
       "end_line_bound": 470,
-      "file_sha256": "e4e0dca5834f10c07e2cff353e8eac29dbcdc0c15d9ecad0f894f8932ae78e91"
+      "file_sha256": "aaf524d9c21e6af57516234b05fe9260029405a151fce8f850eab3c02a18844b"
     },
     "assessment_run_test.go::TestAssessmentRunOriginalSourcePositionsAndConversionIdentity": {
       "file": "assessment_run_test.go",
       "function": "TestAssessmentRunOriginalSourcePositionsAndConversionIdentity",
       "line": 254,
       "end_line_bound": 327,
-      "file_sha256": "e4e0dca5834f10c07e2cff353e8eac29dbcdc0c15d9ecad0f894f8932ae78e91"
+      "file_sha256": "aaf524d9c21e6af57516234b05fe9260029405a151fce8f850eab3c02a18844b"
     },
     "assessment_run_test.go::TestAssessmentRunQualifiedFindingsCausesRelatedAndContext": {
       "file": "assessment_run_test.go",
       "function": "TestAssessmentRunQualifiedFindingsCausesRelatedAndContext",
       "line": 206,
       "end_line_bound": 253,
-      "file_sha256": "e4e0dca5834f10c07e2cff353e8eac29dbcdc0c15d9ecad0f894f8932ae78e91"
+      "file_sha256": "aaf524d9c21e6af57516234b05fe9260029405a151fce8f850eab3c02a18844b"
     },
     "assessment_run_test.go::TestAssessmentRunSharedAggregateSourceBytes": {
       "file": "assessment_run_test.go",
       "function": "TestAssessmentRunSharedAggregateSourceBytes",
       "line": 72,
       "end_line_bound": 101,
-      "file_sha256": "e4e0dca5834f10c07e2cff353e8eac29dbcdc0c15d9ecad0f894f8932ae78e91"
+      "file_sha256": "aaf524d9c21e6af57516234b05fe9260029405a151fce8f850eab3c02a18844b"
     },
     "auxiliary_container_context_test.go::TestAuxiliaryContainerMetadataMissingRequiredPath": {
       "file": "auxiliary_container_context_test.go",
       "function": "TestAuxiliaryContainerMetadataMissingRequiredPath",
       "line": 87,
       "end_line_bound": 100,
-      "file_sha256": "825f458dc2d7baf085197ce7e9b6c626f4038ba23741011d33ce605a36532b57"
+      "file_sha256": "8031a8a17ed47bc562c21ed12186fa61ce5e1b9551adcdc2f21f9c80f402e54d"
     },
     "auxiliary_container_context_test.go::TestAuxiliaryContainerMetadataPublished": {
       "file": "auxiliary_container_context_test.go",
       "function": "TestAuxiliaryContainerMetadataPublished",
       "line": 15,
       "end_line_bound": 51,
-      "file_sha256": "825f458dc2d7baf085197ce7e9b6c626f4038ba23741011d33ce605a36532b57"
+      "file_sha256": "8031a8a17ed47bc562c21ed12186fa61ce5e1b9551adcdc2f21f9c80f402e54d"
     },
     "auxiliary_container_context_test.go::TestAuxiliaryContainerMetadataTokensOrderAndIdentities": {
       "file": "auxiliary_container_context_test.go",
       "function": "TestAuxiliaryContainerMetadataTokensOrderAndIdentities",
       "line": 52,
       "end_line_bound": 86,
-      "file_sha256": "825f458dc2d7baf085197ce7e9b6c626f4038ba23741011d33ce605a36532b57"
+      "file_sha256": "8031a8a17ed47bc562c21ed12186fa61ce5e1b9551adcdc2f21f9c80f402e54d"
     },
     "auxiliary_sounds_context_test.go::TestAuxiliaryDiagnosticsCannotEraseViolation": {
       "file": "auxiliary_sounds_context_test.go",
       "function": "TestAuxiliaryDiagnosticsCannotEraseViolation",
       "line": 323,
       "end_line_bound": 351,
-      "file_sha256": "c3b7007bbbdb4d6ccfd587f3d70300e9efbac1a9cebca34d2fd79f35e4436d68"
+      "file_sha256": "46940665b442e22fe1c717a7b9b5e335391346da6546608198f943ca6953b442"
     },
     "auxiliary_sounds_context_test.go::TestAuxiliaryFrozenEightProfiles": {
       "file": "auxiliary_sounds_context_test.go",
       "function": "TestAuxiliaryFrozenEightProfiles",
       "line": 272,
       "end_line_bound": 322,
-      "file_sha256": "c3b7007bbbdb4d6ccfd587f3d70300e9efbac1a9cebca34d2fd79f35e4436d68"
+      "file_sha256": "46940665b442e22fe1c717a7b9b5e335391346da6546608198f943ca6953b442"
     },
     "auxiliary_sounds_context_test.go::TestAuxiliarySoundsAssemblyAndSourceOnly": {
       "file": "auxiliary_sounds_context_test.go",
       "function": "TestAuxiliarySoundsAssemblyAndSourceOnly",
       "line": 146,
       "end_line_bound": 196,
-      "file_sha256": "c3b7007bbbdb4d6ccfd587f3d70300e9efbac1a9cebca34d2fd79f35e4436d68"
+      "file_sha256": "46940665b442e22fe1c717a7b9b5e335391346da6546608198f943ca6953b442"
     },
     "auxiliary_sounds_context_test.go::TestAuxiliarySoundsBrokenGrammarRetainsKnownSound": {
       "file": "auxiliary_sounds_context_test.go",
       "function": "TestAuxiliarySoundsBrokenGrammarRetainsKnownSound",
       "line": 134,
       "end_line_bound": 145,
-      "file_sha256": "c3b7007bbbdb4d6ccfd587f3d70300e9efbac1a9cebca34d2fd79f35e4436d68"
+      "file_sha256": "46940665b442e22fe1c717a7b9b5e335391346da6546608198f943ca6953b442"
     },
     "auxiliary_sounds_context_test.go::TestAuxiliarySoundsCausalInvalidFields": {
       "file": "auxiliary_sounds_context_test.go",
       "function": "TestAuxiliarySoundsCausalInvalidFields",
       "line": 96,
       "end_line_bound": 133,
-      "file_sha256": "c3b7007bbbdb4d6ccfd587f3d70300e9efbac1a9cebca34d2fd79f35e4436d68"
+      "file_sha256": "46940665b442e22fe1c717a7b9b5e335391346da6546608198f943ca6953b442"
     },
     "auxiliary_sounds_context_test.go::TestAuxiliarySoundsDirectionalMappings": {
       "file": "auxiliary_sounds_context_test.go",
       "function": "TestAuxiliarySoundsDirectionalMappings",
       "line": 37,
       "end_line_bound": 95,
-      "file_sha256": "c3b7007bbbdb4d6ccfd587f3d70300e9efbac1a9cebca34d2fd79f35e4436d68"
+      "file_sha256": "46940665b442e22fe1c717a7b9b5e335391346da6546608198f943ca6953b442"
     },
     "auxiliary_sounds_context_test.go::TestAuxiliarySourceOwnershipAndBudgets": {
       "file": "auxiliary_sounds_context_test.go",
       "function": "TestAuxiliarySourceOwnershipAndBudgets",
       "line": 218,
       "end_line_bound": 271,
-      "file_sha256": "c3b7007bbbdb4d6ccfd587f3d70300e9efbac1a9cebca34d2fd79f35e4436d68"
+      "file_sha256": "46940665b442e22fe1c717a7b9b5e335391346da6546608198f943ca6953b442"
     },
     "auxiliary_sounds_context_test.go::TestAuxiliarySourceUnavailableEvidence": {
       "file": "auxiliary_sounds_context_test.go",
       "function": "TestAuxiliarySourceUnavailableEvidence",
       "line": 197,
       "end_line_bound": 217,
-      "file_sha256": "c3b7007bbbdb4d6ccfd587f3d70300e9efbac1a9cebca34d2fd79f35e4436d68"
+      "file_sha256": "46940665b442e22fe1c717a7b9b5e335391346da6546608198f943ca6953b442"
     },
     "auxiliary_source_assessment_test.go::TestAuxiliaryGeneratedSchemaMetadata": {
       "file": "auxiliary_source_assessment_test.go",
       "function": "TestAuxiliaryGeneratedSchemaMetadata",
       "line": 130,
       "end_line_bound": 154,
-      "file_sha256": "cbc7116f87469015ab6941077a1d94ee3e317d0032c7295afad4bd69158f031a"
+      "file_sha256": "2c64a9ef67bc2fc1e9153c6eeba97da05a0e6b6c9b724a884eafca0a4254d838"
     },
     "auxiliary_source_assessment_test.go::TestAuxiliarySourceAgainstOriginalSchema": {
       "file": "auxiliary_source_assessment_test.go",
       "function": "TestAuxiliarySourceAgainstOriginalSchema",
       "line": 115,
       "end_line_bound": 129,
-      "file_sha256": "cbc7116f87469015ab6941077a1d94ee3e317d0032c7295afad4bd69158f031a"
+      "file_sha256": "2c64a9ef67bc2fc1e9153c6eeba97da05a0e6b6c9b724a884eafca0a4254d838"
     },
     "auxiliary_source_assessment_test.go::TestAuxiliarySourceAssemblies": {
       "file": "auxiliary_source_assessment_test.go",
       "function": "TestAuxiliarySourceAssemblies",
       "line": 92,
       "end_line_bound": 114,
-      "file_sha256": "cbc7116f87469015ab6941077a1d94ee3e317d0032c7295afad4bd69158f031a"
+      "file_sha256": "2c64a9ef67bc2fc1e9153c6eeba97da05a0e6b6c9b724a884eafca0a4254d838"
     },
     "context_opus_test.go::TestContextOpusAssemblyContract": {
       "file": "context_opus_test.go",
       "function": "TestContextOpusAssemblyContract",
       "line": 62,
       "end_line_bound": 96,
-      "file_sha256": "0d83f78d3bb6f564e9296912a2b6a3e2862ad4379b01d847e6738c5957931668"
+      "file_sha256": "51af755116415ba226820195e1380856043a10a3278a46184d1d30f6dba2d707"
     },
     "context_opus_test.go::TestContextOpusLocalPaginationAcrossTargets": {
       "file": "context_opus_test.go",
       "function": "TestContextOpusLocalPaginationAcrossTargets",
       "line": 13,
       "end_line_bound": 61,
-      "file_sha256": "0d83f78d3bb6f564e9296912a2b6a3e2862ad4379b01d847e6738c5957931668"
+      "file_sha256": "51af755116415ba226820195e1380856043a10a3278a46184d1d30f6dba2d707"
     },
     "context_opus_test.go::TestContextOpusProjectionOwnershipAndLimits": {
       "file": "context_opus_test.go",
       "function": "TestContextOpusProjectionOwnershipAndLimits",
       "line": 97,
       "end_line_bound": 133,
-      "file_sha256": "0d83f78d3bb6f564e9296912a2b6a3e2862ad4379b01d847e6738c5957931668"
+      "file_sha256": "51af755116415ba226820195e1380856043a10a3278a46184d1d30f6dba2d707"
     },
     "link_context_test.go::TestLinkContextImagesGroupsAndScopedInstrument": {
       "file": "link_context_test.go",
       "function": "TestLinkContextImagesGroupsAndScopedInstrument",
       "line": 142,
       "end_line_bound": 179,
-      "file_sha256": "0972f5e2724bea5c15cae569356e57436a821b06de3831dfca0fe82ed3609ffe"
+      "file_sha256": "0eaf654dece3c1634bd023832d201eeec0fe09f0f3a7a860587350f4740e43ce"
     },
     "link_context_test.go::TestLinkContextIndependentInvalidHintAndUnavailableValue": {
       "file": "link_context_test.go",
       "function": "TestLinkContextIndependentInvalidHintAndUnavailableValue",
       "line": 244,
       "end_line_bound": 265,
-      "file_sha256": "0972f5e2724bea5c15cae569356e57436a821b06de3831dfca0fe82ed3609ffe"
+      "file_sha256": "0eaf654dece3c1634bd023832d201eeec0fe09f0f3a7a860587350f4740e43ce"
     },
     "link_context_test.go::TestLinkContextInvalidAndEmptyRemainDistinct": {
       "file": "link_context_test.go",
       "function": "TestLinkContextInvalidAndEmptyRemainDistinct",
       "line": 112,
       "end_line_bound": 141,
-      "file_sha256": "0972f5e2724bea5c15cae569356e57436a821b06de3831dfca0fe82ed3609ffe"
+      "file_sha256": "0eaf654dece3c1634bd023832d201eeec0fe09f0f3a7a860587350f4740e43ce"
     },
     "link_context_test.go::TestLinkContextModelCurrentFactsDoNotRecoverSourceHints": {
       "file": "link_context_test.go",
       "function": "TestLinkContextModelCurrentFactsDoNotRecoverSourceHints",
       "line": 217,
       "end_line_bound": 243,
-      "file_sha256": "0972f5e2724bea5c15cae569356e57436a821b06de3831dfca0fe82ed3609ffe"
+      "file_sha256": "0eaf654dece3c1634bd023832d201eeec0fe09f0f3a7a860587350f4740e43ce"
     },
     "link_context_test.go::TestLinkContextModelEditsAndOwnedReports": {
       "file": "link_context_test.go",
       "function": "TestLinkContextModelEditsAndOwnedReports",
       "line": 310,
       "end_line_bound": 345,
-      "file_sha256": "0972f5e2724bea5c15cae569356e57436a821b06de3831dfca0fe82ed3609ffe"
+      "file_sha256": "0eaf654dece3c1634bd023832d201eeec0fe09f0f3a7a860587350f4740e43ce"
     },
     "link_context_test.go::TestLinkContextNewTemporaryOwnersReleaseOnLimits": {
       "file": "link_context_test.go",
       "function": "TestLinkContextNewTemporaryOwnersReleaseOnLimits",
       "line": 396,
       "end_line_bound": 404,
-      "file_sha256": "0972f5e2724bea5c15cae569356e57436a821b06de3831dfca0fe82ed3609ffe"
+      "file_sha256": "0eaf654dece3c1634bd023832d201eeec0fe09f0f3a7a860587350f4740e43ce"
     },
     "link_context_test.go::TestLinkContextOpusFamiliesReuseLocalVersionAndPagination": {
       "file": "link_context_test.go",
       "function": "TestLinkContextOpusFamiliesReuseLocalVersionAndPagination",
       "line": 346,
       "end_line_bound": 395,
-      "file_sha256": "0972f5e2724bea5c15cae569356e57436a821b06de3831dfca0fe82ed3609ffe"
+      "file_sha256": "0eaf654dece3c1634bd023832d201eeec0fe09f0f3a7a860587350f4740e43ce"
     },
     "link_context_test.go::TestLinkContextSchemaHintsDiscoveryIsIndependent": {
       "file": "link_context_test.go",
       "function": "TestLinkContextSchemaHintsDiscoveryIsIndependent",
       "line": 180,
       "end_line_bound": 216,
-      "file_sha256": "0972f5e2724bea5c15cae569356e57436a821b06de3831dfca0fe82ed3609ffe"
+      "file_sha256": "0eaf654dece3c1634bd023832d201eeec0fe09f0f3a7a860587350f4740e43ce"
     },
     "link_context_test.go::TestLinkContextSourceAttachmentAndDefaults": {
       "file": "link_context_test.go",
       "function": "TestLinkContextSourceAttachmentAndDefaults",
       "line": 59,
       "end_line_bound": 111,
-      "file_sha256": "0972f5e2724bea5c15cae569356e57436a821b06de3831dfca0fe82ed3609ffe"
+      "file_sha256": "0eaf654dece3c1634bd023832d201eeec0fe09f0f3a7a860587350f4740e43ce"
     },
     "link_context_test.go::TestLinkContextTimewiseCreditAndForeignHomonyms": {
       "file": "link_context_test.go",
       "function": "TestLinkContextTimewiseCreditAndForeignHomonyms",
       "line": 266,
       "end_line_bound": 309,
-      "file_sha256": "0972f5e2724bea5c15cae569356e57436a821b06de3831dfca0fe82ed3609ffe"
+      "file_sha256": "0eaf654dece3c1634bd023832d201eeec0fe09f0f3a7a860587350f4740e43ce"
     },
     "link_intent_test.go::TestResourceXLinkBehaviorIntentMatrix": {
       "file": "link_intent_test.go",
       "function": "TestResourceXLinkBehaviorIntentMatrix",
       "line": 10,
       "end_line_bound": 70,
-      "file_sha256": "ff1a99b45f2bbe585d854b37bca395d3886d14920ad0ec2fb2a7061d7ecbcfbf"
+      "file_sha256": "55582bb77ace815e79aba023da19ba1f624afd8fb5a766ed4454f2acd5383e5b"
     },
     "mxl_assessment_zip_adversarial_test.go::TestMXLAssessmentZIPCRCAndDecompressionAreTechnical": {
       "file": "mxl_assessment_zip_adversarial_test.go",
       "function": "TestMXLAssessmentZIPCRCAndDecompressionAreTechnical",
       "line": 185,
       "end_line_bound": 224,
-      "file_sha256": "ec5c18f8e0617c399cadd7ba7e6a8496ae09f2235cca323f948e73fc02da294c"
+      "file_sha256": "32bbda5192e8080e820e17bf8d31d9609538443dbc209a8ad4d4898665d6a2cf"
     },
     "mxl_assessment_zip_adversarial_test.go::TestMXLAssessmentZIPCommentsAndFakeSignatures": {
       "file": "mxl_assessment_zip_adversarial_test.go",
       "function": "TestMXLAssessmentZIPCommentsAndFakeSignatures",
       "line": 140,
       "end_line_bound": 162,
-      "file_sha256": "ec5c18f8e0617c399cadd7ba7e6a8496ae09f2235cca323f948e73fc02da294c"
+      "file_sha256": "32bbda5192e8080e820e17bf8d31d9609538443dbc209a8ad4d4898665d6a2cf"
     },
     "mxl_assessment_zip_adversarial_test.go::TestMXLAssessmentZIPDeflateAndExactPrefixes": {
       "file": "mxl_assessment_zip_adversarial_test.go",
       "function": "TestMXLAssessmentZIPDeflateAndExactPrefixes",
       "line": 43,
       "end_line_bound": 63,
-      "file_sha256": "ec5c18f8e0617c399cadd7ba7e6a8496ae09f2235cca323f948e73fc02da294c"
+      "file_sha256": "32bbda5192e8080e820e17bf8d31d9609538443dbc209a8ad4d4898665d6a2cf"
     },
     "mxl_assessment_zip_adversarial_test.go::TestMXLAssessmentZIPEmptyAndTruncations": {
       "file": "mxl_assessment_zip_adversarial_test.go",
       "function": "TestMXLAssessmentZIPEmptyAndTruncations",
       "line": 395,
       "end_line_bound": 415,
-      "file_sha256": "ec5c18f8e0617c399cadd7ba7e6a8496ae09f2235cca323f948e73fc02da294c"
+      "file_sha256": "32bbda5192e8080e820e17bf8d31d9609538443dbc209a8ad4d4898665d6a2cf"
     },
     "mxl_assessment_zip_adversarial_test.go::TestMXLAssessmentZIPEnvelopeAndPolicy": {
       "file": "mxl_assessment_zip_adversarial_test.go",
       "function": "TestMXLAssessmentZIPEnvelopeAndPolicy",
       "line": 64,
       "end_line_bound": 139,
-      "file_sha256": "ec5c18f8e0617c399cadd7ba7e6a8496ae09f2235cca323f948e73fc02da294c"
+      "file_sha256": "32bbda5192e8080e820e17bf8d31d9609538443dbc209a8ad4d4898665d6a2cf"
     },
     "mxl_assessment_zip_adversarial_test.go::TestMXLAssessmentZIPExternalLegacyGap": {
       "file": "mxl_assessment_zip_adversarial_test.go",
       "function": "TestMXLAssessmentZIPExternalLegacyGap",
       "line": 249,
       "end_line_bound": 308,
-      "file_sha256": "ec5c18f8e0617c399cadd7ba7e6a8496ae09f2235cca323f948e73fc02da294c"
+      "file_sha256": "32bbda5192e8080e820e17bf8d31d9609538443dbc209a8ad4d4898665d6a2cf"
     },
     "mxl_assessment_zip_adversarial_test.go::TestMXLAssessmentZIPHeaderMatrix": {
       "file": "mxl_assessment_zip_adversarial_test.go",
       "function": "TestMXLAssessmentZIPHeaderMatrix",
       "line": 26,
       "end_line_bound": 42,
-      "file_sha256": "ec5c18f8e0617c399cadd7ba7e6a8496ae09f2235cca323f948e73fc02da294c"
+      "file_sha256": "32bbda5192e8080e820e17bf8d31d9609538443dbc209a8ad4d4898665d6a2cf"
     },
     "mxl_assessment_zip_adversarial_test.go::TestMXLAssessmentZIPLiteralNamesAndDirectory": {
       "file": "mxl_assessment_zip_adversarial_test.go",
       "function": "TestMXLAssessmentZIPLiteralNamesAndDirectory",
       "line": 322,
       "end_line_bound": 340,
-      "file_sha256": "ec5c18f8e0617c399cadd7ba7e6a8496ae09f2235cca323f948e73fc02da294c"
+      "file_sha256": "32bbda5192e8080e820e17bf8d31d9609538443dbc209a8ad4d4898665d6a2cf"
     },
     "mxl_assessment_zip_adversarial_test.go::TestMXLAssessmentZIPOverlappingRanges": {
       "file": "mxl_assessment_zip_adversarial_test.go",
       "function": "TestMXLAssessmentZIPOverlappingRanges",
       "line": 309,
       "end_line_bound": 321,
-      "file_sha256": "ec5c18f8e0617c399cadd7ba7e6a8496ae09f2235cca323f948e73fc02da294c"
+      "file_sha256": "32bbda5192e8080e820e17bf8d31d9609538443dbc209a8ad4d4898665d6a2cf"
     },
     "mxl_assessment_zip_adversarial_test.go::TestMXLAssessmentZIPPartialFactsAndNoAlias": {
       "file": "mxl_assessment_zip_adversarial_test.go",
       "function": "TestMXLAssessmentZIPPartialFactsAndNoAlias",
       "line": 163,
       "end_line_bound": 184,
-      "file_sha256": "ec5c18f8e0617c399cadd7ba7e6a8496ae09f2235cca323f948e73fc02da294c"
+      "file_sha256": "32bbda5192e8080e820e17bf8d31d9609538443dbc209a8ad4d4898665d6a2cf"
     },
     "mxl_assessment_zip_adversarial_test.go::TestMXLAssessmentZIPPhysicalSorting": {
       "file": "mxl_assessment_zip_adversarial_test.go",
       "function": "TestMXLAssessmentZIPPhysicalSorting",
       "line": 341,
       "end_line_bound": 360,
-      "file_sha256": "ec5c18f8e0617c399cadd7ba7e6a8496ae09f2235cca323f948e73fc02da294c"
+      "file_sha256": "32bbda5192e8080e820e17bf8d31d9609538443dbc209a8ad4d4898665d6a2cf"
     },
     "mxl_assessment_zip_budget_test.go::TestMXLAssessmentZIPAdmissionBeforeRead": {
       "file": "mxl_assessment_zip_budget_test.go",
       "function": "TestMXLAssessmentZIPAdmissionBeforeRead",
       "line": 161,
       "end_line_bound": 199,
-      "file_sha256": "5a6b12fef631b4f71e1ce0f2a979d32bab12a48bd62167ca8b85d5352438e182"
+      "file_sha256": "5ef2449683687fc2ff0663baf96078f8cdde350730752e7dcf144b37411dd8d4"
     },
     "mxl_assessment_zip_budget_test.go::TestMXLAssessmentZIPBorrowedByteOwnership": {
       "file": "mxl_assessment_zip_budget_test.go",
       "function": "TestMXLAssessmentZIPBorrowedByteOwnership",
       "line": 213,
       "end_line_bound": 239,
-      "file_sha256": "5a6b12fef631b4f71e1ce0f2a979d32bab12a48bd62167ca8b85d5352438e182"
+      "file_sha256": "5ef2449683687fc2ff0663baf96078f8cdde350730752e7dcf144b37411dd8d4"
     },
     "mxl_assessment_zip_budget_test.go::TestMXLAssessmentZIPBudgetsExactAndOneUnder": {
       "file": "mxl_assessment_zip_budget_test.go",
       "function": "TestMXLAssessmentZIPBudgetsExactAndOneUnder",
       "line": 15,
       "end_line_bound": 84,
-      "file_sha256": "5a6b12fef631b4f71e1ce0f2a979d32bab12a48bd62167ca8b85d5352438e182"
+      "file_sha256": "5ef2449683687fc2ff0663baf96078f8cdde350730752e7dcf144b37411dd8d4"
     },
     "mxl_assessment_zip_budget_test.go::TestMXLAssessmentZIPCallerReaderOwnership": {
       "file": "mxl_assessment_zip_budget_test.go",
       "function": "TestMXLAssessmentZIPCallerReaderOwnership",
       "line": 200,
       "end_line_bound": 212,
-      "file_sha256": "5a6b12fef631b4f71e1ce0f2a979d32bab12a48bd62167ca8b85d5352438e182"
+      "file_sha256": "5ef2449683687fc2ff0663baf96078f8cdde350730752e7dcf144b37411dd8d4"
     },
     "mxl_assessment_zip_budget_test.go::TestMXLAssessmentZIPCancellationAtEveryPoll": {
       "file": "mxl_assessment_zip_budget_test.go",
       "function": "TestMXLAssessmentZIPCancellationAtEveryPoll",
       "line": 240,
       "end_line_bound": 265,
-      "file_sha256": "5a6b12fef631b4f71e1ce0f2a979d32bab12a48bd62167ca8b85d5352438e182"
+      "file_sha256": "5ef2449683687fc2ff0663baf96078f8cdde350730752e7dcf144b37411dd8d4"
     },
     "mxl_assessment_zip_budget_test.go::TestMXLAssessmentZIPCompressedWorkWithoutOutput": {
       "file": "mxl_assessment_zip_budget_test.go",
       "function": "TestMXLAssessmentZIPCompressedWorkWithoutOutput",
       "line": 319,
       "end_line_bound": 334,
-      "file_sha256": "5a6b12fef631b4f71e1ce0f2a979d32bab12a48bd62167ca8b85d5352438e182"
+      "file_sha256": "5ef2449683687fc2ff0663baf96078f8cdde350730752e7dcf144b37411dd8d4"
     },
     "mxl_assessment_zip_budget_test.go::TestMXLAssessmentZIPEmptyDeflateBlocksBounded": {
       "file": "mxl_assessment_zip_budget_test.go",
       "function": "TestMXLAssessmentZIPEmptyDeflateBlocksBounded",
       "line": 335,
       "end_line_bound": 356,
-      "file_sha256": "5a6b12fef631b4f71e1ce0f2a979d32bab12a48bd62167ca8b85d5352438e182"
+      "file_sha256": "5ef2449683687fc2ff0663baf96078f8cdde350730752e7dcf144b37411dd8d4"
     },
     "mxl_assessment_zip_budget_test.go::TestMXLAssessmentZIPFiveLegacyCaps": {
       "file": "mxl_assessment_zip_budget_test.go",
       "function": "TestMXLAssessmentZIPFiveLegacyCaps",
       "line": 113,
       "end_line_bound": 160,
-      "file_sha256": "5a6b12fef631b4f71e1ce0f2a979d32bab12a48bd62167ca8b85d5352438e182"
+      "file_sha256": "5ef2449683687fc2ff0663baf96078f8cdde350730752e7dcf144b37411dd8d4"
     },
     "mxl_assessment_zip_budget_test.go::TestMXLAssessmentZIPOverflowAndHostInt": {
       "file": "mxl_assessment_zip_budget_test.go",
       "function": "TestMXLAssessmentZIPOverflowAndHostInt",
       "line": 266,
       "end_line_bound": 295,
-      "file_sha256": "5a6b12fef631b4f71e1ce0f2a979d32bab12a48bd62167ca8b85d5352438e182"
+      "file_sha256": "5ef2449683687fc2ff0663baf96078f8cdde350730752e7dcf144b37411dd8d4"
     },
     "mxl_assessment_zip_independent_test.go::TestIndependentZIPBorrowedAccount": {
       "file": "mxl_assessment_zip_independent_test.go",
       "function": "TestIndependentZIPBorrowedAccount",
       "line": 365,
       "end_line_bound": 393,
-      "file_sha256": "8dda432a74f7a3528a2b03b1639e42ed1c43e40b48af19405d849150f5328afb"
+      "file_sha256": "3b9be7c1e978e49bcaa1e9a6b51d8f488518e76bba9fea5bc7b1ae8075345d12"
     },
     "mxl_assessment_zip_independent_test.go::TestIndependentZIPHiddenOutputStillCharged": {
       "file": "mxl_assessment_zip_independent_test.go",
       "function": "TestIndependentZIPHiddenOutputStillCharged",
       "line": 194,
       "end_line_bound": 221,
-      "file_sha256": "8dda432a74f7a3528a2b03b1639e42ed1c43e40b48af19405d849150f5328afb"
+      "file_sha256": "3b9be7c1e978e49bcaa1e9a6b51d8f488518e76bba9fea5bc7b1ae8075345d12"
     },
     "mxl_assessment_zip_independent_test.go::TestIndependentZIPWrappedCountAndPreallocation": {
       "file": "mxl_assessment_zip_independent_test.go",
       "function": "TestIndependentZIPWrappedCountAndPreallocation",
       "line": 394,
       "end_line_bound": 419,
-      "file_sha256": "8dda432a74f7a3528a2b03b1639e42ed1c43e40b48af19405d849150f5328afb"
+      "file_sha256": "3b9be7c1e978e49bcaa1e9a6b51d8f488518e76bba9fea5bc7b1ae8075345d12"
     },
     "mxl_assessment_zip_test.go::TestMXLAssessmentZIPDescriptors": {
       "file": "mxl_assessment_zip_test.go",
       "function": "TestMXLAssessmentZIPDescriptors",
       "line": 173,
       "end_line_bound": 189,
-      "file_sha256": "abc6745fcdf4b5cb36b00ae8fb56ba2c7a0acd278356762d05e6496786eac686"
+      "file_sha256": "cedfca6c9e077dc4c063d1c84b38741fd438297bc69cca1ad3ddd9a97199bcd3"
     },
     "mxl_assessment_zip_test.go::TestMXLAssessmentZIPMismatchIsTechnical": {
       "file": "mxl_assessment_zip_test.go",
       "function": "TestMXLAssessmentZIPMismatchIsTechnical",
       "line": 190,
       "end_line_bound": 201,
-      "file_sha256": "abc6745fcdf4b5cb36b00ae8fb56ba2c7a0acd278356762d05e6496786eac686"
+      "file_sha256": "cedfca6c9e077dc4c063d1c84b38741fd438297bc69cca1ad3ddd9a97199bcd3"
     },
     "mxl_assessment_zip_test.go::TestMXLAssessmentZIPRawHeaders": {
       "file": "mxl_assessment_zip_test.go",
       "function": "TestMXLAssessmentZIPRawHeaders",
       "line": 150,
       "end_line_bound": 172,
-      "file_sha256": "abc6745fcdf4b5cb36b00ae8fb56ba2c7a0acd278356762d05e6496786eac686"
+      "file_sha256": "cedfca6c9e077dc4c063d1c84b38741fd438297bc69cca1ad3ddd9a97199bcd3"
     },
     "package_catalog_test.go::TestPackageIntrinsicSourceDiscoveryAvailableForEveryAssembly": {
       "file": "package_catalog_test.go",
       "function": "TestPackageIntrinsicSourceDiscoveryAvailableForEveryAssembly",
       "line": 235,
       "end_line_bound": 277,
-      "file_sha256": "9bdee31e296aacb752859618160750eb50c442f70975d7b15d92457e85d3e142"
+      "file_sha256": "2252104bf850c33c343cc96d4ddbcbd2f5af3c5cbaa72af06027896bce03967a"
     },
     "package_catalog_test.go::TestPackageProfilesDoNotMutateFrozenEight": {
       "file": "package_catalog_test.go",
       "function": "TestPackageProfilesDoNotMutateFrozenEight",
       "line": 226,
       "end_line_bound": 234,
-      "file_sha256": "9bdee31e296aacb752859618160750eb50c442f70975d7b15d92457e85d3e142"
+      "file_sha256": "2252104bf850c33c343cc96d4ddbcbd2f5af3c5cbaa72af06027896bce03967a"
     },
     "package_catalog_test.go::TestPackageProfilesExactSelectionAndMetadata": {
       "file": "package_catalog_test.go",
       "function": "TestPackageProfilesExactSelectionAndMetadata",
       "line": 14,
       "end_line_bound": 113,
-      "file_sha256": "9bdee31e296aacb752859618160750eb50c442f70975d7b15d92457e85d3e142"
+      "file_sha256": "2252104bf850c33c343cc96d4ddbcbd2f5af3c5cbaa72af06027896bce03967a"
     },
     "package_catalog_test.go::TestPackageProfilesPinCompleteIntrinsicTable": {
       "file": "package_catalog_test.go",
       "function": "TestPackageProfilesPinCompleteIntrinsicTable",
       "line": 114,
       "end_line_bound": 161,
-      "file_sha256": "9bdee31e296aacb752859618160750eb50c442f70975d7b15d92457e85d3e142"
+      "file_sha256": "2252104bf850c33c343cc96d4ddbcbd2f5af3c5cbaa72af06027896bce03967a"
     },
     "package_catalog_test.go::TestPackageProfilesRejectWrongEntryPointProfiles": {
       "file": "package_catalog_test.go",
       "function": "TestPackageProfilesRejectWrongEntryPointProfiles",
       "line": 206,
       "end_line_bound": 225,
-      "file_sha256": "9bdee31e296aacb752859618160750eb50c442f70975d7b15d92457e85d3e142"
+      "file_sha256": "2252104bf850c33c343cc96d4ddbcbd2f5af3c5cbaa72af06027896bce03967a"
     },
     "package_verification_pipeline_test.go::TestPackageVerificationPipeline": {
       "file": "package_verification_pipeline_test.go",
@@ -7225,749 +7225,749 @@
       "function": "TestResourceBodyEmptyCloseFailureAndNoProgress",
       "line": 110,
       "end_line_bound": 142,
-      "file_sha256": "84eff3e9a6e946b4544927c0963830ce4e874d717c52170b771c55a1f12f7495"
+      "file_sha256": "5be399a3e7cdc7386f30a96efab8e608ea742d86eca923970b086a9359198fa9"
     },
     "resource_body_test.go::TestResourceBodyEveryReturnedStreamCharged": {
       "file": "resource_body_test.go",
       "function": "TestResourceBodyEveryReturnedStreamCharged",
       "line": 94,
       "end_line_bound": 109,
-      "file_sha256": "84eff3e9a6e946b4544927c0963830ce4e874d717c52170b771c55a1f12f7495"
+      "file_sha256": "5be399a3e7cdc7386f30a96efab8e608ea742d86eca923970b086a9359198fa9"
     },
     "resource_body_test.go::TestResourceBodyOwnedVerifiedAndClosed": {
       "file": "resource_body_test.go",
       "function": "TestResourceBodyOwnedVerifiedAndClosed",
       "line": 32,
       "end_line_bound": 57,
-      "file_sha256": "84eff3e9a6e946b4544927c0963830ce4e874d717c52170b771c55a1f12f7495"
+      "file_sha256": "5be399a3e7cdc7386f30a96efab8e608ea742d86eca923970b086a9359198fa9"
     },
     "resource_graph_admission_regression_test.go::TestResourceGraphChecksLinkedQuotaBeforeResolver": {
       "file": "resource_graph_admission_regression_test.go",
       "function": "TestResourceGraphChecksLinkedQuotaBeforeResolver",
       "line": 14,
       "end_line_bound": 44,
-      "file_sha256": "4c06e88377065d58034cf48cb6e943e5e8de4032ad611be479f5e81fe9eb99c1"
+      "file_sha256": "01be25b7801badbdee1d08260e5db7d0205be4c46b14a8e88097273a0a89dbe2"
     },
     "resource_graph_aggregate_budget_test.go::TestResourceGraphAggregateModelAttributeBoundary": {
       "file": "resource_graph_aggregate_budget_test.go",
       "function": "TestResourceGraphAggregateModelAttributeBoundary",
       "line": 199,
       "end_line_bound": 201,
-      "file_sha256": "69c88c2595a5587cf416ec63d6a5664b6c739fa1adc9d60e7ae6830a237e0f15"
+      "file_sha256": "4fd0fbfea69adf837694843347a2dffa6fff40f7a3afe82d6538a41276248aa6"
     },
     "resource_graph_aggregate_budget_test.go::TestResourceGraphAggregateSourceIDBoundary": {
       "file": "resource_graph_aggregate_budget_test.go",
       "function": "TestResourceGraphAggregateSourceIDBoundary",
       "line": 196,
       "end_line_bound": 198,
-      "file_sha256": "69c88c2595a5587cf416ec63d6a5664b6c739fa1adc9d60e7ae6830a237e0f15"
+      "file_sha256": "4fd0fbfea69adf837694843347a2dffa6fff40f7a3afe82d6538a41276248aa6"
     },
     "resource_graph_failure_transfer_test.go::TestQACurrentPackagePostExportAdmissionPreservesKnownChildReport": {
       "file": "resource_graph_failure_transfer_test.go",
       "function": "TestQACurrentPackagePostExportAdmissionPreservesKnownChildReport",
       "line": 156,
       "end_line_bound": 188,
-      "file_sha256": "3fdd0e7204346ef6ace40b0a3328317e4bec8b5dcc18e11b86fb641d69633bf6"
+      "file_sha256": "47ad0daff40d417352b1c7a1384977d9f90c5cdcf08f1867b7b101437be12aef"
     },
     "resource_graph_failure_transfer_test.go::TestQAExternalChildPostExportAdmissionPreservesKnownChildReport": {
       "file": "resource_graph_failure_transfer_test.go",
       "function": "TestQAExternalChildPostExportAdmissionPreservesKnownChildReport",
       "line": 202,
       "end_line_bound": 231,
-      "file_sha256": "3fdd0e7204346ef6ace40b0a3328317e4bec8b5dcc18e11b86fb641d69633bf6"
+      "file_sha256": "47ad0daff40d417352b1c7a1384977d9f90c5cdcf08f1867b7b101437be12aef"
     },
     "resource_graph_failure_transfer_test.go::TestQANestedSourcePostExportAdmissionPreservesKnownChildReport": {
       "file": "resource_graph_failure_transfer_test.go",
       "function": "TestQANestedSourcePostExportAdmissionPreservesKnownChildReport",
       "line": 127,
       "end_line_bound": 155,
-      "file_sha256": "3fdd0e7204346ef6ace40b0a3328317e4bec8b5dcc18e11b86fb641d69633bf6"
+      "file_sha256": "47ad0daff40d417352b1c7a1384977d9f90c5cdcf08f1867b7b101437be12aef"
     },
     "resource_graph_failure_transfer_test.go::TestQAPrimaryPostExportBufferRefusalPreservesKnownChildReport": {
       "file": "resource_graph_failure_transfer_test.go",
       "function": "TestQAPrimaryPostExportBufferRefusalPreservesKnownChildReport",
       "line": 104,
       "end_line_bound": 126,
-      "file_sha256": "3fdd0e7204346ef6ace40b0a3328317e4bec8b5dcc18e11b86fb641d69633bf6"
+      "file_sha256": "47ad0daff40d417352b1c7a1384977d9f90c5cdcf08f1867b7b101437be12aef"
     },
     "resource_graph_failure_transfer_test.go::TestQAPrimaryPostExportCancellationPreservesKnownChildReport": {
       "file": "resource_graph_failure_transfer_test.go",
       "function": "TestQAPrimaryPostExportCancellationPreservesKnownChildReport",
       "line": 189,
       "end_line_bound": 201,
-      "file_sha256": "3fdd0e7204346ef6ace40b0a3328317e4bec8b5dcc18e11b86fb641d69633bf6"
+      "file_sha256": "47ad0daff40d417352b1c7a1384977d9f90c5cdcf08f1867b7b101437be12aef"
     },
     "resource_graph_failure_transfer_test.go::TestQAPrimaryPostExportStepRefusalPreservesKnownChildReport": {
       "file": "resource_graph_failure_transfer_test.go",
       "function": "TestQAPrimaryPostExportStepRefusalPreservesKnownChildReport",
       "line": 44,
       "end_line_bound": 103,
-      "file_sha256": "3fdd0e7204346ef6ace40b0a3328317e4bec8b5dcc18e11b86fb641d69633bf6"
+      "file_sha256": "47ad0daff40d417352b1c7a1384977d9f90c5cdcf08f1867b7b101437be12aef"
     },
     "resource_graph_group_test.go::TestResourceGraphGroupMatchExactStringsRemainOptional": {
       "file": "resource_graph_group_test.go",
       "function": "TestResourceGraphGroupMatchExactStringsRemainOptional",
       "line": 59,
       "end_line_bound": 104,
-      "file_sha256": "34364e07b1cbde2cdd5b24ed581a01c8265b3f76b0af27a611fdc48849bdb767"
+      "file_sha256": "66e4b2e3570ddfae6cf275984c3e8ba14c97f046392429f08bb054aa810bdc85"
     },
     "resource_graph_group_test.go::TestResourceGraphGroupMatchUnavailableEvidence": {
       "file": "resource_graph_group_test.go",
       "function": "TestResourceGraphGroupMatchUnavailableEvidence",
       "line": 126,
       "end_line_bound": 164,
-      "file_sha256": "34364e07b1cbde2cdd5b24ed581a01c8265b3f76b0af27a611fdc48849bdb767"
+      "file_sha256": "66e4b2e3570ddfae6cf275984c3e8ba14c97f046392429f08bb054aa810bdc85"
     },
     "resource_graph_group_test.go::TestResourceGraphGroupMatchUsesExactLinkAndTarget": {
       "file": "resource_graph_group_test.go",
       "function": "TestResourceGraphGroupMatchUsesExactLinkAndTarget",
       "line": 105,
       "end_line_bound": 125,
-      "file_sha256": "34364e07b1cbde2cdd5b24ed581a01c8265b3f76b0af27a611fdc48849bdb767"
+      "file_sha256": "66e4b2e3570ddfae6cf275984c3e8ba14c97f046392429f08bb054aa810bdc85"
     },
     "resource_graph_independent_metadata_test.go::TestFinalQAAssociationTargetMatrix": {
       "file": "resource_graph_independent_metadata_test.go",
       "function": "TestFinalQAAssociationTargetMatrix",
       "line": 248,
       "end_line_bound": 338,
-      "file_sha256": "1520f53eeb149cab85c7f378c8c101027d1f82ddd6fbae0c7d89712ccd697fa0"
+      "file_sha256": "a759ce2a2e0c8f4ff924357c2fc096db88e76a1edc6fb9adcf41aa60ecbffbf4"
     },
     "resource_graph_independent_metadata_test.go::TestFinalQAFileMetadataExternalTargets": {
       "file": "resource_graph_independent_metadata_test.go",
       "function": "TestFinalQAFileMetadataExternalTargets",
       "line": 159,
       "end_line_bound": 247,
-      "file_sha256": "1520f53eeb149cab85c7f378c8c101027d1f82ddd6fbae0c7d89712ccd697fa0"
+      "file_sha256": "a759ce2a2e0c8f4ff924357c2fc096db88e76a1edc6fb9adcf41aa60ecbffbf4"
     },
     "resource_graph_independent_metadata_test.go::TestFinalQAPrimaryRetrievalAdviceMatrix": {
       "file": "resource_graph_independent_metadata_test.go",
       "function": "TestFinalQAPrimaryRetrievalAdviceMatrix",
       "line": 339,
       "end_line_bound": 403,
-      "file_sha256": "1520f53eeb149cab85c7f378c8c101027d1f82ddd6fbae0c7d89712ccd697fa0"
+      "file_sha256": "a759ce2a2e0c8f4ff924357c2fc096db88e76a1edc6fb9adcf41aa60ecbffbf4"
     },
     "resource_graph_independent_metadata_test.go::TestFinalQAPublicRoleOrchestration": {
       "file": "resource_graph_independent_metadata_test.go",
       "function": "TestFinalQAPublicRoleOrchestration",
       "line": 35,
       "end_line_bound": 158,
-      "file_sha256": "1520f53eeb149cab85c7f378c8c101027d1f82ddd6fbae0c7d89712ccd697fa0"
+      "file_sha256": "a759ce2a2e0c8f4ff924357c2fc096db88e76a1edc6fb9adcf41aa60ecbffbf4"
     },
     "resource_graph_independent_partial_test.go::TestFinalQAEmptyFragmentCannotInventRoot": {
       "file": "resource_graph_independent_partial_test.go",
       "function": "TestFinalQAEmptyFragmentCannotInventRoot",
       "line": 213,
       "end_line_bound": 268,
-      "file_sha256": "ed94831e309c8a1dcca91991acc5a2a8e7f6dee78e902de6ea0bd15c08b5f85f"
+      "file_sha256": "0ae671a4fa48dbb5a141e57097312b77094d6a5ea749757e1906d78552dc317d"
     },
     "resource_graph_independent_partial_test.go::TestFinalQAKnownWrongKindSurvivesLaterFailure": {
       "file": "resource_graph_independent_partial_test.go",
       "function": "TestFinalQAKnownWrongKindSurvivesLaterFailure",
       "line": 269,
       "end_line_bound": 308,
-      "file_sha256": "ed94831e309c8a1dcca91991acc5a2a8e7f6dee78e902de6ea0bd15c08b5f85f"
+      "file_sha256": "0ae671a4fa48dbb5a141e57097312b77094d6a5ea749757e1906d78552dc317d"
     },
     "resource_graph_independent_partial_test.go::TestFinalQAPartialTargetAcrossEntrypoints": {
       "file": "resource_graph_independent_partial_test.go",
       "function": "TestFinalQAPartialTargetAcrossEntrypoints",
       "line": 54,
       "end_line_bound": 136,
-      "file_sha256": "ed94831e309c8a1dcca91991acc5a2a8e7f6dee78e902de6ea0bd15c08b5f85f"
+      "file_sha256": "0ae671a4fa48dbb5a141e57097312b77094d6a5ea749757e1906d78552dc317d"
     },
     "resource_graph_independent_partial_test.go::TestFinalQAPartialTargetAdmissionGuardsAndCleanup": {
       "file": "resource_graph_independent_partial_test.go",
       "function": "TestFinalQAPartialTargetAdmissionGuardsAndCleanup",
       "line": 137,
       "end_line_bound": 212,
-      "file_sha256": "ed94831e309c8a1dcca91991acc5a2a8e7f6dee78e902de6ea0bd15c08b5f85f"
+      "file_sha256": "0ae671a4fa48dbb5a141e57097312b77094d6a5ea749757e1906d78552dc317d"
     },
     "resource_graph_independent_row_test.go::TestFinalQACompressedLinkFamilyBases": {
       "file": "resource_graph_independent_row_test.go",
       "function": "TestFinalQACompressedLinkFamilyBases",
       "line": 122,
       "end_line_bound": 182,
-      "file_sha256": "1d153af806e3f7f4eff4222bd760b8df207b7be7ab9035f0d24675ff7f678aa6"
+      "file_sha256": "bb9a42b59b1a24e6096f5c0ea39550a01b8a5c9ca2a92986314b3fbffbc3a1c0"
     },
     "resource_graph_independent_row_test.go::TestFinalQAImageSemanticTargets": {
       "file": "resource_graph_independent_row_test.go",
       "function": "TestFinalQAImageSemanticTargets",
       "line": 22,
       "end_line_bound": 121,
-      "file_sha256": "1d153af806e3f7f4eff4222bd760b8df207b7be7ab9035f0d24675ff7f678aa6"
+      "file_sha256": "bb9a42b59b1a24e6096f5c0ea39550a01b8a5c9ca2a92986314b3fbffbc3a1c0"
     },
     "resource_graph_independent_row_test.go::TestFinalQALocalAttachmentSourceModelAxes": {
       "file": "resource_graph_independent_row_test.go",
       "function": "TestFinalQALocalAttachmentSourceModelAxes",
       "line": 368,
       "end_line_bound": 420,
-      "file_sha256": "1d153af806e3f7f4eff4222bd760b8df207b7be7ab9035f0d24675ff7f678aa6"
+      "file_sha256": "bb9a42b59b1a24e6096f5c0ea39550a01b8a5c9ca2a92986314b3fbffbc3a1c0"
     },
     "resource_graph_independent_row_test.go::TestFinalQAMimetypeAdvisoryAndLegacyOmission": {
       "file": "resource_graph_independent_row_test.go",
       "function": "TestFinalQAMimetypeAdvisoryAndLegacyOmission",
       "line": 223,
       "end_line_bound": 279,
-      "file_sha256": "1d153af806e3f7f4eff4222bd760b8df207b7be7ab9035f0d24675ff7f678aa6"
+      "file_sha256": "bb9a42b59b1a24e6096f5c0ea39550a01b8a5c9ca2a92986314b3fbffbc3a1c0"
     },
     "resource_graph_independent_row_test.go::TestFinalQAMimetypePrefixSemanticClassifiers": {
       "file": "resource_graph_independent_row_test.go",
       "function": "TestFinalQAMimetypePrefixSemanticClassifiers",
       "line": 183,
       "end_line_bound": 222,
-      "file_sha256": "1d153af806e3f7f4eff4222bd760b8df207b7be7ab9035f0d24675ff7f678aa6"
+      "file_sha256": "bb9a42b59b1a24e6096f5c0ea39550a01b8a5c9ca2a92986314b3fbffbc3a1c0"
     },
     "resource_graph_independent_row_test.go::TestFinalQARootKindsAndFirstMediaPublic": {
       "file": "resource_graph_independent_row_test.go",
       "function": "TestFinalQARootKindsAndFirstMediaPublic",
       "line": 303,
       "end_line_bound": 367,
-      "file_sha256": "1d153af806e3f7f4eff4222bd760b8df207b7be7ab9035f0d24675ff7f678aa6"
+      "file_sha256": "bb9a42b59b1a24e6096f5c0ea39550a01b8a5c9ca2a92986314b3fbffbc3a1c0"
     },
     "resource_graph_independent_row_test.go::TestFinalQAUTF8EntryAdvicePublic": {
       "file": "resource_graph_independent_row_test.go",
       "function": "TestFinalQAUTF8EntryAdvicePublic",
       "line": 280,
       "end_line_bound": 302,
-      "file_sha256": "1d153af806e3f7f4eff4222bd760b8df207b7be7ab9035f0d24675ff7f678aa6"
+      "file_sha256": "bb9a42b59b1a24e6096f5c0ea39550a01b8a5c9ca2a92986314b3fbffbc3a1c0"
     },
     "resource_graph_independent_target_kind_test.go::TestFinalQAOpusScoreTargetKinds": {
       "file": "resource_graph_independent_target_kind_test.go",
       "function": "TestFinalQAOpusScoreTargetKinds",
       "line": 12,
       "end_line_bound": 52,
-      "file_sha256": "9fafdc266b450a02d7cc8efc191dfb27a582c13f68196626aab488ef4cd51c28"
+      "file_sha256": "a014da954978b4aaf6ef87d25910fbd138dac0d3ef2e645ff6c4ed335215819c"
     },
     "resource_graph_independent_xml_depth_test.go::TestFinalQAMXLXMLDepthDoesNotBoundGraphHops": {
       "file": "resource_graph_independent_xml_depth_test.go",
       "function": "TestFinalQAMXLXMLDepthDoesNotBoundGraphHops",
       "line": 93,
       "end_line_bound": 133,
-      "file_sha256": "5fa5be6b4a012a8d4c464a55baf6f8df5a4de67b31e78dae46e41c832a94fc4b"
+      "file_sha256": "047f9c64ef9b05f5c56d6e2dd2072cbb5f7d679a3d175f0dec80d3ec01aa6c3c"
     },
     "resource_graph_independent_xml_depth_test.go::TestFinalQAMXLXMLDepthIsIndependent": {
       "file": "resource_graph_independent_xml_depth_test.go",
       "function": "TestFinalQAMXLXMLDepthIsIndependent",
       "line": 17,
       "end_line_bound": 92,
-      "file_sha256": "5fa5be6b4a012a8d4c464a55baf6f8df5a4de67b31e78dae46e41c832a94fc4b"
+      "file_sha256": "047f9c64ef9b05f5c56d6e2dd2072cbb5f7d679a3d175f0dec80d3ec01aa6c3c"
     },
     "resource_graph_independent_xml_depth_test.go::TestFinalQANestedXMLDepthCacheContext": {
       "file": "resource_graph_independent_xml_depth_test.go",
       "function": "TestFinalQANestedXMLDepthCacheContext",
       "line": 134,
       "end_line_bound": 197,
-      "file_sha256": "5fa5be6b4a012a8d4c464a55baf6f8df5a4de67b31e78dae46e41c832a94fc4b"
+      "file_sha256": "047f9c64ef9b05f5c56d6e2dd2072cbb5f7d679a3d175f0dec80d3ec01aa6c3c"
     },
     "resource_graph_lease_regression_test.go::TestResourceGraphAssociationWorkingLeases": {
       "file": "resource_graph_lease_regression_test.go",
       "function": "TestResourceGraphAssociationWorkingLeases",
       "line": 102,
       "end_line_bound": 115,
-      "file_sha256": "63bf0c99b2123d585823426037d8af4e7ed8779d1d940f34407699c1585f5f01"
+      "file_sha256": "b677c1a53cde240289c69ca593126a1cd3dbb8cb6578e2ea244d7d7f2f765e93"
     },
     "resource_graph_lease_regression_test.go::TestResourceGraphFragmentWorkingLeases": {
       "file": "resource_graph_lease_regression_test.go",
       "function": "TestResourceGraphFragmentWorkingLeases",
       "line": 116,
       "end_line_bound": 128,
-      "file_sha256": "63bf0c99b2123d585823426037d8af4e7ed8779d1d940f34407699c1585f5f01"
+      "file_sha256": "b677c1a53cde240289c69ca593126a1cd3dbb8cb6578e2ea244d7d7f2f765e93"
     },
     "resource_graph_metadata_test.go::TestResourceGraphImageMetadataIsExplicitOwnedAdvice": {
       "file": "resource_graph_metadata_test.go",
       "function": "TestResourceGraphImageMetadataIsExplicitOwnedAdvice",
       "line": 18,
       "end_line_bound": 54,
-      "file_sha256": "72e0c08a5b518e5a5e69b3fa48376a416e7bbeb5def049fb85b7fd58ff3f5a80"
+      "file_sha256": "16c33bd8761f39f664dc95fef23af7d0e6f3518c5770883e850ce0b6d9f86404"
     },
     "resource_graph_metadata_test.go::TestResourceGraphInstrumentAssociationRequiresExactProvider": {
       "file": "resource_graph_metadata_test.go",
       "function": "TestResourceGraphInstrumentAssociationRequiresExactProvider",
       "line": 55,
       "end_line_bound": 83,
-      "file_sha256": "72e0c08a5b518e5a5e69b3fa48376a416e7bbeb5def049fb85b7fd58ff3f5a80"
+      "file_sha256": "16c33bd8761f39f664dc95fef23af7d0e6f3518c5770883e850ce0b6d9f86404"
     },
     "resource_graph_test.go::TestResourceGraphFiniteCyclesAndVerifiedParseReuse": {
       "file": "resource_graph_test.go",
       "function": "TestResourceGraphFiniteCyclesAndVerifiedParseReuse",
       "line": 84,
       "end_line_bound": 97,
-      "file_sha256": "fdc2bfd17e634929d01d213269b3475d85de8a3e55003188e3b6ce8a7c93d020"
+      "file_sha256": "9f6fc8bfcb56d579e6f14fa7dde13dc9216332346c1f5391e6ac568b3ecc70be"
     },
     "resource_graph_test.go::TestResourceGraphNoResolverForUnselectedOrInvalidHref": {
       "file": "resource_graph_test.go",
       "function": "TestResourceGraphNoResolverForUnselectedOrInvalidHref",
       "line": 98,
       "end_line_bound": 119,
-      "file_sha256": "fdc2bfd17e634929d01d213269b3475d85de8a3e55003188e3b6ce8a7c93d020"
+      "file_sha256": "9f6fc8bfcb56d579e6f14fa7dde13dc9216332346c1f5391e6ac568b3ecc70be"
     },
     "resource_graph_test.go::TestResourceGraphPrimaryReports": {
       "file": "resource_graph_test.go",
       "function": "TestResourceGraphPrimaryReports",
       "line": 14,
       "end_line_bound": 43,
-      "file_sha256": "fdc2bfd17e634929d01d213269b3475d85de8a3e55003188e3b6ce8a7c93d020"
+      "file_sha256": "9f6fc8bfcb56d579e6f14fa7dde13dc9216332346c1f5391e6ac568b3ecc70be"
     },
     "resource_graph_test.go::TestResourceGraphRejectsUnrequestedRevisionChurn": {
       "file": "resource_graph_test.go",
       "function": "TestResourceGraphRejectsUnrequestedRevisionChurn",
       "line": 120,
       "end_line_bound": 132,
-      "file_sha256": "fdc2bfd17e634929d01d213269b3475d85de8a3e55003188e3b6ce8a7c93d020"
+      "file_sha256": "9f6fc8bfcb56d579e6f14fa7dde13dc9216332346c1f5391e6ac568b3ecc70be"
     },
     "resource_graph_transfer_retention_test.go::TestQAPostExportRetentionKeepsBoundedSummaryWhenWorkRefused": {
       "file": "resource_graph_transfer_retention_test.go",
       "function": "TestQAPostExportRetentionKeepsBoundedSummaryWhenWorkRefused",
       "line": 33,
       "end_line_bound": 54,
-      "file_sha256": "72b05378c4e82f29bc27b879dfbdc9c003100b3c16a0e4ea62a25aa74ad0c3da"
+      "file_sha256": "276331aaa3e9641fba67b0cc95790673612f864ee920f9cb3c78198cd11253df"
     },
     "resource_graph_transfer_retention_test.go::TestQAPostExportRetentionKeepsFullReportWhenAffordable": {
       "file": "resource_graph_transfer_retention_test.go",
       "function": "TestQAPostExportRetentionKeepsFullReportWhenAffordable",
       "line": 12,
       "end_line_bound": 32,
-      "file_sha256": "72b05378c4e82f29bc27b879dfbdc9c003100b3c16a0e4ea62a25aa74ad0c3da"
+      "file_sha256": "276331aaa3e9641fba67b0cc95790673612f864ee920f9cb3c78198cd11253df"
     },
     "resource_intrinsic_test.go::TestResourcePrerequisitePublicInspectPreservesJoinedEOF": {
       "file": "resource_intrinsic_test.go",
       "function": "TestResourcePrerequisitePublicInspectPreservesJoinedEOF",
       "line": 63,
       "end_line_bound": 71,
-      "file_sha256": "daa9bd4595f8d03a97b0ae3e1d90ffef014be16f72499898d3f371b513507161"
+      "file_sha256": "ee1455f0656b44de5ca306b960faadddaf9c4c569f2ddfae94ff9ec59cdc9eaa"
     },
     "resource_loader_independent_test.go::TestIndependentResourceBodyCauseAndCleanupMatrix": {
       "file": "resource_loader_independent_test.go",
       "function": "TestIndependentResourceBodyCauseAndCleanupMatrix",
       "line": 162,
       "end_line_bound": 200,
-      "file_sha256": "99de5e6ae6e6ee53fde4cee856cf2ce6898d925297aa84773aa448a6a05b3926"
+      "file_sha256": "123bc8fdf468c0c85447faccb726e13d7c6a6c8f6f4023fbdaf24cae0bb72d37"
     },
     "resource_loader_independent_test.go::TestIndependentResourceBodyExternalBudgetBoundsActualRead": {
       "file": "resource_loader_independent_test.go",
       "function": "TestIndependentResourceBodyExternalBudgetBoundsActualRead",
       "line": 463,
       "end_line_bound": 484,
-      "file_sha256": "99de5e6ae6e6ee53fde4cee856cf2ce6898d925297aa84773aa448a6a05b3926"
+      "file_sha256": "123bc8fdf468c0c85447faccb726e13d7c6a6c8f6f4023fbdaf24cae0bb72d37"
     },
     "resource_loader_independent_test.go::TestIndependentResourceCancellationBoundaries": {
       "file": "resource_loader_independent_test.go",
       "function": "TestIndependentResourceCancellationBoundaries",
       "line": 405,
       "end_line_bound": 462,
-      "file_sha256": "99de5e6ae6e6ee53fde4cee856cf2ce6898d925297aa84773aa448a6a05b3926"
+      "file_sha256": "123bc8fdf468c0c85447faccb726e13d7c6a6c8f6f4023fbdaf24cae0bb72d37"
     },
     "resource_loader_independent_test.go::TestIndependentResourceIntrinsicBufferAdmissionKeepsKnownFailure": {
       "file": "resource_loader_independent_test.go",
       "function": "TestIndependentResourceIntrinsicBufferAdmissionKeepsKnownFailure",
       "line": 496,
       "end_line_bound": 543,
-      "file_sha256": "99de5e6ae6e6ee53fde4cee856cf2ce6898d925297aa84773aa448a6a05b3926"
+      "file_sha256": "123bc8fdf468c0c85447faccb726e13d7c6a6c8f6f4023fbdaf24cae0bb72d37"
     },
     "resource_loader_independent_test.go::TestIndependentResourceIntrinsicSharedLimitsAndNoEncoding": {
       "file": "resource_loader_independent_test.go",
       "function": "TestIndependentResourceIntrinsicSharedLimitsAndNoEncoding",
       "line": 259,
       "end_line_bound": 300,
-      "file_sha256": "99de5e6ae6e6ee53fde4cee856cf2ce6898d925297aa84773aa448a6a05b3926"
+      "file_sha256": "123bc8fdf468c0c85447faccb726e13d7c6a6c8f6f4023fbdaf24cae0bb72d37"
     },
     "resource_loader_independent_test.go::TestIndependentResourceIntrinsicSnapshotAdmissionKeepsBestReport": {
       "file": "resource_loader_independent_test.go",
       "function": "TestIndependentResourceIntrinsicSnapshotAdmissionKeepsBestReport",
       "line": 301,
       "end_line_bound": 368,
-      "file_sha256": "99de5e6ae6e6ee53fde4cee856cf2ce6898d925297aa84773aa448a6a05b3926"
+      "file_sha256": "123bc8fdf468c0c85447faccb726e13d7c6a6c8f6f4023fbdaf24cae0bb72d37"
     },
     "resource_loader_independent_test.go::TestIndependentResourceURIRFCAndBoundaries": {
       "file": "resource_loader_independent_test.go",
       "function": "TestIndependentResourceURIRFCAndBoundaries",
       "line": 17,
       "end_line_bound": 101,
-      "file_sha256": "99de5e6ae6e6ee53fde4cee856cf2ce6898d925297aa84773aa448a6a05b3926"
+      "file_sha256": "123bc8fdf468c0c85447faccb726e13d7c6a6c8f6f4023fbdaf24cae0bb72d37"
     },
     "resource_options_test.go::TestResourceOptionsEmptyAndTypedNilResolver": {
       "file": "resource_options_test.go",
       "function": "TestResourceOptionsEmptyAndTypedNilResolver",
       "line": 30,
       "end_line_bound": 50,
-      "file_sha256": "52e9260e88cc067cf5caa9011b08363e1855fb56cb881f10433f1873913a35fe"
+      "file_sha256": "b28b99a954c0919893cee4de1f93835e4e59c9b507a5fd981165dd0abaccdcef"
     },
     "resource_options_test.go::TestResourceOptionsRejectBeforeAnyIO": {
       "file": "resource_options_test.go",
       "function": "TestResourceOptionsRejectBeforeAnyIO",
       "line": 15,
       "end_line_bound": 29,
-      "file_sha256": "52e9260e88cc067cf5caa9011b08363e1855fb56cb881f10433f1873913a35fe"
+      "file_sha256": "b28b99a954c0919893cee4de1f93835e4e59c9b507a5fd981165dd0abaccdcef"
     },
     "resource_package_adversarial_test.go::TestPackageGraphCleanupAtCancellationBoundaries": {
       "file": "resource_package_adversarial_test.go",
       "function": "TestPackageGraphCleanupAtCancellationBoundaries",
       "line": 195,
       "end_line_bound": 230,
-      "file_sha256": "585fbb68eb4707cabaead193604e0ef7e05143bf446dc5681d14a44766b9bd20"
+      "file_sha256": "6a18daaa01dec03c0276f9119ddd3854924850148ec91b1e3125a9d88d31eb7a"
     },
     "resource_package_adversarial_test.go::TestPackageGraphContainerGatesAndLiteralPaths": {
       "file": "resource_package_adversarial_test.go",
       "function": "TestPackageGraphContainerGatesAndLiteralPaths",
       "line": 24,
       "end_line_bound": 44,
-      "file_sha256": "585fbb68eb4707cabaead193604e0ef7e05143bf446dc5681d14a44766b9bd20"
+      "file_sha256": "6a18daaa01dec03c0276f9119ddd3854924850148ec91b1e3125a9d88d31eb7a"
     },
     "resource_package_adversarial_test.go::TestPackageGraphCurrentResourceCopyIsIndependent": {
       "file": "resource_package_adversarial_test.go",
       "function": "TestPackageGraphCurrentResourceCopyIsIndependent",
       "line": 231,
       "end_line_bound": 261,
-      "file_sha256": "585fbb68eb4707cabaead193604e0ef7e05143bf446dc5681d14a44766b9bd20"
+      "file_sha256": "6a18daaa01dec03c0276f9119ddd3854924850148ec91b1e3125a9d88d31eb7a"
     },
     "resource_package_adversarial_test.go::TestPackageGraphLaterAlternateAndCurrentPrimaryBackreference": {
       "file": "resource_package_adversarial_test.go",
       "function": "TestPackageGraphLaterAlternateAndCurrentPrimaryBackreference",
       "line": 45,
       "end_line_bound": 73,
-      "file_sha256": "585fbb68eb4707cabaead193604e0ef7e05143bf446dc5681d14a44766b9bd20"
+      "file_sha256": "6a18daaa01dec03c0276f9119ddd3854924850148ec91b1e3125a9d88d31eb7a"
     },
     "resource_package_adversarial_test.go::TestPackageGraphNestedAggregateByteCaps": {
       "file": "resource_package_adversarial_test.go",
       "function": "TestPackageGraphNestedAggregateByteCaps",
       "line": 94,
       "end_line_bound": 111,
-      "file_sha256": "585fbb68eb4707cabaead193604e0ef7e05143bf446dc5681d14a44766b9bd20"
+      "file_sha256": "6a18daaa01dec03c0276f9119ddd3854924850148ec91b1e3125a9d88d31eb7a"
     },
     "resource_package_adversarial_test.go::TestPackageGraphRawExactByteOwnership": {
       "file": "resource_package_adversarial_test.go",
       "function": "TestPackageGraphRawExactByteOwnership",
       "line": 112,
       "end_line_bound": 149,
-      "file_sha256": "585fbb68eb4707cabaead193604e0ef7e05143bf446dc5681d14a44766b9bd20"
+      "file_sha256": "6a18daaa01dec03c0276f9119ddd3854924850148ec91b1e3125a9d88d31eb7a"
     },
     "resource_package_adversarial_test.go::TestPackageGraphSiblingArchivesHaveDistinctNamespaces": {
       "file": "resource_package_adversarial_test.go",
       "function": "TestPackageGraphSiblingArchivesHaveDistinctNamespaces",
       "line": 74,
       "end_line_bound": 93,
-      "file_sha256": "585fbb68eb4707cabaead193604e0ef7e05143bf446dc5681d14a44766b9bd20"
+      "file_sha256": "6a18daaa01dec03c0276f9119ddd3854924850148ec91b1e3125a9d88d31eb7a"
     },
     "resource_package_adversarial_test.go::TestPackageSharedExpandedReaderBoundsReadBeforeIO": {
       "file": "resource_package_adversarial_test.go",
       "function": "TestPackageSharedExpandedReaderBoundsReadBeforeIO",
       "line": 150,
       "end_line_bound": 194,
-      "file_sha256": "585fbb68eb4707cabaead193604e0ef7e05143bf446dc5681d14a44766b9bd20"
+      "file_sha256": "6a18daaa01dec03c0276f9119ddd3854924850148ec91b1e3125a9d88d31eb7a"
     },
     "resource_package_body_test.go::TestPackageBodyCancellationJoinedCausesAndClose": {
       "file": "resource_package_body_test.go",
       "function": "TestPackageBodyCancellationJoinedCausesAndClose",
       "line": 86,
       "end_line_bound": 110,
-      "file_sha256": "7b36d40d6b31e90a922ed172fb793ba7f0f3b6241d8b756eb8b4950c22ea2122"
+      "file_sha256": "5ce3bad57686476ef6e51e195be59820e3975c7e205ef9c210fe777a775bc403"
     },
     "resource_package_body_test.go::TestPackageBodyExactAndOneUnderCaps": {
       "file": "resource_package_body_test.go",
       "function": "TestPackageBodyExactAndOneUnderCaps",
       "line": 22,
       "end_line_bound": 61,
-      "file_sha256": "7b36d40d6b31e90a922ed172fb793ba7f0f3b6241d8b756eb8b4950c22ea2122"
+      "file_sha256": "5ce3bad57686476ef6e51e195be59820e3975c7e205ef9c210fe777a775bc403"
     },
     "resource_package_body_test.go::TestPackageBodyOverrunProbeChargesActualSharedBytes": {
       "file": "resource_package_body_test.go",
       "function": "TestPackageBodyOverrunProbeChargesActualSharedBytes",
       "line": 111,
       "end_line_bound": 133,
-      "file_sha256": "7b36d40d6b31e90a922ed172fb793ba7f0f3b6241d8b756eb8b4950c22ea2122"
+      "file_sha256": "5ce3bad57686476ef6e51e195be59820e3975c7e205ef9c210fe777a775bc403"
     },
     "resource_package_classification_test.go::TestIndependentMXLLocalNestedRepresentationCaps": {
       "file": "resource_package_classification_test.go",
       "function": "TestIndependentMXLLocalNestedRepresentationCaps",
       "line": 12,
       "end_line_bound": 48,
-      "file_sha256": "9bd01b70d7f954dfa9d4ff6cf21b41eb08499b4fb14a5b6970a9934350d5072c"
+      "file_sha256": "2bd81a0eabbb90a43b1951793ba3564ba295586eb343ea5223af981085c8cf16"
     },
     "resource_package_classification_test.go::TestPackageClassificationIgnoresDeclaredArchiveMedia": {
       "file": "resource_package_classification_test.go",
       "function": "TestPackageClassificationIgnoresDeclaredArchiveMedia",
       "line": 105,
       "end_line_bound": 110,
-      "file_sha256": "9bd01b70d7f954dfa9d4ff6cf21b41eb08499b4fb14a5b6970a9934350d5072c"
+      "file_sha256": "2bd81a0eabbb90a43b1951793ba3564ba295586eb343ea5223af981085c8cf16"
     },
     "resource_package_classification_test.go::TestPackageClassificationPrefixMeteringAndFailures": {
       "file": "resource_package_classification_test.go",
       "function": "TestPackageClassificationPrefixMeteringAndFailures",
       "line": 49,
       "end_line_bound": 104,
-      "file_sha256": "9bd01b70d7f954dfa9d4ff6cf21b41eb08499b4fb14a5b6970a9934350d5072c"
+      "file_sha256": "2bd81a0eabbb90a43b1951793ba3564ba295586eb343ea5223af981085c8cf16"
     },
     "resource_package_external_test.go::TestPackageGraphExternalRawMXLAndAliasContexts": {
       "file": "resource_package_external_test.go",
       "function": "TestPackageGraphExternalRawMXLAndAliasContexts",
       "line": 39,
       "end_line_bound": 62,
-      "file_sha256": "7c8bed292f3cb9df6ec1704283d5ae6d05e7aaac27d67462ee6652fcc1b267e2"
+      "file_sha256": "3ee10664b34db012ee60ad695212401dc4cc5556991fd99fdd44531693157f08"
     },
     "resource_package_external_test.go::TestPackageGraphWrongRootRetainsIndependentViolation": {
       "file": "resource_package_external_test.go",
       "function": "TestPackageGraphWrongRootRetainsIndependentViolation",
       "line": 101,
       "end_line_bound": 106,
-      "file_sha256": "7c8bed292f3cb9df6ec1704283d5ae6d05e7aaac27d67462ee6652fcc1b267e2"
+      "file_sha256": "3ee10664b34db012ee60ad695212401dc4cc5556991fd99fdd44531693157f08"
     },
     "resource_package_file_metadata_test.go::TestPackageFileMetadataBeforeFailedParse": {
       "file": "resource_package_file_metadata_test.go",
       "function": "TestPackageFileMetadataBeforeFailedParse",
       "line": 14,
       "end_line_bound": 31,
-      "file_sha256": "291a3deb2f9f5013bc4298033a4c39687e278630704d7c7d7f60660ac7476be2"
+      "file_sha256": "41f1e311dd59d5c0c71055907ffcd2089542879d08ce8cf43bff72299d30b17d"
     },
     "resource_package_file_metadata_test.go::TestPackageFileMetadataExcludesContainerAndPreservesEmpty": {
       "file": "resource_package_file_metadata_test.go",
       "function": "TestPackageFileMetadataExcludesContainerAndPreservesEmpty",
       "line": 127,
       "end_line_bound": 147,
-      "file_sha256": "291a3deb2f9f5013bc4298033a4c39687e278630704d7c7d7f60660ac7476be2"
+      "file_sha256": "41f1e311dd59d5c0c71055907ffcd2089542879d08ce8cf43bff72299d30b17d"
     },
     "resource_package_file_metadata_test.go::TestPackageFileMetadataExternalAliasesAndEscapedName": {
       "file": "resource_package_file_metadata_test.go",
       "function": "TestPackageFileMetadataExternalAliasesAndEscapedName",
       "line": 32,
       "end_line_bound": 57,
-      "file_sha256": "291a3deb2f9f5013bc4298033a4c39687e278630704d7c7d7f60660ac7476be2"
+      "file_sha256": "41f1e311dd59d5c0c71055907ffcd2089542879d08ce8cf43bff72299d30b17d"
     },
     "resource_package_file_metadata_test.go::TestPackageFileMetadataNestedSameNamesAndCurrent": {
       "file": "resource_package_file_metadata_test.go",
       "function": "TestPackageFileMetadataNestedSameNamesAndCurrent",
       "line": 58,
       "end_line_bound": 92,
-      "file_sha256": "291a3deb2f9f5013bc4298033a4c39687e278630704d7c7d7f60660ac7476be2"
+      "file_sha256": "41f1e311dd59d5c0c71055907ffcd2089542879d08ce8cf43bff72299d30b17d"
     },
     "resource_package_file_metadata_test.go::TestPackageFileMetadataOptionalAndInvalidMIME": {
       "file": "resource_package_file_metadata_test.go",
       "function": "TestPackageFileMetadataOptionalAndInvalidMIME",
       "line": 93,
       "end_line_bound": 110,
-      "file_sha256": "291a3deb2f9f5013bc4298033a4c39687e278630704d7c7d7f60660ac7476be2"
+      "file_sha256": "41f1e311dd59d5c0c71055907ffcd2089542879d08ce8cf43bff72299d30b17d"
     },
     "resource_package_file_metadata_test.go::TestPackageFileMetadataSurvivesResourceAdmissionRefusal": {
       "file": "resource_package_file_metadata_test.go",
       "function": "TestPackageFileMetadataSurvivesResourceAdmissionRefusal",
       "line": 111,
       "end_line_bound": 126,
-      "file_sha256": "291a3deb2f9f5013bc4298033a4c39687e278630704d7c7d7f60660ac7476be2"
+      "file_sha256": "41f1e311dd59d5c0c71055907ffcd2089542879d08ce8cf43bff72299d30b17d"
     },
     "resource_package_independent_test.go::TestIndependentMXLLinkDepthIsNotResetByPackage": {
       "file": "resource_package_independent_test.go",
       "function": "TestIndependentMXLLinkDepthIsNotResetByPackage",
       "line": 55,
       "end_line_bound": 93,
-      "file_sha256": "143746a1666246b5d9466c8ead299d42f57ea583fe9d150e378217b6ad3ecbf6"
+      "file_sha256": "2f715ce2e5b74a7ef3ce2e117c4eebc0d27e77bcf7bfd222837c08c26bbe9ed7"
     },
     "resource_package_metadata_public_test.go::TestPackageMetadataPublicEntryPointsInvokeSelectedRoles": {
       "file": "resource_package_metadata_public_test.go",
       "function": "TestPackageMetadataPublicEntryPointsInvokeSelectedRoles",
       "line": 14,
       "end_line_bound": 69,
-      "file_sha256": "4b2ef575586c78685c04c9e01d0399c01179fe5a092561b40e619c6beabc7358"
+      "file_sha256": "685d6f17562d403dc52eec8e243c700f64cca345aaff52d0c3532f9c95bd94b9"
     },
     "resource_package_metadata_test.go::TestPackageMetadataGatesUnusableLocalScope": {
       "file": "resource_package_metadata_test.go",
       "function": "TestPackageMetadataGatesUnusableLocalScope",
       "line": 158,
       "end_line_bound": 182,
-      "file_sha256": "a94594aec94700da35b9bc356c8b7ba9426b44b85c92b4371255599df4cc5997"
+      "file_sha256": "db8e27673311e6e900484f6348460371856b192581a78968d012c8f8284f8d71"
     },
     "resource_package_metadata_test.go::TestPackageMetadataPlainGraphHasNoRoleRequest": {
       "file": "resource_package_metadata_test.go",
       "function": "TestPackageMetadataPlainGraphHasNoRoleRequest",
       "line": 183,
       "end_line_bound": 194,
-      "file_sha256": "a94594aec94700da35b9bc356c8b7ba9426b44b85c92b4371255599df4cc5997"
+      "file_sha256": "db8e27673311e6e900484f6348460371856b192581a78968d012c8f8284f8d71"
     },
     "resource_package_metadata_test.go::TestPackageMetadataRefusesBeforeResolverAllocation": {
       "file": "resource_package_metadata_test.go",
       "function": "TestPackageMetadataRefusesBeforeResolverAllocation",
       "line": 132,
       "end_line_bound": 157,
-      "file_sha256": "a94594aec94700da35b9bc356c8b7ba9426b44b85c92b4371255599df4cc5997"
+      "file_sha256": "db8e27673311e6e900484f6348460371856b192581a78968d012c8f8284f8d71"
     },
     "resource_package_metadata_test.go::TestPackageMetadataRejectsMutatedResolverScope": {
       "file": "resource_package_metadata_test.go",
       "function": "TestPackageMetadataRejectsMutatedResolverScope",
       "line": 115,
       "end_line_bound": 131,
-      "file_sha256": "a94594aec94700da35b9bc356c8b7ba9426b44b85c92b4371255599df4cc5997"
+      "file_sha256": "db8e27673311e6e900484f6348460371856b192581a78968d012c8f8284f8d71"
     },
     "resource_package_metadata_test.go::TestPackageMetadataRoleProviderExactScope": {
       "file": "resource_package_metadata_test.go",
       "function": "TestPackageMetadataRoleProviderExactScope",
       "line": 51,
       "end_line_bound": 87,
-      "file_sha256": "a94594aec94700da35b9bc356c8b7ba9426b44b85c92b4371255599df4cc5997"
+      "file_sha256": "db8e27673311e6e900484f6348460371856b192581a78968d012c8f8284f8d71"
     },
     "resource_package_metadata_test.go::TestPackageMetadataSelectionAndIncompleteScope": {
       "file": "resource_package_metadata_test.go",
       "function": "TestPackageMetadataSelectionAndIncompleteScope",
       "line": 88,
       "end_line_bound": 114,
-      "file_sha256": "a94594aec94700da35b9bc356c8b7ba9426b44b85c92b4371255599df4cc5997"
+      "file_sha256": "db8e27673311e6e900484f6348460371856b192581a78968d012c8f8284f8d71"
     },
     "resource_package_test.go::TestPackageGraphCurrentDirectModelAndNoInputMutation": {
       "file": "resource_package_test.go",
       "function": "TestPackageGraphCurrentDirectModelAndNoInputMutation",
       "line": 62,
       "end_line_bound": 79,
-      "file_sha256": "a57ab544832252ae9d4269e650ea62a569e1fc040b740fc0a8b3c80fa4130a35"
+      "file_sha256": "783b902c587df5d742c5991d86b7fd4359aca358a408d2646af9ca36159315b4"
     },
     "resource_package_test.go::TestPackageGraphLocalCycleParsesOnce": {
       "file": "resource_package_test.go",
       "function": "TestPackageGraphLocalCycleParsesOnce",
       "line": 97,
       "end_line_bound": 104,
-      "file_sha256": "a57ab544832252ae9d4269e650ea62a569e1fc040b740fc0a8b3c80fa4130a35"
+      "file_sha256": "783b902c587df5d742c5991d86b7fd4359aca358a408d2646af9ca36159315b4"
     },
     "resource_package_test.go::TestPackageGraphMXLArchiveContainerDocumentCaps": {
       "file": "resource_package_test.go",
       "function": "TestPackageGraphMXLArchiveContainerDocumentCaps",
       "line": 144,
       "end_line_bound": 164,
-      "file_sha256": "a57ab544832252ae9d4269e650ea62a569e1fc040b740fc0a8b3c80fa4130a35"
+      "file_sha256": "783b902c587df5d742c5991d86b7fd4359aca358a408d2646af9ca36159315b4"
     },
     "resource_package_test.go::TestPackageGraphNestedExpandedCapIsAggregate": {
       "file": "resource_package_test.go",
       "function": "TestPackageGraphNestedExpandedCapIsAggregate",
       "line": 125,
       "end_line_bound": 143,
-      "file_sha256": "a57ab544832252ae9d4269e650ea62a569e1fc040b740fc0a8b3c80fa4130a35"
+      "file_sha256": "783b902c587df5d742c5991d86b7fd4359aca358a408d2646af9ca36159315b4"
     },
     "resource_package_test.go::TestPackageGraphNestedRawKeepsIndirectionGate": {
       "file": "resource_package_test.go",
       "function": "TestPackageGraphNestedRawKeepsIndirectionGate",
       "line": 80,
       "end_line_bound": 96,
-      "file_sha256": "a57ab544832252ae9d4269e650ea62a569e1fc040b740fc0a8b3c80fa4130a35"
+      "file_sha256": "783b902c587df5d742c5991d86b7fd4359aca358a408d2646af9ca36159315b4"
     },
     "resource_package_test.go::TestPackageGraphRawMandatoryIndependentNegative": {
       "file": "resource_package_test.go",
       "function": "TestPackageGraphRawMandatoryIndependentNegative",
       "line": 39,
       "end_line_bound": 53,
-      "file_sha256": "a57ab544832252ae9d4269e650ea62a569e1fc040b740fc0a8b3c80fa4130a35"
+      "file_sha256": "783b902c587df5d742c5991d86b7fd4359aca358a408d2646af9ca36159315b4"
     },
     "resource_package_test.go::TestPackageGraphRawPrefixFailureSurvivesBrokenEnvelope": {
       "file": "resource_package_test.go",
       "function": "TestPackageGraphRawPrefixFailureSurvivesBrokenEnvelope",
       "line": 54,
       "end_line_bound": 61,
-      "file_sha256": "a57ab544832252ae9d4269e650ea62a569e1fc040b740fc0a8b3c80fa4130a35"
+      "file_sha256": "783b902c587df5d742c5991d86b7fd4359aca358a408d2646af9ca36159315b4"
     },
     "resource_package_test.go::TestPackageGraphRawPrimaryAndSourceContainer": {
       "file": "resource_package_test.go",
       "function": "TestPackageGraphRawPrimaryAndSourceContainer",
       "line": 25,
       "end_line_bound": 38,
-      "file_sha256": "a57ab544832252ae9d4269e650ea62a569e1fc040b740fc0a8b3c80fa4130a35"
+      "file_sha256": "783b902c587df5d742c5991d86b7fd4359aca358a408d2646af9ca36159315b4"
     },
     "resource_package_test.go::TestPackageGraphRawReadFailureRetainsObservedLocalViolation": {
       "file": "resource_package_test.go",
       "function": "TestPackageGraphRawReadFailureRetainsObservedLocalViolation",
       "line": 116,
       "end_line_bound": 124,
-      "file_sha256": "a57ab544832252ae9d4269e650ea62a569e1fc040b740fc0a8b3c80fa4130a35"
+      "file_sha256": "783b902c587df5d742c5991d86b7fd4359aca358a408d2646af9ca36159315b4"
     },
     "resource_package_test.go::TestPackageGraphRejectConfigurationBeforeRead": {
       "file": "resource_package_test.go",
       "function": "TestPackageGraphRejectConfigurationBeforeRead",
       "line": 105,
       "end_line_bound": 115,
-      "file_sha256": "a57ab544832252ae9d4269e650ea62a569e1fc040b740fc0a8b3c80fa4130a35"
+      "file_sha256": "783b902c587df5d742c5991d86b7fd4359aca358a408d2646af9ca36159315b4"
     },
     "resource_uri_test.go::TestResourceURIBoundedUnsupported": {
       "file": "resource_uri_test.go",
       "function": "TestResourceURIBoundedUnsupported",
       "line": 56,
       "end_line_bound": 83,
-      "file_sha256": "e3940efb99e9a9fd4fc6bb511d05d8729bf3f446bfb50459650e61aa3f367e34"
+      "file_sha256": "fdaeb82f3b6549ead6c36d40d1b095946d5e00856ae557646dad97769c6ad331"
     },
     "resource_uri_test.go::TestResourceURIBudgetAndCancellation": {
       "file": "resource_uri_test.go",
       "function": "TestResourceURIBudgetAndCancellation",
       "line": 84,
       "end_line_bound": 108,
-      "file_sha256": "e3940efb99e9a9fd4fc6bb511d05d8729bf3f446bfb50459650e61aa3f367e34"
+      "file_sha256": "fdaeb82f3b6549ead6c36d40d1b095946d5e00856ae557646dad97769c6ad331"
     },
     "resource_uri_test.go::TestResourceURIReferenceContexts": {
       "file": "resource_uri_test.go",
       "function": "TestResourceURIReferenceContexts",
       "line": 11,
       "end_line_bound": 55,
-      "file_sha256": "e3940efb99e9a9fd4fc6bb511d05d8729bf3f446bfb50459650e61aa3f367e34"
+      "file_sha256": "fdaeb82f3b6549ead6c36d40d1b095946d5e00856ae557646dad97769c6ad331"
     },
     "resource_xml_depth_test.go::TestIntrinsicXMLDepthConfigurationDoesNotAlterAccount": {
       "file": "resource_xml_depth_test.go",
       "function": "TestIntrinsicXMLDepthConfigurationDoesNotAlterAccount",
       "line": 222,
       "end_line_bound": 254,
-      "file_sha256": "7c043a43afb53aa6967cf7f63b0864f22e1ac9aa6b93379810ad2ac964548a80"
+      "file_sha256": "9362563a04e2ba5b49404e39da28ae26ea36abc11cab1e8601da2fad8d36f908"
     },
     "resource_xml_depth_test.go::TestIntrinsicXMLDepthWitnessAndInterruptedCache": {
       "file": "resource_xml_depth_test.go",
       "function": "TestIntrinsicXMLDepthWitnessAndInterruptedCache",
       "line": 299,
       "end_line_bound": 344,
-      "file_sha256": "7c043a43afb53aa6967cf7f63b0864f22e1ac9aa6b93379810ad2ac964548a80"
+      "file_sha256": "9362563a04e2ba5b49404e39da28ae26ea36abc11cab1e8601da2fad8d36f908"
     },
     "resource_xml_depth_test.go::TestMXLAssessmentGraphDepthRemainsIndependentlyStricter": {
       "file": "resource_xml_depth_test.go",
       "function": "TestMXLAssessmentGraphDepthRemainsIndependentlyStricter",
       "line": 205,
       "end_line_bound": 221,
-      "file_sha256": "7c043a43afb53aa6967cf7f63b0864f22e1ac9aa6b93379810ad2ac964548a80"
+      "file_sha256": "9362563a04e2ba5b49404e39da28ae26ea36abc11cab1e8601da2fad8d36f908"
     },
     "resource_xml_depth_test.go::TestMXLAssessmentXMLDepthCachedPlainResourceCannotBypassPackageCap": {
       "file": "resource_xml_depth_test.go",
       "function": "TestMXLAssessmentXMLDepthCachedPlainResourceCannotBypassPackageCap",
       "line": 255,
       "end_line_bound": 298,
-      "file_sha256": "7c043a43afb53aa6967cf7f63b0864f22e1ac9aa6b93379810ad2ac964548a80"
+      "file_sha256": "9362563a04e2ba5b49404e39da28ae26ea36abc11cab1e8601da2fad8d36f908"
     },
     "resource_xml_depth_test.go::TestMXLAssessmentXMLDepthCountsScalarLeavesInBothTargets": {
       "file": "resource_xml_depth_test.go",
       "function": "TestMXLAssessmentXMLDepthCountsScalarLeavesInBothTargets",
       "line": 181,
       "end_line_bound": 204,
-      "file_sha256": "7c043a43afb53aa6967cf7f63b0864f22e1ac9aa6b93379810ad2ac964548a80"
+      "file_sha256": "9362563a04e2ba5b49404e39da28ae26ea36abc11cab1e8601da2fad8d36f908"
     },
     "resource_xml_depth_test.go::TestMXLAssessmentXMLDepthCurrentScalarLeaf": {
       "file": "resource_xml_depth_test.go",
       "function": "TestMXLAssessmentXMLDepthCurrentScalarLeaf",
       "line": 62,
       "end_line_bound": 71,
-      "file_sha256": "7c043a43afb53aa6967cf7f63b0864f22e1ac9aa6b93379810ad2ac964548a80"
+      "file_sha256": "9362563a04e2ba5b49404e39da28ae26ea36abc11cab1e8601da2fad8d36f908"
     },
     "resource_xml_depth_test.go::TestMXLAssessmentXMLDepthDefaultAndPlainSibling": {
       "file": "resource_xml_depth_test.go",
       "function": "TestMXLAssessmentXMLDepthDefaultAndPlainSibling",
       "line": 154,
       "end_line_bound": 180,
-      "file_sha256": "7c043a43afb53aa6967cf7f63b0864f22e1ac9aa6b93379810ad2ac964548a80"
+      "file_sha256": "9362563a04e2ba5b49404e39da28ae26ea36abc11cab1e8601da2fad8d36f908"
     },
     "resource_xml_depth_test.go::TestMXLAssessmentXMLDepthExternalAndGraphHops": {
       "file": "resource_xml_depth_test.go",
       "function": "TestMXLAssessmentXMLDepthExternalAndGraphHops",
       "line": 121,
       "end_line_bound": 153,
-      "file_sha256": "7c043a43afb53aa6967cf7f63b0864f22e1ac9aa6b93379810ad2ac964548a80"
+      "file_sha256": "9362563a04e2ba5b49404e39da28ae26ea36abc11cab1e8601da2fad8d36f908"
     },
     "resource_xml_depth_test.go::TestMXLAssessmentXMLDepthLocalAndNested": {
       "file": "resource_xml_depth_test.go",
       "function": "TestMXLAssessmentXMLDepthLocalAndNested",
       "line": 72,
       "end_line_bound": 120,
-      "file_sha256": "7c043a43afb53aa6967cf7f63b0864f22e1ac9aa6b93379810ad2ac964548a80"
+      "file_sha256": "9362563a04e2ba5b49404e39da28ae26ea36abc11cab1e8601da2fad8d36f908"
     },
     "resource_xml_depth_test.go::TestMXLAssessmentXMLDepthRawPrimaryAndContainer": {
       "file": "resource_xml_depth_test.go",
       "function": "TestMXLAssessmentXMLDepthRawPrimaryAndContainer",
       "line": 47,
       "end_line_bound": 61,
-      "file_sha256": "7c043a43afb53aa6967cf7f63b0864f22e1ac9aa6b93379810ad2ac964548a80"
+      "file_sha256": "9362563a04e2ba5b49404e39da28ae26ea36abc11cab1e8601da2fad8d36f908"
     },
     "validation/package_advice_test.go::TestPackageFileAdviceOwnedAndNonblocking": {
       "file": "validation/package_advice_test.go",

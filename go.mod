@@ -1,4 +1,4 @@
-module github.com/go-muse/go-musicxml
+module github.com/go-muse/musicxml
 
 go 1.27.1
 

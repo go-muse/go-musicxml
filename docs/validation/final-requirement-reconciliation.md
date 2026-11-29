@@ -142,7 +142,7 @@ baseline by published PR 42 commits `8e9e081`, `5beff1b` and `1a62c10`; see
 [bundled data](../../internal/dictionarydata/README.md). The public-API
 configuration matrix is a separate PR 42 artifact. Neither addition
 retroactively verifies the baseline requirements. Integrated-tree acceptance
-receipts are recorded in [PR 42](https://github.com/go-muse/go-musicxml/pull/42).
+receipts are recorded in [PR 42](https://github.com/go-muse/musicxml/pull/42).
 Independent design/QA, mass real-corpus acceptance and performance assessment
 remain outside this ledger.
 

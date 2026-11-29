@@ -8,7 +8,7 @@ Pre-release snapshots and older patch releases are not supported.
 ## Reporting a vulnerability
 
 Please use
-[GitHub private vulnerability reporting](https://github.com/go-muse/go-musicxml/security/advisories/new).
+[GitHub private vulnerability reporting](https://github.com/go-muse/musicxml/security/advisories/new).
 Do not open a public issue for a vulnerability that has not been fixed.
 
 Include the affected API, a minimal reproducer or malformed input when

@@ -5,7 +5,7 @@ import (
 	"errors"
 	"io"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 func dictionaryAssessmentConfig(ctx context.Context, options dictionaryAssessmentOptions, target validation.Target) (assessmentRunConfig, error) {

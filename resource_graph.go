@@ -8,7 +8,7 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // resourceIntrinsicProfiles fixes the interpretation of each child assembly for

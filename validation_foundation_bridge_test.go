@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	v "github.com/go-muse/go-musicxml/validation"
+	v "github.com/go-muse/musicxml/validation"
 )
 
 func TestIncompleteAssessmentPublicBridge(t *testing.T) {

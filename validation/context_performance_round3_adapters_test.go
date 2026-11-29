@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 func TestPerformanceRound3UnestablishedBendInvalidConsequentAdapters(t *testing.T) {

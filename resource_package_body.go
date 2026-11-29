@@ -4,7 +4,7 @@ import (
 	"errors"
 	"io"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 // readExternalPackageBody preserves the transferred-body owner and applies

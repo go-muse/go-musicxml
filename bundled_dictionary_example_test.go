@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strings"
 
-	musicxml "github.com/go-muse/go-musicxml"
-	"github.com/go-muse/go-musicxml/validation"
+	musicxml "github.com/go-muse/musicxml"
+	"github.com/go-muse/musicxml/validation"
 )
 
 func ExampleBundledDictionarySource() {

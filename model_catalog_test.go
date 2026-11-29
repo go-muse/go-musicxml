@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/go-muse/go-musicxml/validation"
+	"github.com/go-muse/musicxml/validation"
 )
 
 func catalogProfile(t *testing.T, engine *validation.Engine, id validation.ProfileID) validation.Profile {
