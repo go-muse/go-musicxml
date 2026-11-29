@@ -5,6 +5,8 @@ import (
 	"math"
 	"math/big"
 	"reflect"
+	"slices"
+	"unsafe"
 )
 
 // Windowed evaluation keeps the timeline facts of an evaluated measure in a
@@ -256,6 +258,12 @@ func (service *timelineService) timelinePendingBytes() int64 {
 // reservations are released only then; after a failure the working maps
 // stay as they are and keep their reservations. Packing charges no rule
 // steps: each record was charged when it was published.
+//
+// Records are packed in node order. Equal numbers of different records share
+// the one the store interns first, and the copies the context projection
+// makes of a number are charged for that value's limb capacity, which
+// depends on the arithmetic that built it: packed in map order, identical
+// runs charged up to 66 KB apart.
 func (service *timelineService) packTimelineFacts(ctx context.Context, s *Session) error {
 	if len(service.Facts) == 0 && len(service.NoteOrigins) == 0 && len(service.Playback.Notes) == 0 {
 		return nil
@@ -272,35 +280,14 @@ func (service *timelineService) packTimelineFacts(ctx context.Context, s *Sessio
 		store.largestLaterPack = max(store.largestLaterPack, len(service.Facts))
 	}
 	var released int64
-	for id, fact := range service.Facts {
-		if err := ctx.Err(); err != nil {
-			return err
-		}
-		bytes, err := store.putFact(s, id, fact)
-		if err != nil {
-			return err
-		}
-		released += bytes
+	if err := compactPack(ctx, s, service.Facts, &released, store.putFact); err != nil {
+		return err
 	}
-	for id, note := range service.NoteOrigins {
-		if err := ctx.Err(); err != nil {
-			return err
-		}
-		bytes, err := store.putNote(s, id, note)
-		if err != nil {
-			return err
-		}
-		released += bytes
+	if err := compactPack(ctx, s, service.NoteOrigins, &released, store.putNote); err != nil {
+		return err
 	}
-	for id, play := range service.Playback.Notes {
-		if err := ctx.Err(); err != nil {
-			return err
-		}
-		bytes, err := store.putPlay(s, id, play)
-		if err != nil {
-			return err
-		}
-		released += bytes
+	if err := compactPack(ctx, s, service.Playback.Notes, &released, store.putPlay); err != nil {
+		return err
 	}
 	if timelinePackObserver != nil {
 		timelinePackObserver()
@@ -311,6 +298,36 @@ func (service *timelineService) packTimelineFacts(ctx context.Context, s *Sessio
 		service.Playback.Notes = make(map[NodeID]notePlaybackContext)
 	}
 	s.releaseFactBytes(released)
+	return nil
+}
+
+// compactPack puts every record of m into the store in increasing node
+// order, adding the reservations it frees to released. The order is scratch,
+// charged while the pack runs.
+func compactPack[V any](ctx context.Context, s *Session, m map[NodeID]V, released *int64, put func(*Session, NodeID, V) (int64, error)) error {
+	if len(m) == 0 {
+		return nil
+	}
+	charge := allocationSlack(int64(len(m)) * int64(unsafe.Sizeof(NodeID(0))))
+	if err := s.retain(charge); err != nil {
+		return err
+	}
+	defer s.releaseFactBytes(charge)
+	ids := make([]NodeID, 0, len(m))
+	for id := range m {
+		ids = append(ids, id)
+	}
+	slices.Sort(ids)
+	for _, id := range ids {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		bytes, err := put(s, id, m[id])
+		if err != nil {
+			return err
+		}
+		*released += bytes
+	}
 	return nil
 }
 

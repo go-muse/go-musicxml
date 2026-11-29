@@ -237,6 +237,11 @@ func (s *Session) closeWindow(ctx context.Context, w evaluationWindow) error {
 	if err != nil {
 		return err
 	}
+	if bound {
+		if bound, err = s.windowNodesBound(ctx, w); err != nil {
+			return err
+		}
+	}
 	// A window whose binding proved a failure leaves that failure held,
 	// without the decision rules would read until the root binds.
 	proved := len(s.accumulator.heldOutcomes)+len(s.accumulator.heldFindings) != held
@@ -273,6 +278,24 @@ func (s *Session) closeWindow(ctx context.Context, w evaluationWindow) error {
 		return err
 	}
 	return s.evaluateWindowSpans(ctx, w)
+}
+
+// windowNodesBound reports whether binding the window gave every node of it
+// its schema state. A node binding leaves without one, below a content the
+// model cannot represent or below a skipped wildcard, takes its evidence when
+// the document is bound in Finish; rules read before that would see the
+// model's or the pending placeholder instead, so the window's rules wait for
+// Finish too.
+func (s *Session) windowNodesBound(ctx context.Context, w evaluationWindow) (bool, error) {
+	for i := w.first; i < w.end; i++ {
+		if err := s.step(ctx, 1); err != nil {
+			return false, err
+		}
+		if _, ok := s.schema.nodes.get(s.sequence[i]); !ok {
+			return false, nil
+		}
+	}
+	return true, nil
 }
 
 // closeSegment is called when n closes; a segment is bound there with its

@@ -4,6 +4,7 @@ import (
 	"context"
 	"math"
 	"sort"
+	"unsafe"
 )
 
 // windowPerformance is the provisional performance work of one session. The
@@ -65,8 +66,37 @@ type performanceWindowBend struct {
 const (
 	performanceWindowStateBytes int64 = 4096
 	performanceWindowBendBytes  int64 = 256
-	performanceWindowSlotBytes  int64 = 512
 )
+
+// performanceArrayBytes charges a stash array of n elements of type T at the
+// heap the array takes. Finish moves the stashed records into Report.Context
+// and releases the stash, so the release must not exceed what it frees. It
+// did: at 512 bytes per 344-byte record (64 per 16-byte anchor, 32 per
+// 16-byte range) with only the timing family, and at the allocation slack of
+// allocationSlack, 25 % above a large array's heap, when Report.Context had
+// room and Finish charged nothing for the moved records (timing with the
+// source origins). The heap Finish added rose up to 731 KB above its charge
+// on a 150-measure part.
+func performanceArrayBytes[T any](n int) int64 {
+	var element T
+	return heapArrayBytes(int64(n) * int64(unsafe.Sizeof(element)))
+}
+
+// growPerformanceArray doubles a stash array: it charges the new array and
+// releases the old one at the heap each takes, and adds the difference to
+// what the provider has charged.
+func growPerformanceArray[T any](s *Session, p *performanceWindowProvider, a []T) ([]T, error) {
+	grown := max(8, 2*cap(a))
+	charge, old := performanceArrayBytes[T](grown), performanceArrayBytes[T](cap(a))
+	if err := s.retain(charge); err != nil {
+		return nil, err
+	}
+	next := make([]T, len(a), grown)
+	copy(next, a)
+	s.releaseFactBytes(old)
+	p.charged += charge - old
+	return next, nil
+}
 
 func (s *Session) indexWindowPerformance(ctx context.Context) error {
 	if s.performanceIndexed {
@@ -192,14 +222,10 @@ func (s *Session) evaluateWindowPerformance(ctx context.Context, w evaluationWin
 func (s *Session) recordPerformanceRange(p *performanceWindowProvider, w evaluationWindow) error {
 	first, end := s.sequence[w.first], s.sequence[w.end-1]+1
 	if len(p.ranges) == cap(p.ranges) {
-		grown := max(8, 2*cap(p.ranges))
-		if err := s.retain(int64(grown) * 32); err != nil {
+		next, err := growPerformanceArray(s, p, p.ranges)
+		if err != nil {
 			return err
 		}
-		next := make([][2]NodeID, len(p.ranges), grown)
-		copy(next, p.ranges)
-		s.releaseFactBytes(int64(cap(p.ranges)) * 32)
-		p.charged += int64(grown-cap(p.ranges)) * 32
 		p.ranges = next
 	}
 	p.ranges = append(p.ranges, [2]NodeID{first, end})
@@ -435,14 +461,10 @@ func (s *Session) notePerformanceAnchor(r *stateReader, service *timelineService
 		return nil
 	}
 	if len(p.anchors) == cap(p.anchors) {
-		grown := max(8, 2*cap(p.anchors))
-		if err := s.retain(int64(grown) * 64); err != nil {
+		next, err := growPerformanceArray(s, p, p.anchors)
+		if err != nil {
 			return err
 		}
-		next := make([]performanceWindowAnchor, len(p.anchors), grown)
-		copy(next, p.anchors)
-		s.releaseFactBytes(int64(cap(p.anchors)) * 64)
-		p.charged += int64(grown-cap(p.anchors)) * 64
 		p.anchors = next
 	}
 	p.anchors = append(p.anchors, performanceWindowAnchor{node: n.header.ID, record: at})
@@ -859,14 +881,10 @@ func (s *Session) performanceProjectSkeleton(ctx context.Context, p *performance
 func (s *Session) stashPerformanceResult(result ContextResult, charged int64) error {
 	p := s.performanceStash
 	if len(p.records) == cap(p.records) {
-		grown := max(8, 2*cap(p.records))
-		if err := s.retain(int64(grown) * performanceWindowSlotBytes); err != nil {
+		next, err := growPerformanceArray(s, p, p.records)
+		if err != nil {
 			return err
 		}
-		next := make([]performanceWindowRecord, len(p.records), grown)
-		copy(next, p.records)
-		s.releaseFactBytes(int64(cap(p.records)) * performanceWindowSlotBytes)
-		p.charged += int64(grown-cap(p.records)) * performanceWindowSlotBytes
 		p.records = next
 	}
 	p.records = append(p.records, performanceWindowRecord{result: result, charged: charged})

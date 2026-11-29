@@ -3,6 +3,7 @@ package musicxml
 import (
 	"bytes"
 	"context"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -205,4 +206,121 @@ func TestFinishChargeStaysNearTheHeapItAdds(t *testing.T) {
 		t.Fatalf("Finish charged %d for %d live bytes", used-used0, heap-heap0)
 	}
 	t.Logf("Finish charged %d for %d live bytes", used-used0, heap-heap0)
+}
+
+// finishHeapAttributesScore is a part of the given number of measures whose
+// notes and directions state every attribute their span marks allow: dense
+// timing and performance records.
+func finishHeapAttributesScore(measures int) []byte {
+	long := strings.Repeat("n", 300)
+	zeros := strings.Repeat("0", 200)
+	var ms []string
+	for i := 0; i < measures; i++ {
+		body := ""
+		if i == 0 {
+			body = performanceWindowDivisions
+		}
+		for j := 0; j < 4; j++ {
+			kind, beam, wedge, shift, pedal := "start", "begin", "crescendo", "up", "start"
+			if j%2 == 1 {
+				kind, beam, wedge, shift, pedal = "stop", "end", "stop", "stop", "stop"
+			}
+			note := spansWindowTiedNote("C", `<tie type="`+kind+`" time-only="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20"/>`, `<beam number="1" fan="accel" repeater="yes">`+beam+`</beam><beam number="2" fan="rit">`+beam+`</beam>`+spansWindowNotations(`<tied type="`+kind+`" number="1"/><slur type="`+kind+`" number="2"/><glissando type="`+kind+`" number="1" line-type="dashed">`+long+`</glissando><slide type="`+kind+`" number="1" line-type="dotted">`+long+`</slide><ornaments><tremolo type="`+kind+`">2</tremolo><wavy-line type="`+kind+`" number="1"/></ornaments><technical><hammer-on type="`+kind+`" number="1">`+long+`</hammer-on><pull-off type="`+kind+`" number="1">`+long+`</pull-off></technical><arpeggiate number="1" direction="down"/><non-arpeggiate type="top" number="2"/>`))
+			body += strings.Replace(note, `<note>`, `<note time-only="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24">`, 1)
+			body += spansWindowDirection(`<wedge type="`+wedge+`" number="1" niente="yes" line-type="dashed"/>`) + spansWindowDirection(`<octave-shift type="`+shift+`" number="1" size="`+zeros+`15"/>`) + spansWindowDirection(`<bracket type="`+kind+`" number="1" line-end="up" end-length="12.5" line-type="dashed"/>`) + spansWindowDirection(`<dashes type="`+kind+`" number="1"/>`) + spansWindowDirection(`<pedal type="`+pedal+`" number="1" line="yes" sign="yes" abbreviated="yes"/>`) + `<grouping type="` + kind + `" number="` + fmt.Sprint(j/2) + `" member-of="` + long + `"/>`
+		}
+		ms = append(ms, performanceWindowMeasure(fmt.Sprint(i+1), body))
+	}
+	return performanceWindowDocument(ms...)
+}
+
+// The same guard, through the source and model lines, on a part dense with
+// timing and performance records: under the windowed strategy for every
+// context family selected alone, for timing with the source origins and for
+// the complete projection; under the buffered one, which is unchanged and
+// guarded above on the official scores, for no projection, timing alone and
+// the complete projection. Finish moves the windowed performance stash
+// into Report.Context and releases the stash; when that release exceeded what
+// it freed, the heap Finish added rose above its charge: 177 KB on 32
+// measures with only the timing family, at 512 bytes per 344-byte record,
+// and 140 KB with timing and the source origins, at the allocation slack, as
+// Report.Context then had room and charged nothing for the moved records.
+func TestFinishChargeCoversTheHeapForEachFamily(t *testing.T) {
+	skipInShortTier(t)
+	if raceEnabled {
+		t.Skip("the race detector changes the heap")
+	}
+	// A two-measure copy warms the process-wide caches of each profile and
+	// selection: they do not depend on the document's size.
+	data, warm := finishHeapAttributesScore(32), finishHeapAttributesScore(2)
+	big := validation.Budgets{MaxRuleSteps: 1 << 40, MaxBufferedBytes: 1 << 40}
+	usage := func(account *validation.Account) int64 {
+		buffered, _ := account.Usage(validation.BudgetBufferedBytes)
+		diagnostics, _ := account.Usage(validation.BudgetDiagnosticBytes)
+		return buffered + diagnostics
+	}
+	decode := func(data []byte) Document {
+		document, err := Decode(bytes.NewReader(data))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return document
+	}
+	lines := map[string]func(data []byte, document Document, families validation.ContextFamilies){
+		"source semantics": func(data []byte, _ Document, families validation.ContextFamilies) {
+			_, _ = InspectXML(context.Background(), bytes.NewReader(data), SourceOptions{Budgets: big, Context: families})
+		},
+		"model semantics": func(_ []byte, document Document, families validation.ContextFamilies) {
+			_, _ = AssessModel(context.Background(), document, ModelOptions{Budgets: big, Context: families})
+		},
+	}
+	document, warmDocument := decode(data), decode(warm)
+	selections := []validation.ContextFamilies{0, validation.ContextFamilyTiming | validation.ContextFamilySourceOrigins, validation.ContextFamilyAll}
+	for family := validation.ContextFamilyTiming; family <= validation.ContextFamilyDictionaries; family <<= 1 {
+		selections = append(selections, family)
+	}
+	measured := 0
+	for _, windowed := range []bool{false, true} {
+		previous := validationSetWindowedStrategy(windowed)
+		for _, families := range selections {
+			if !windowed && families != 0 && families != validation.ContextFamilyTiming && families != validation.ContextFamilyAll {
+				continue
+			}
+			for line, run := range lines {
+				label := fmt.Sprintf("%s, windowed=%v, context=%b", line, windowed, families)
+				run(warm, warmDocument, families)
+				var runHeap, finishHeap, finishUsed int64
+				calls := 0
+				check := func(stage string, account *validation.Account) {
+					heap, used := liveHeap(), usage(account)
+					if heap-runHeap > used+finishHeapNoise {
+						t.Errorf("%s at %s: the run holds %d live bytes but charged %d", label, stage, heap-runHeap, used)
+					}
+					if heap-finishHeap > used-finishUsed+finishHeapNoise {
+						t.Errorf("%s at %s: Finish added %d live bytes but charged %d", label, stage, heap-finishHeap, used-finishUsed)
+					}
+					measured++
+				}
+				runHeap = liveHeap()
+				restore := validationSetFinishObserver(func(stage string, account *validation.Account) {
+					switch stage {
+					case "evaluating":
+						finishHeap, finishUsed = liveHeap(), usage(account)
+					case "evaluated":
+						if calls++; calls%16000 == 0 {
+							check(stage, account)
+						}
+					case "finished":
+						check(stage, account)
+					}
+				})
+				run(data, document, families)
+				validationSetFinishObserver(restore)
+			}
+		}
+		validationSetWindowedStrategy(previous)
+	}
+	if measured < 600 {
+		t.Fatalf("measured %d points", measured)
+	}
 }

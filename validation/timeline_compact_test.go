@@ -282,3 +282,40 @@ func TestTimelineCompactPackCancellation(t *testing.T) {
 		}
 	}
 }
+
+// Equal numbers of different records share the value the store interns
+// first, and a projected copy of a number is charged for that value's limb
+// capacity. The pack interns in node order, so the lowest node's value is the
+// one kept, whatever order the working map yields.
+func TestTimelineCompactPacksInNodeOrder(t *testing.T) {
+	for attempt := 0; attempt < 20; attempt++ {
+		s := rationalSession(t, Budgets{MaxRuleSteps: 1 << 40, MaxBufferedBytes: 1 << 40})
+		s.documentID = "d"
+		service := &timelineService{Facts: make(map[NodeID]timelineEventFact)}
+		values := map[NodeID]Rational{}
+		for id := NodeID(1); id <= 64; id++ {
+			// The same value with spare limb capacity that differs by node.
+			value := mustRational(t, 1, 1)
+			words := make([]big.Word, 1, 1+int(id))
+			words[0] = 1
+			value.value = new(big.Rat).SetFrac(new(big.Int).SetBits(words), big.NewInt(1))
+			values[id] = value
+			if err := s.retain(timelineFactReserveBytes); err != nil {
+				t.Fatal(err)
+			}
+			service.Facts[id] = timelineEventFact{Position: Evidence[musicalPosition]{State: EvidenceKnown, Value: musicalPosition{Part: NodeRef{"d", 1}, Offset: value}}}
+		}
+		if err := service.packTimelineFacts(context.Background(), s); err != nil {
+			t.Fatal(err)
+		}
+		kept := -1
+		for i, v := range service.compact.in.rationals {
+			if v.text == "1" {
+				kept = i
+			}
+		}
+		if kept < 0 || service.compact.in.rationals[kept].value != values[1].value {
+			t.Fatalf("attempt %d: the store keeps another node's value than the first node's", attempt)
+		}
+	}
+}
