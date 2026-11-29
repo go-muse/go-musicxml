@@ -108,7 +108,8 @@ uncommitted changes. The external XSD test runs locally when `xmllint` is
 available; Linux CI installs it and requires that test to execute. The
 underlying `scripts/check-all.sh` is also used by CI on Linux and by the
 release workflow on Linux, macOS, and Windows. Tag, changelog, and README
-version checks run only in the release workflow.
+version checks run only in the release workflow; see
+[the release workflow](#the-release-workflow).
 
 For now (owner's decision, 2026-11-08) CI is narrower than the release
 workflow:
@@ -147,7 +148,7 @@ executions by default (`VALIDATION_FUZZ_TIME` overrides this count). The MXL
 round-trip and raw ZIP assessment-observer targets each run 10,000 executions
 (`MXL_FUZZ_TIME`).
 The full race stage uses an explicit finite 15-minute per-package timeout.
-Local and release checks retain `go test -race -count=1 -timeout=15m ./...`.
+Local checks retain `go test -race -count=1 -timeout=15m ./...`.
 CI runs two exhaustive, disjoint race shards on standard Linux runners: the
 module root and every other package discovered by `go list -race ./...`.
 Each shard retains a 20-minute job cap and the same detector, test and assessment
@@ -158,7 +159,7 @@ root, and an empty selected shard also fail before tests start.
 The stable `Race detector` check succeeds only when both shards succeed; failed,
 cancelled, skipped, or missing shard results cannot pass its aggregate gate.
 This deliberately changes CI from nine jobs to eleven without changing the
-seven local stages or the release checks. With macOS and Windows commented out
+seven local stages. With macOS and Windows commented out
 of the matrices and the test job split as described below, CI has nine checks.
 
 CI also runs the test stage as two exhaustive, disjoint shards on standard
@@ -168,12 +169,39 @@ Linux runners. `TEST_SHARD=1` runs the root package's tests whose names match
 (`go test -skip`), then every other package discovered by `go list ./...`.
 A root test either matches the pattern or does not, so each test, example and
 fuzz seed runs in exactly one shard, whatever is added later. An unset value
-runs the full command, as the local stage and the release workflow do; empty
-or unknown values fail before anything runs. Each shard keeps the 15-minute job cap of
+runs the full command, as the local stage does; empty or unknown values fail
+before anything runs. Each shard keeps the 15-minute job cap of
 the job it replaces. The stable `Test (ubuntu-latest)` check, which the
 ruleset requires, succeeds only when every shard succeeded. The pattern only
 balances the two shards; change it when one of them grows much longer than the
 other.
+
+### The release workflow
+
+A tag `vMAJOR.MINOR.PATCH` on a commit of `main` starts
+`.github/workflows/release.yml`. It runs every stage of `scripts/check-all.sh`
+on Linux (`ubuntu-24.04`, whose libxml2 2.9.14 the external oracles are
+calibrated against), macOS and Windows, split into jobs that each fit their
+25-minute cap; run whole, the root package exceeded `go test`'s ten-minute
+package limit on macOS and the race stage the job cap on Windows (v0.2.0):
+
+- `verify-tag`: the tag's form, that it is on `main`, the dated changelog
+  entry, the README's `go get` command and the package inventory;
+- `quality`: `bash scripts/check-all.sh mod generate format vet`;
+- `test`: the two test shards (`TEST_SHARD=1` and `2`), with `xmllint`
+  required on Linux;
+- `race`: the race stage in five parts. `RACE_SHARD=root-1` to `root-3` run
+  the root package's tests whose names match one of the ranges in
+  `check_race_root_parts` (`go test -run`), `root-4` skips all three
+  (`go test -skip`), and `packages` runs every other package. A root test
+  falls in one range or in none, so each test, example and fuzz seed runs in
+  exactly one part. Under the race detector the root package takes about 13
+  minutes on 12 cores;
+- `fuzz`: `bash scripts/check-all.sh fuzz`.
+
+`Create GitHub release` runs only when every job succeeded, and publishes the
+changelog section as the release notes. `release_workflow_test.go` guards
+this layout.
 
 ### The short tier
 

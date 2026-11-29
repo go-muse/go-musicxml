@@ -272,7 +272,7 @@ func TestSuiteCIShardsPreserveRunnerActionsAndBudget(t *testing.T) {
 	if !strings.Contains(suiteCIShardBlock, "        shard: ["+strings.Join(suiteCIShards, ", ")+"]\n") {
 		t.Fatalf("the shard job does not run exactly shards %q", suiteCIShards)
 	}
-	for name, want := range map[string]int{".github/workflows/ci.yml": 1, ".github/workflows/release.yml": 0} {
+	for name, want := range map[string]int{".github/workflows/ci.yml": 1, ".github/workflows/release.yml": 1} {
 		raw, err := os.ReadFile(name)
 		if err != nil {
 			t.Fatal(err)

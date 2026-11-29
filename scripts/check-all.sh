@@ -182,22 +182,45 @@ stage_vet() {
     "$check_go" vet ./...
 }
 
+# The release workflow runs the root package under the race detector in four
+# parts, by the first letter of a test's name: root-1 to root-3 select one
+# range each with -run, root-4 skips all three. A root test falls in one range
+# or in none, and examples and fuzz seeds in none, so each of them runs in
+# exactly one part. The ranges only balance the parts' times.
+check_race_root_parts=('^Test[A-D]' '^Test[E-L]' '^Test[M-V]')
+
 stage_race() {
     stage "go test -race"
-    # Local and release checks retain the original exhaustive command. CI can
-    # opt into exactly one of two disjoint, dynamically discovered shards.
+    # Local checks retain the original exhaustive command. CI and the release
+    # workflow opt into disjoint, dynamically discovered shards.
     if [[ ! ${RACE_SHARD+x} ]]; then
         "$check_go" test -race -count=1 -timeout=15m ./...
         return
     fi
     case "$RACE_SHARD" in
-        root|packages) ;;
-        *) echo "invalid RACE_SHARD: expected root or packages" >&2; return 2 ;;
+        root|packages|root-1|root-2|root-3|root-4) ;;
+        *) echo "invalid RACE_SHARD: expected root, root-1 to root-4 or packages" >&2; return 2 ;;
     esac
 
-    local selected=()
-    select_packages race "$RACE_SHARD" -race
-    "$check_go" test -race -count=1 -timeout=15m "${selected[@]}"
+    local selected=() part skipped
+    if [[ "$RACE_SHARD" == packages ]]; then
+        select_packages race packages -race
+    else
+        select_packages race root -race
+    fi
+    case "$RACE_SHARD" in
+        root-1|root-2|root-3)
+            part="${check_race_root_parts[${RACE_SHARD#root-} - 1]}"
+            "$check_go" test -race -count=1 -timeout=15m -run="$part" "${selected[@]}"
+            ;;
+        root-4)
+            skipped="$(IFS='|'; printf '%s' "${check_race_root_parts[*]}")"
+            "$check_go" test -race -count=1 -timeout=15m -skip="$skipped" "${selected[@]}"
+            ;;
+        *)
+            "$check_go" test -race -count=1 -timeout=15m "${selected[@]}"
+            ;;
+    esac
 }
 
 stage_fuzz() {

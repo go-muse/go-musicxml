@@ -13,17 +13,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  verify:
-    name: Verify tag (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          - ubuntu-latest
-          - macos-latest
-          - windows-latest
+  # The release runs every stage of scripts/check-all.sh on Linux, macOS and
+  # Windows, split into jobs that each fit their time limit: the tests in the
+  # two CI shards, the race detector in five (the root package in four parts
+  # and every other package), see CONTRIBUTING.md.
+  verify-tag:
+    name: Verify tag
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
 
     steps:
       - name: Check out repository
@@ -32,7 +29,6 @@ jobs:
           fetch-depth: 0
 
       - name: Validate semantic-version tag
-        if: runner.os == 'Linux'
         shell: bash
         run: |
           if [[ ! "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
@@ -41,7 +37,6 @@ jobs:
           fi
 
       - name: Verify tag commit is on main
-        if: runner.os == 'Linux'
         shell: bash
         run: |
           git fetch --no-tags origin main
@@ -52,7 +47,6 @@ jobs:
           fi
 
       - name: Verify changelog entry
-        if: runner.os == 'Linux'
         shell: bash
         run: |
           version="${GITHUB_REF_NAME#v}"
@@ -63,7 +57,6 @@ jobs:
           fi
 
       - name: Verify installation documentation
-        if: runner.os == 'Linux'
         shell: bash
         run: |
           install="go get github.com/go-muse/musicxml@$GITHUB_REF_NAME"
@@ -79,10 +72,6 @@ jobs:
           cache: true
           cache-dependency-path: go.sum
 
-      - name: Install xmllint
-        if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y libxml2-utils
-
       - name: Verify package inventory and hash controls
         if: runner.os == 'Linux'
         shell: bash
@@ -91,17 +80,139 @@ jobs:
           go run ./cmd/package-inventory test
           go test -count=1 ./internal/packageinventory
 
-      - name: Run full checks
+  quality:
+    name: Quality (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        # The external oracles are calibrated against libxml2 2.9.14, which
+        # ubuntu-24.04 ships; later Ubuntu images ship libxml2 2.15.
+        os:
+          - ubuntu-24.04
+          - macos-latest
+          - windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: go.sum
+
+      - name: Check modules, generated code, formatting and vet
         shell: bash
+        run: bash scripts/check-all.sh mod generate format vet
+
+  test:
+    name: Test shard ${{ matrix.shard }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        # The external oracles are calibrated against libxml2 2.9.14, which
+        # ubuntu-24.04 ships; later Ubuntu images ship libxml2 2.15.
+        os:
+          - ubuntu-24.04
+          - macos-latest
+          - windows-latest
+        shard: [1, 2]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: go.sum
+
+      - name: Install xmllint
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y libxml2-utils
+
+      - name: Run tests
+        shell: bash
+        env:
+          TEST_SHARD: ${{ matrix.shard }}
         run: |
           if [[ "$RUNNER_OS" == "Linux" ]]; then
             export MUSICXML_REQUIRE_XMLLINT=1
           fi
-          bash scripts/check-all.sh
+          bash scripts/check-all.sh test
+
+  race:
+    name: Race detector ${{ matrix.shard }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        # The external oracles are calibrated against libxml2 2.9.14, which
+        # ubuntu-24.04 ships; later Ubuntu images ship libxml2 2.15.
+        os:
+          - ubuntu-24.04
+          - macos-latest
+          - windows-latest
+        shard: [root-1, root-2, root-3, root-4, packages]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: go.sum
+
+      - name: Run tests with race detector
+        shell: bash
+        env:
+          RACE_SHARD: ${{ matrix.shard }}
+        run: bash scripts/check-all.sh race
+
+  fuzz:
+    name: Fuzz (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        # The external oracles are calibrated against libxml2 2.9.14, which
+        # ubuntu-24.04 ships; later Ubuntu images ship libxml2 2.15.
+        os:
+          - ubuntu-24.04
+          - macos-latest
+          - windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: go.sum
+
+      - name: Run fuzz targets
+        shell: bash
+        run: bash scripts/check-all.sh fuzz
 
   publish:
     name: Create GitHub release
-    needs: verify
+    needs: [verify-tag, quality, test, race, fuzz]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
