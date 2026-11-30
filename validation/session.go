@@ -104,6 +104,9 @@ func (n *factNode) path() string        { return n.header.loc.Path() }
 func (n *factNode) bindings() []Binding { return n.header.loc.bindings() }
 
 func (s *Session) node(id NodeID) *factNode {
+	if s.navigationSealed {
+		s.navigation.sealedRead(s, id)
+	}
 	if len(s.nodes) != 0 {
 		if n, ok := s.nodes[id]; ok {
 			return n
@@ -242,9 +245,16 @@ type Session struct {
 	spansStash    *windowSpans
 	spansContract error
 	// repeats is the repeats provider's search of the windows.
-	repeatsIndexed          bool
-	repeats                 *windowRepeats
-	repeatsContract         error
+	repeatsIndexed  bool
+	repeats         *windowRepeats
+	repeatsContract error
+	// navigation is what windows kept for the navigation provider.
+	navigationIndexed bool
+	// navigationSealed, while set, keeps reads through node away from the
+	// closed windows of navigation's work.
+	navigationSealed        bool
+	navigation              *windowNavigation
+	navigationContract      error
 	windowsClosed           int
 	speculations            map[RuleKey]*timelineSpeculation
 	speculationKeys         []RuleKey
@@ -976,6 +986,8 @@ func (s *Session) finishWithOwnership(ctx context.Context, end Completion, snaps
 	addCause(s.spansContract)
 	s.dropWindowRepeats("unsettled")
 	addCause(s.repeatsContract)
+	s.dropWindowNavigation("unsettled")
+	addCause(s.navigationContract)
 	if finishObserver != nil {
 		finishObserver("finished", s.account)
 	}

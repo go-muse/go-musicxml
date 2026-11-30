@@ -101,7 +101,84 @@ func navigationAppend(ctx context.Context, s *Session, rows *[]contextNavigation
 	return nil
 }
 
+// navigationBarlineFacts is what a barline repeat or ending says of itself
+// and, for a backward repeat, of its barline's ending.
+type navigationBarlineFacts struct {
+	repeat                bool
+	direction, endingType Evidence[string]
+	endingNumber          Evidence[string]
+	times                 Evidence[Integer]
+	afterJump             Evidence[bool]
+	endingStops           bool
+}
+
+// navigationReadBarline reads node, a barline repeat or ending.
+func navigationReadBarline(r *contextReader, node *factNode) navigationBarlineFacts {
+	s := r.s
+	var f navigationBarlineFacts
+	if r.matches(node, contextBarlineRepeat) {
+		f.repeat = true
+		f.direction = stateText(r.attribute(node, contextRepeatDirection))
+		f.times = stateInteger(r.attribute(node, contextRepeatTimes))
+		f.afterJump = stateYesNo(r.attribute(node, contextRepeatAfterJump))
+		if f.direction.State == EvidenceKnown && f.direction.Value == "backward" {
+			ending, present := r.child(s.node(node.header.Parent), contextBarlineEnding)
+			if present.State == EvidenceKnown {
+				typ := stateText(r.attribute(ending, contextEndingType))
+				f.endingStops = typ.State == EvidenceKnown && (typ.Value == "stop" || typ.Value == "discontinue")
+			}
+		}
+		return f
+	}
+	f.endingType = stateText(r.attribute(node, contextEndingType))
+	f.endingNumber = stateText(r.attribute(node, contextEndingNumber))
+	return f
+}
+
+// navigationBarlineRow is the row of a barline repeat or ending.
+func navigationBarlineRow(s *Session, id NodeID, fact timelineEventFact, f navigationBarlineFacts) contextNavigationNode {
+	row := contextNavigationNode{part: fact.Part, position: fact.Position, event: navigationEvent{Source: NodeRef{s.documentID, id}}, value: NavigationContextResult{Part: fact.Part}}
+	if f.repeat {
+		direction := f.direction
+		row.value.Direction = direction
+		row.value.Times = f.times
+		row.value.AfterJump = f.afterJump
+		row.event.Kind = NavigationBackward
+		if direction.State == EvidenceKnown && direction.Value == "forward" {
+			row.event.Kind = NavigationForward
+		}
+		row.value.Kind = row.event.Kind
+		row.event.Times = row.value.Times
+		row.event.AfterJump = row.value.AfterJump
+		row.value.AttributesActive = navigationBackwardApplicability(direction, stateUnknown[bool]("navigation-ending-membership-unavailable"))
+		if f.endingStops {
+			row.value.AttributesActive = navigationKnownBool(false)
+		}
+		if direction.State != EvidenceKnown {
+			row.event.Control = stateUnavailable[string, bool](direction)
+		}
+		return row
+	}
+	row.event.Kind = NavigationEnding
+	row.value.Kind = NavigationEnding
+	row.value.Direction = f.endingType
+	row.value.EndingNumber = f.endingNumber
+	row.value.Guard = stateUnknown[bool]("navigation-ending-pass-domain-unavailable")
+	if row.value.EndingNumber.State == EvidenceKnown && row.value.EndingNumber.Value == "" {
+		row.value.Guard = stateUnknown[bool]("navigation-ending-number-unknown")
+	}
+	return row
+}
+
+// navigationReadRows reads the rows of the document in document order.
 func navigationReadRows(ctx context.Context, s *Session, p *contextPlan, timeline *timelineService) (rows []contextNavigationNode, release func(), err error) {
+	return navigationReadWindowRows(ctx, s, p, timeline, nil)
+}
+
+// navigationReadWindowRows reads the rows of the document in document order.
+// A node of a window k searched comes from what the window kept of it; k is
+// nil when no window's work is adopted.
+func navigationReadWindowRows(ctx context.Context, s *Session, p *contextPlan, timeline *timelineService, k *windowNavigation) (rows []contextNavigationNode, release func(), err error) {
 	var retained int64
 	release = func() { _ = s.account.Release(BudgetBufferedBytes, retained) }
 	defer func() {
@@ -115,23 +192,67 @@ func navigationReadRows(ctx context.Context, s *Session, p *contextPlan, timelin
 		if err := s.step(ctx, 1); err != nil {
 			return nil, release, err
 		}
-		node := s.node(id)
-		if r.matches(node, contextNavListening) {
-			fact, e := contextRepeatOrigin(ctx, s, timeline, node)
+		var node *factNode
+		var c *navigationCapture
+		windowed := k != nil && k.ranges.contains(id)
+		if windowed {
+			c = k.capture(id)
+		} else {
+			node = s.node(id)
+		}
+		origin := func() (timelineEventFact, error) {
+			if windowed {
+				return k.origin(ctx, s, timeline, id)
+			}
+			return contextRepeatOrigin(ctx, s, timeline, node)
+		}
+		listening := false
+		var statements []NavigationListeningStatement
+		var distinct Evidence[bool]
+		if windowed {
+			if c != nil && c.listening != nil {
+				listening, statements, distinct = true, c.listening.statements, c.listening.distinct
+			}
+		} else if r.matches(node, contextNavListening) {
+			listening = true
+		}
+		if listening {
+			fact, e := origin()
 			if e != nil {
 				return nil, release, e
 			}
-			updates, e := navigationReadListening(r, node, fact.Part)
+			if !windowed {
+				if statements, e = navigationListeningStatements(r, node); e != nil {
+					return nil, release, e
+				}
+				distinct = navigationListeningDistinct(r, node, statements)
+			}
+			updates, e := navigationResolveListening(r, fact.Part, statements)
 			if e != nil {
 				return nil, release, e
 			}
-			row := contextNavigationNode{event: navigationEvent{Source: NodeRef{s.documentID, id}, Kind: NavigationListening, Listening: updates}, part: fact.Part, position: fact.Position, value: NavigationContextResult{Kind: NavigationListening, Part: fact.Part, Listening: updates, TargetsDistinct: navigationListeningDistinct(r, node, updates)}}
+			row := contextNavigationNode{event: navigationEvent{Source: NodeRef{s.documentID, id}, Kind: NavigationListening, Listening: updates}, part: fact.Part, position: fact.Position, value: NavigationContextResult{Kind: NavigationListening, Part: fact.Part, Listening: updates, TargetsDistinct: distinct}}
 			if e = navigationAppend(ctx, s, &rows, &retained, row); e != nil {
 				return nil, release, e
 			}
 		}
 		if note, ok := timeline.playbackNote(id); ok {
-			noteListening, recommended, distinct, e := navigationReadNoteListening(r, node, note.Origin.Part)
+			var noteListening []NavigationNoteListening
+			var recommended, distinct Evidence[bool]
+			var e error
+			if windowed {
+				// A window's note without what it kept has no cue and no
+				// listen: it was searched for both.
+				recommended, distinct = navigationKnownBool(true), navigationKnownBool(true)
+				if c != nil && c.note != nil {
+					recommended, distinct = c.note.recommended, c.note.distinct
+					if len(c.note.statements) != 0 {
+						noteListening, e = navigationResolveNoteListening(r, note.Origin.Part, c.note.statements)
+					}
+				}
+			} else {
+				noteListening, recommended, distinct, e = navigationReadNoteListening(r, node, note.Origin.Part)
+			}
 			if e != nil {
 				return nil, release, e
 			}
@@ -145,12 +266,28 @@ func navigationReadRows(ctx context.Context, s *Session, p *contextPlan, timelin
 			}
 		}
 		sound, soundKnown := timeline.Playback.Sounds[id]
-		if !soundKnown && r.matches(node, contextNavRawSound) {
-			var e error
-			sound, e = navigationRawSound(r, node, timeline)
+		raw := false
+		if !soundKnown {
+			if windowed {
+				raw = c != nil && c.sound != nil
+			} else {
+				raw = r.matches(node, contextNavRawSound)
+			}
+		}
+		if raw {
+			fact, e := origin()
 			if e != nil {
 				return nil, release, e
 			}
+			if windowed {
+				sound = *c.sound
+			} else {
+				sound = navigationRawSoundFields(r, node)
+			}
+			if r.err != nil {
+				return nil, release, r.err
+			}
+			sound.Origin = playbackOrigin{Source: NodeRef{s.documentID, id}, Part: fact.Part, Position: fact.Position}
 			soundKnown = true
 		}
 		if soundKnown {
@@ -200,48 +337,21 @@ func navigationReadRows(ctx context.Context, s *Session, p *contextPlan, timelin
 				}
 			}
 		}
-		if r.matches(node, contextBarlineRepeat) || r.matches(node, contextBarlineEnding) {
-			fact, err := contextRepeatOrigin(ctx, s, timeline, node)
+		var bar *navigationBarlineFacts
+		if windowed {
+			if c != nil {
+				bar = c.barline
+			}
+		} else if r.matches(node, contextBarlineRepeat) || r.matches(node, contextBarlineEnding) {
+			f := navigationReadBarline(r, node)
+			bar = &f
+		}
+		if bar != nil {
+			fact, err := origin()
 			if err != nil {
 				return nil, release, err
 			}
-			row := contextNavigationNode{part: fact.Part, position: fact.Position, event: navigationEvent{Source: NodeRef{s.documentID, id}}, value: NavigationContextResult{Part: fact.Part}}
-			if r.matches(node, contextBarlineRepeat) {
-				direction := stateText(r.attribute(node, contextRepeatDirection))
-				row.value.Direction = direction
-				row.value.Times = stateInteger(r.attribute(node, contextRepeatTimes))
-				row.value.AfterJump = stateYesNo(r.attribute(node, contextRepeatAfterJump))
-				row.event.Kind = NavigationBackward
-				if direction.State == EvidenceKnown && direction.Value == "forward" {
-					row.event.Kind = NavigationForward
-				}
-				row.value.Kind = row.event.Kind
-				row.event.Times = row.value.Times
-				row.event.AfterJump = row.value.AfterJump
-				row.value.AttributesActive = navigationBackwardApplicability(direction, stateUnknown[bool]("navigation-ending-membership-unavailable"))
-				if direction.State == EvidenceKnown && direction.Value == "backward" {
-					ending, present := r.child(s.node(node.header.Parent), contextBarlineEnding)
-					if present.State == EvidenceKnown {
-						typ := stateText(r.attribute(ending, contextEndingType))
-						if typ.State == EvidenceKnown && (typ.Value == "stop" || typ.Value == "discontinue") {
-							row.value.AttributesActive = navigationKnownBool(false)
-						}
-					}
-				}
-				if direction.State != EvidenceKnown {
-					row.event.Control = stateUnavailable[string, bool](direction)
-				}
-			} else {
-				row.event.Kind = NavigationEnding
-				row.value.Kind = NavigationEnding
-				row.value.Direction = stateText(r.attribute(node, contextEndingType))
-				row.value.EndingNumber = stateText(r.attribute(node, contextEndingNumber))
-				row.value.Guard = stateUnknown[bool]("navigation-ending-pass-domain-unavailable")
-				if row.value.EndingNumber.State == EvidenceKnown && row.value.EndingNumber.Value == "" {
-					row.value.Guard = stateUnknown[bool]("navigation-ending-number-unknown")
-				}
-			}
-			if err = navigationAppend(ctx, s, &rows, &retained, row); err != nil {
+			if err = navigationAppend(ctx, s, &rows, &retained, navigationBarlineRow(s, id, fact, *bar)); err != nil {
 				return nil, release, err
 			}
 		}
@@ -359,6 +469,12 @@ func navigationOrder(ctx context.Context, s *Session, timeline *timelineService,
 }
 
 func navigationBuildEdges(ctx context.Context, s *Session, rows []contextNavigationNode) error {
+	return navigationBuildWindowEdges(ctx, s, rows, nil)
+}
+
+// navigationBuildWindowEdges finds a window's barline from what the window
+// kept of its repeat and ending; k is nil when no window's work is adopted.
+func navigationBuildWindowEdges(ctx context.Context, s *Session, rows []contextNavigationNode, k *windowNavigation) error {
 	if err := s.step(ctx, 1); err != nil {
 		return err
 	}
@@ -388,8 +504,8 @@ func navigationBuildEdges(ctx context.Context, s *Session, rows []contextNavigat
 			return err
 		}
 		if row.event.Kind == NavigationEnding {
-			if node := s.node(row.event.Source.Node); node != nil {
-				endingBarlines[node.header.Parent] = true
+			if parent, ok := navigationParent(s, row.event.Source.Node, k); ok {
+				endingBarlines[parent] = true
 			}
 		}
 		if row.event.Kind == NavigationSegno || row.event.Kind == NavigationCoda {
@@ -445,7 +561,7 @@ func navigationBuildEdges(ctx context.Context, s *Session, rows []contextNavigat
 				ending.Value = endingDepth > 0
 				// A stop/discontinue on this same barline owns its trailing repeat even
 				// though its ending interval is otherwise half-open.
-				if node := s.node(row.event.Source.Node); node != nil && endingBarlines[node.header.Parent] {
+				if parent, ok := navigationParent(s, row.event.Source.Node, k); ok && endingBarlines[parent] {
 					ending.Value = true
 				}
 			}
@@ -554,15 +670,24 @@ func evaluateContextNavigation(ctx context.Context, s *Session, n *factNode, key
 	if timeline == nil {
 		timeline = &timelineService{}
 	}
-	if err = navigationPublishGraphics(ctx, s, p, key, timeline); err != nil {
+	// What windows kept of their nodes is read in place of the nodes when
+	// everything the windows assumed holds; otherwise every node is read.
+	k, err := s.adoptWindowNavigation(ctx, key, p, timeline)
+	if err != nil {
 		return Decision{}, false, err
 	}
-	rows, freeRows, err := navigationReadRows(ctx, s, p, timeline)
+	if k != nil {
+		defer s.endNodeSeal(k)
+	}
+	if err = navigationPublishGraphics(ctx, s, p, key, timeline, k); err != nil {
+		return Decision{}, false, err
+	}
+	rows, freeRows, err := navigationReadWindowRows(ctx, s, p, timeline, k)
 	if err != nil {
 		return Decision{}, false, err
 	}
 	defer freeRows()
-	instrumentIndex, err := navigationBuildInstrumentIndex(ctx, s, timeline)
+	instrumentIndex, err := navigationBuildWindowInstrumentIndex(ctx, s, timeline, k)
 	if err != nil {
 		return Decision{}, false, err
 	}
@@ -605,7 +730,7 @@ func evaluateContextNavigation(ctx context.Context, s *Session, n *factNode, key
 		}
 		traversal := NavigationContextResult{Kind: NavigationTraversal, Part: row.part, Complete: available, InitialSyncMode: stateUnknown[string]("navigation-sync-application-default")}
 		if available.State == EvidenceKnown {
-			if e = navigationBuildEdges(ctx, s, partRows); e != nil {
+			if e = navigationBuildWindowEdges(ctx, s, partRows, k); e != nil {
 				return Decision{}, false, e
 			}
 			traversal, e = navigationRunRows(ctx, s, timeline, partRows, instrumentIndex)
@@ -636,6 +761,9 @@ func evaluateContextNavigation(ctx context.Context, s *Session, n *factNode, key
 		if err = s.publishContextResult(ctx, ContextResult{Provider: key, Subject: row.part.Value, Property: ContextPropertyNavigationTraversal, Navigation: &traversal}); err != nil {
 			return Decision{}, false, err
 		}
+	}
+	if k != nil {
+		s.windowNavigationAdopted()
 	}
 	if err = s.retain(128); err != nil {
 		return Decision{}, false, err

@@ -35,9 +35,17 @@ func navigationRawSound(r *contextReader, n *factNode, timeline *timelineService
 	if err != nil {
 		return soundPlaybackContext{}, err
 	}
-	v := soundPlaybackContext{Origin: playbackOrigin{Source: NodeRef{r.s.documentID, n.header.ID}, Part: fact.Part, Position: fact.Position}, Tempo: stateDecimalValue(r.attribute(n, contextNavRawTempo)), Dynamics: stateDecimalValue(r.attribute(n, contextNavRawDynamics)), Pizzicato: stateYesNo(r.attribute(n, contextNavRawPizzicato)), TimeOnly: stateText(r.attribute(n, contextNavRawPass)), PlayComplete: stateUnknown[bool]("navigation-play-provider-unavailable")}
-	v.Navigation = navigationContext{Segno: stateText(r.attribute(n, contextNavGraphicSoundSegno)), Coda: stateText(r.attribute(n, contextNavGraphicSoundCoda)), Dacapo: stateYesNo(r.attribute(n, contextNavRawDaCapo)), Dalsegno: stateText(r.attribute(n, contextNavRawDalSegno)), Tocoda: stateText(r.attribute(n, contextNavRawToCoda)), Fine: stateText(r.attribute(n, contextNavRawFine)), ForwardRepeat: stateYesNo(r.attribute(n, contextNavRawForward)), TimeOnly: v.TimeOnly}
+	v := navigationRawSoundFields(r, n)
+	v.Origin = playbackOrigin{Source: NodeRef{r.s.documentID, n.header.ID}, Part: fact.Part, Position: fact.Position}
 	return v, r.err
+}
+
+// navigationRawSoundFields reads a sound the timeline did not publish, but
+// for its origin.
+func navigationRawSoundFields(r *contextReader, n *factNode) soundPlaybackContext {
+	v := soundPlaybackContext{Tempo: stateDecimalValue(r.attribute(n, contextNavRawTempo)), Dynamics: stateDecimalValue(r.attribute(n, contextNavRawDynamics)), Pizzicato: stateYesNo(r.attribute(n, contextNavRawPizzicato)), TimeOnly: stateText(r.attribute(n, contextNavRawPass)), PlayComplete: stateUnknown[bool]("navigation-play-provider-unavailable")}
+	v.Navigation = navigationContext{Segno: stateText(r.attribute(n, contextNavGraphicSoundSegno)), Coda: stateText(r.attribute(n, contextNavGraphicSoundCoda)), Dacapo: stateYesNo(r.attribute(n, contextNavRawDaCapo)), Dalsegno: stateText(r.attribute(n, contextNavRawDalSegno)), Tocoda: stateText(r.attribute(n, contextNavRawToCoda)), Fine: stateText(r.attribute(n, contextNavRawFine)), ForwardRepeat: stateYesNo(r.attribute(n, contextNavRawForward)), TimeOnly: v.TimeOnly}
+	return v
 }
 
 // NavigationDirective preserves each independently encoded sound control even
