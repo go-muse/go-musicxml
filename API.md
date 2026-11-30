@@ -1,12 +1,12 @@
 # API policy
 
-This document describes the public contract for the `v0.1` release line.
+This document describes the public contract for the `v0.2` release line.
 
 ## Compatibility
 
 `musicxml` follows semantic import versioning. The module is still below
 `v1`, so later minor releases may contain intentional breaking changes. Patch
-releases in the `v0.1.x` line should preserve source compatibility unless a
+releases in the `v0.2.x` line should preserve source compatibility unless a
 security or data-integrity defect requires otherwise.
 
 `MusicXMLVersion` is the supported schema version.
