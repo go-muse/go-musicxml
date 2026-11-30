@@ -259,6 +259,9 @@ func (s *Session) closeWindow(ctx context.Context, w evaluationWindow) error {
 		if err := s.unreadWindowRepeats(); err != nil {
 			return err
 		}
+		if err := s.unreadWindowNavigation(); err != nil {
+			return err
+		}
 		if windowRulesObserver != nil {
 			windowRulesObserver(false, s.windowKeptCount())
 		}
@@ -275,7 +278,10 @@ func (s *Session) closeWindow(ctx context.Context, w evaluationWindow) error {
 		if err := s.unreadWindowSpans(ctx); err != nil {
 			return err
 		}
-		return s.unreadWindowRepeats()
+		if err := s.unreadWindowRepeats(); err != nil {
+			return err
+		}
+		return s.unreadWindowNavigation()
 	}
 	if err := s.evaluateWindowConsumers(ctx, w); err != nil {
 		return err
@@ -286,7 +292,10 @@ func (s *Session) closeWindow(ctx context.Context, w evaluationWindow) error {
 	if err := s.evaluateWindowSpans(ctx, w); err != nil {
 		return err
 	}
-	return s.evaluateWindowRepeats(ctx, w)
+	if err := s.evaluateWindowRepeats(ctx, w); err != nil {
+		return err
+	}
+	return s.evaluateWindowNavigation(ctx, w)
 }
 
 // windowNodesBound reports whether binding the window gave every node of it

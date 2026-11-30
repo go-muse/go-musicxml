@@ -25,59 +25,93 @@ func navigationGraphicBindings() []contextBindingSpec {
 // A graphic creates advice, never a control node. LocalPlaybackSound reports
 // only an explicitly labelled sibling sound in its enclosing direction. The
 // pinned prose does not authorize guessing a distant association by proximity.
-func navigationPublishGraphics(ctx context.Context, s *Session, p *contextPlan, key RuleKey, timeline *timelineService) error {
+func navigationPublishGraphics(ctx context.Context, s *Session, p *contextPlan, key RuleKey, timeline *timelineService, k *windowNavigation) error {
 	r := &contextReader{ctx: ctx, s: s, b: p.Bindings}
 	for _, id := range s.sequence {
-		n := s.node(id)
-		kind := NavigationKind("")
-		role := contextRole("")
-		if r.matches(n, contextNavGraphicSegno) {
-			kind = NavigationGraphicSegno
-			role = contextNavGraphicSoundSegno
-		}
-		if r.matches(n, contextNavGraphicCoda) {
-			kind = NavigationGraphicCoda
-			role = contextNavGraphicSoundCoda
-		}
-		if kind == "" {
-			continue
-		}
-		origin, err := contextRepeatOrigin(ctx, s, timeline, n)
-		if err != nil {
-			return err
-		}
-		v := NavigationContextResult{Kind: kind, Part: origin.Part, PlaybackSoundNeeded: navigationKnownBool(true), LocalPlaybackSound: stateUnknown[NodeRef]("navigation-graphic-association-outside-direction-unresolved")}
-		for a := s.node(n.header.Parent); a != nil; a = s.node(a.header.Parent) {
-			if !r.step(1) {
-				return r.err
-			}
-			if !r.matches(a, contextNavGraphicDirection) {
+		var v NavigationContextResult
+		var origin timelineEventFact
+		if k != nil && k.ranges.contains(id) {
+			// A window kept what its graphic markers read of their nodes.
+			c := k.capture(id)
+			if c == nil || c.graphic == nil {
 				continue
 			}
-			sound, present := r.child(a, contextNavGraphicSound)
-			v.LocalPlaybackSound = stateUnavailable[bool, NodeRef](present)
-			if present.State == EvidenceAbsent {
-				v.LocalPlaybackSound = Evidence[NodeRef]{State: EvidenceAbsent}
+			var err error
+			if origin, err = k.origin(ctx, s, timeline, id); err != nil {
+				return err
 			}
-			if present.State == EvidenceKnown {
-				label := stateText(r.attribute(sound, role))
-				v.Label = label
-				if label.State == EvidenceKnown {
-					v.LocalPlaybackSound = Evidence[NodeRef]{State: EvidenceKnown, Value: NodeRef{s.documentID, sound.header.ID}}
-				} else if label.State == EvidenceAbsent {
-					v.LocalPlaybackSound = Evidence[NodeRef]{State: EvidenceAbsent}
-				} else {
-					v.LocalPlaybackSound = stateUnavailable[string, NodeRef](label)
+			v = *c.graphic
+		} else {
+			n := s.node(id)
+			kind, role := navigationGraphicKind(r, n)
+			if kind == "" {
+				if r.err != nil {
+					return r.err
 				}
+				continue
 			}
-			break
+			var err error
+			if origin, err = contextRepeatOrigin(ctx, s, timeline, n); err != nil {
+				return err
+			}
+			v = navigationGraphicValue(r, n, kind, role)
 		}
 		if r.err != nil {
 			return r.err
 		}
-		if err = s.publishContextResult(ctx, ContextResult{Provider: key, Subject: NodeRef{s.documentID, id}, Property: ContextPropertyNavigation, Navigation: &v}); err != nil {
+		v.Part = origin.Part
+		if err := s.publishContextResult(ctx, ContextResult{Provider: key, Subject: NodeRef{s.documentID, id}, Property: ContextPropertyNavigation, Navigation: &v}); err != nil {
 			return err
 		}
 	}
 	return r.err
+}
+
+// navigationGraphicKind is the graphic marker n is, with the sound attribute
+// that labels it, or nothing.
+func navigationGraphicKind(r *contextReader, n *factNode) (NavigationKind, contextRole) {
+	kind := NavigationKind("")
+	role := contextRole("")
+	if r.matches(n, contextNavGraphicSegno) {
+		kind = NavigationGraphicSegno
+		role = contextNavGraphicSoundSegno
+	}
+	if r.matches(n, contextNavGraphicCoda) {
+		kind = NavigationGraphicCoda
+		role = contextNavGraphicSoundCoda
+	}
+	return kind, role
+}
+
+// navigationGraphicValue is what graphic marker n, of the kind and labelling
+// role given, says of its own direction's sound, without its part.
+func navigationGraphicValue(r *contextReader, n *factNode, kind NavigationKind, role contextRole) NavigationContextResult {
+	s := r.s
+	v := NavigationContextResult{Kind: kind, PlaybackSoundNeeded: navigationKnownBool(true), LocalPlaybackSound: stateUnknown[NodeRef]("navigation-graphic-association-outside-direction-unresolved")}
+	for a := s.node(n.header.Parent); a != nil; a = s.node(a.header.Parent) {
+		if !r.step(1) {
+			return v
+		}
+		if !r.matches(a, contextNavGraphicDirection) {
+			continue
+		}
+		sound, present := r.child(a, contextNavGraphicSound)
+		v.LocalPlaybackSound = stateUnavailable[bool, NodeRef](present)
+		if present.State == EvidenceAbsent {
+			v.LocalPlaybackSound = Evidence[NodeRef]{State: EvidenceAbsent}
+		}
+		if present.State == EvidenceKnown {
+			label := stateText(r.attribute(sound, role))
+			v.Label = label
+			if label.State == EvidenceKnown {
+				v.LocalPlaybackSound = Evidence[NodeRef]{State: EvidenceKnown, Value: NodeRef{s.documentID, sound.header.ID}}
+			} else if label.State == EvidenceAbsent {
+				v.LocalPlaybackSound = Evidence[NodeRef]{State: EvidenceAbsent}
+			} else {
+				v.LocalPlaybackSound = stateUnavailable[string, NodeRef](label)
+			}
+		}
+		break
+	}
+	return v
 }

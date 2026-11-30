@@ -70,6 +70,21 @@ func navigationScopeAll(v Evidence[string]) Evidence[bool] {
 	return stateUnavailable[string, bool](v)
 }
 func navigationReadNoteListening(r *contextReader, n *factNode, part Evidence[NodeRef]) ([]NavigationNoteListening, Evidence[bool], Evidence[bool], error) {
+	statements, recommended, distinct, err := navigationNoteListeningStatements(r, n)
+	if err != nil || len(statements) == 0 {
+		return nil, recommended, distinct, err
+	}
+	out, err := navigationResolveNoteListening(r, part, statements)
+	if err != nil {
+		return nil, recommended, distinct, err
+	}
+	return out, recommended, distinct, nil
+}
+
+// navigationNoteListeningStatements reads note n's listening, its players
+// not yet resolved against a part, with the cue's recommendation and
+// whether the targets are distinct.
+func navigationNoteListeningStatements(r *contextReader, n *factNode) ([]NavigationNoteListening, Evidence[bool], Evidence[bool], error) {
 	_, cue := r.child(n, contextNavNoteCue)
 	recommended := stateUnavailable[bool, bool](cue)
 	if cue.State == EvidenceAbsent {
@@ -107,7 +122,6 @@ func navigationReadNoteListening(r *contextReader, n *factNode, part Evidence[No
 			continue
 		}
 		v := NavigationNoteListening{Source: NodeRef{r.s.documentID, ch.header.ID}, Kind: kind, Player: stateText(r.attribute(ch, player)), TimeOnly: stateText(r.attribute(ch, time)), Override: Evidence[bool]{State: EvidenceAbsent}, RecommendedAssess: recommended, OtherType: Evidence[string]{State: EvidenceAbsent}, Value: Evidence[string]{State: EvidenceAbsent}, Active: stateUnknown[bool]("navigation-pass-domain-unavailable")}
-		v.PlayerTarget = navigationResolvePlayer(r, part, v.Player)
 		v.AllPlayers = navigationScopeAll(v.Player)
 		v.AllPasses = navigationScopeAll(v.TimeOnly)
 		if v.TimeOnly.State == EvidenceAbsent {
@@ -120,10 +134,7 @@ func navigationReadNoteListening(r *contextReader, n *factNode, part Evidence[No
 			v.OtherType = stateText(r.attribute(ch, contextNavOtherListenType))
 			v.Value = stateText(r.scalar(ch))
 		}
-		if _, err := stateReserveTransient(r.ctx, r.s, v); err != nil {
-			return nil, recommended, distinct, err
-		}
-		out = append(out, stateClone(v))
+		out = append(out, v)
 	}
 	if r.err != nil {
 		return nil, recommended, distinct, r.err
@@ -177,4 +188,18 @@ func navigationNoteListeningAt(ctx context.Context, s *Session, raw []Navigation
 		}
 	}
 	return out, nil
+}
+
+// navigationResolveNoteListening resolves the statements' players against
+// part and admits each statement for the evaluation that builds it.
+func navigationResolveNoteListening(r *contextReader, part Evidence[NodeRef], statements []NavigationNoteListening) ([]NavigationNoteListening, error) {
+	var out []NavigationNoteListening
+	for _, v := range statements {
+		v.PlayerTarget = navigationResolvePlayer(r, part, v.Player)
+		if _, err := stateReserveTransient(r.ctx, r.s, v); err != nil {
+			return nil, err
+		}
+		out = append(out, stateClone(v))
+	}
+	return out, r.err
 }

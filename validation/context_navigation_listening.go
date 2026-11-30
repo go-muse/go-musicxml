@@ -56,6 +56,16 @@ func navigationListeningBindingSpecs() []contextBindingSpec {
 }
 
 func navigationReadListening(r *contextReader, n *factNode, part Evidence[NodeRef]) ([]NavigationListeningStatement, error) {
+	statements, err := navigationListeningStatements(r, n)
+	if err != nil {
+		return nil, err
+	}
+	return navigationResolveListening(r, part, statements)
+}
+
+// navigationListeningStatements reads n's listening statements, their
+// players not yet resolved against a part.
+func navigationListeningStatements(r *contextReader, n *factNode) ([]NavigationListeningStatement, error) {
 	var out []NavigationListeningStatement
 	for _, ch := range n.children {
 		kind := NavigationListeningKind("")
@@ -76,7 +86,6 @@ func navigationReadListening(r *contextReader, n *factNode, part Evidence[NodeRe
 			continue
 		}
 		v := NavigationListeningStatement{Source: NodeRef{r.s.documentID, ch.header.ID}, Kind: kind, Player: stateText(r.attribute(ch, playerRole)), Type: stateText(r.attribute(ch, typeRole)), TimeOnly: stateText(r.attribute(ch, timeRole)), Latency: Evidence[Decimal]{State: EvidenceAbsent}, Value: Evidence[string]{State: EvidenceAbsent}, Active: stateUnknown[bool]("navigation-pass-domain-unavailable")}
-		v.PlayerTarget = navigationResolvePlayer(r, part, v.Player)
 		if v.TimeOnly.State == EvidenceAbsent {
 			v.Active = navigationKnownBool(true)
 		}
@@ -85,6 +94,17 @@ func navigationReadListening(r *contextReader, n *factNode, part Evidence[NodeRe
 		} else {
 			v.Value = stateText(r.scalar(ch))
 		}
+		out = append(out, v)
+	}
+	return out, r.err
+}
+
+// navigationResolveListening resolves the statements' players against part
+// and admits each statement for the evaluation that builds it.
+func navigationResolveListening(r *contextReader, part Evidence[NodeRef], statements []NavigationListeningStatement) ([]NavigationListeningStatement, error) {
+	var out []NavigationListeningStatement
+	for _, v := range statements {
+		v.PlayerTarget = navigationResolvePlayer(r, part, v.Player)
 		if _, err := stateReserveTransient(r.ctx, r.s, v); err != nil {
 			return nil, err
 		}

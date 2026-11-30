@@ -102,6 +102,16 @@ var (
 	// search ended: no reason when Finish adopted it, otherwise the
 	// assumption that failed, with the number of windows searched.
 	validationSetWindowRepeatsObserver = validationlink.Hook[func(func(string, int)) func(string, int)]("Session.SetWindowRepeatsObserver")
+	// validationSetWindowNavigationOff disables only what windows keep for
+	// the navigation provider.
+	validationSetWindowNavigationOff = validationlink.Hook[func(bool) bool]("Session.SetWindowNavigationOff")
+	// validationSetWindowNavigationTamper breaks one assumption of what
+	// windows keep for the navigation provider.
+	validationSetWindowNavigationTamper = validationlink.Hook[func(string) string]("Session.SetWindowNavigationTamper")
+	// validationSetWindowNavigationObserver reports how that work ended: no
+	// reason when Finish adopted it, otherwise the assumption that failed,
+	// with the number of windows read.
+	validationSetWindowNavigationObserver = validationlink.Hook[func(func(string, int)) func(string, int)]("Session.SetWindowNavigationObserver")
 	// validationObserveFindingKeyOrder is a test observation point only.
 	validationObserveFindingKeyOrder                 = validationlink.Hook[func(func(bool, int))]("Report.SetFindingKeyObserver")
 	validationShareDictionarySet                     = validationlink.Hook[func(context.Context, *validation.DictionarySet, *validation.Account) (*validation.DictionarySet, error)]("ShareDictionarySet")

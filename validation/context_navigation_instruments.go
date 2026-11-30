@@ -146,7 +146,10 @@ func navigationInstrumentRaw(source NodeRef, id Evidence[NodeRef], value Evidenc
 	return out
 }
 
-func navigationSoundOwner(ctx context.Context, s *Session, timeline *timelineService, id NodeID) (NodeID, error) {
+func navigationSoundOwner(ctx context.Context, s *Session, timeline *timelineService, id NodeID, k *windowNavigation) (NodeID, error) {
+	if k != nil && k.ranges.contains(id) {
+		return k.soundOwner(ctx, s, timeline, id)
+	}
 	for id != 0 {
 		if err := s.step(ctx, 1); err != nil {
 			return 0, err
@@ -170,6 +173,13 @@ type navigationInstrumentIndex struct {
 }
 
 func navigationBuildInstrumentIndex(ctx context.Context, s *Session, timeline *timelineService) (*navigationInstrumentIndex, error) {
+	return navigationBuildWindowInstrumentIndex(ctx, s, timeline, nil)
+}
+
+// navigationBuildWindowInstrumentIndex finds the sound of a window's node
+// from what the window kept of it; k is nil when no window's work is
+// adopted.
+func navigationBuildWindowInstrumentIndex(ctx context.Context, s *Session, timeline *timelineService, k *windowNavigation) (*navigationInstrumentIndex, error) {
 	count := int64(0)
 	for _, n := range []int{len(timeline.State.Definitions), len(timeline.State.UnresolvedInstrumentChanges), len(timeline.State.MIDI), len(timeline.State.MIDIDevices)} {
 		var err error
@@ -217,7 +227,7 @@ func navigationBuildInstrumentIndex(ctx context.Context, s *Session, timeline *t
 			out.initial[part] = append(out.initial[part], u)
 			return nil
 		}
-		owner, err := navigationSoundOwner(ctx, s, timeline, u.Source.Node)
+		owner, err := navigationSoundOwner(ctx, s, timeline, u.Source.Node, k)
 		if err != nil {
 			return err
 		}
