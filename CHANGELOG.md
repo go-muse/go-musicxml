@@ -7,9 +7,15 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-11-30
+
 ### Changed
 
 - **Go 1.27.4.** The module now requires Go 1.27.4 (was 1.27.1).
+
+### Fixed
+
+- **API.md** described the v0.1 release line; it now describes v0.2.
 
 ## [0.2.1] - 2026-11-29
 
@@ -1281,7 +1287,8 @@ The option types `DictionaryAssessmentOptions`,
 - The MXL fuzz target includes the realistic compressed corpus fixture and
   accepts inputs up to 64 KiB.
 
-[Unreleased]: https://github.com/go-muse/musicxml/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/go-muse/musicxml/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/go-muse/musicxml/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/go-muse/musicxml/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/go-muse/musicxml/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/go-muse/musicxml/releases/tag/v0.1.0
