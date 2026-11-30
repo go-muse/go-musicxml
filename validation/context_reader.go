@@ -20,9 +20,14 @@ type contextReader struct {
 	attributeIntern map[contextAttributeInternKey]*contextAttributeTable
 	elementCache    map[DeclarationID][]contextRole
 	ownerCache      map[ComponentID]*contextAttributeTable
-	// sealed, when set, is the spans provider whose windows this reader must
-	// not read again: Finish has only what the windows kept.
-	sealed *windowSpans
+	// sealed, when set, is the provider whose windows this reader must not
+	// read again: Finish has only what the windows kept.
+	sealed windowSealer
+}
+
+// windowSealer is a provider whose closed windows Finish must not read.
+type windowSealer interface {
+	sealedRead(s *Session, id NodeID)
 }
 
 // seal notes a read of n; a read of a window's node by a sealed reader is a

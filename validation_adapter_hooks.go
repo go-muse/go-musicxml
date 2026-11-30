@@ -93,6 +93,15 @@ var (
 	// validationSetWindowSpansObserver reports how windowed spans work ended:
 	// with no reason when Finish adopted it, else the assumption that failed.
 	validationSetWindowSpansObserver = validationlink.Hook[func(func(string, int)) func(string, int)]("Session.SetWindowSpansObserver")
+	// validationSetWindowRepeatsOff disables only the windows' repeat search.
+	validationSetWindowRepeatsOff = validationlink.Hook[func(bool) bool]("Session.SetWindowRepeatsOff")
+	// validationSetWindowRepeatsTamper breaks one assumption of the windows'
+	// repeat search.
+	validationSetWindowRepeatsTamper = validationlink.Hook[func(string) string]("Session.SetWindowRepeatsTamper")
+	// validationSetWindowRepeatsObserver reports how the windows' repeat
+	// search ended: no reason when Finish adopted it, otherwise the
+	// assumption that failed, with the number of windows searched.
+	validationSetWindowRepeatsObserver = validationlink.Hook[func(func(string, int)) func(string, int)]("Session.SetWindowRepeatsObserver")
 	// validationObserveFindingKeyOrder is a test observation point only.
 	validationObserveFindingKeyOrder                 = validationlink.Hook[func(func(bool, int))]("Report.SetFindingKeyObserver")
 	validationShareDictionarySet                     = validationlink.Hook[func(context.Context, *validation.DictionarySet, *validation.Account) (*validation.DictionarySet, error)]("ShareDictionarySet")

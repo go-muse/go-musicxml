@@ -237,10 +237,14 @@ type Session struct {
 	// spans is the spans provider's provisional work; spansStash is set while
 	// it publishes provisionally, and windowsClosed counts the windows it
 	// had to read.
-	spansIndexed            bool
-	spans                   *windowSpans
-	spansStash              *windowSpans
-	spansContract           error
+	spansIndexed  bool
+	spans         *windowSpans
+	spansStash    *windowSpans
+	spansContract error
+	// repeats is the repeats provider's search of the windows.
+	repeatsIndexed          bool
+	repeats                 *windowRepeats
+	repeatsContract         error
 	windowsClosed           int
 	speculations            map[RuleKey]*timelineSpeculation
 	speculationKeys         []RuleKey
@@ -970,6 +974,8 @@ func (s *Session) finishWithOwnership(ctx context.Context, end Completion, snaps
 	addCause(s.performanceContract)
 	s.dropWindowSpans("unsettled")
 	addCause(s.spansContract)
+	s.dropWindowRepeats("unsettled")
+	addCause(s.repeatsContract)
 	if finishObserver != nil {
 		finishObserver("finished", s.account)
 	}

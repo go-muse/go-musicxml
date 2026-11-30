@@ -378,10 +378,24 @@ func evaluateContextRepeats(ctx context.Context, s *Session, n *factNode, key Ru
 		return Decision{}, false, err
 	}
 	result := &contextRepeatService{ByNode: make(map[NodeID]int)}
-	r := &contextReader{ctx: ctx, s: s, b: p.Bindings}
+	// When windows found no repeat and none lies outside them, the provider
+	// has no record and reads no node of a window again: its reader is
+	// sealed against them.
+	sealed, err := s.adoptWindowRepeats(ctx, key, p)
+	if err != nil {
+		return Decision{}, false, err
+	}
+	sequence := s.sequence
+	if sealed != nil {
+		sequence = nil
+		if windowRepeatsTamper == "sealed" {
+			sequence = s.sequence
+		}
+	}
+	r := &contextReader{ctx: ctx, s: s, b: p.Bindings, sealed: sealed}
 	meterRoster := &contextRepeatMeterRoster{}
 	defer meterRoster.close()
-	for _, id := range s.sequence {
+	for _, id := range sequence {
 		node := s.node(id)
 		kind := RepeatStyleKind("")
 		typeRole, slashRole, dotsRole, displayRole, dotRole, exceptRole := contextRole(""), contextRole(""), contextRole(""), contextRole(""), contextRole(""), contextRole("")
@@ -465,6 +479,9 @@ func evaluateContextRepeats(ctx context.Context, s *Session, n *factNode, key Ru
 		}
 		result.ByNode[id] = len(result.Records)
 		result.Records = append(result.Records, contextRepeatRecord{source: NodeRef{s.documentID, id}, position: fact.Position, value: value})
+	}
+	if sealed != nil {
+		s.windowRepeatsAdopted()
 	}
 	if err = contextRepeatPairRanges(ctx, s, timeline, result.Records); err != nil {
 		return Decision{}, false, err
