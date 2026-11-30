@@ -21,7 +21,7 @@ race detection.
 
 ## Requirements
 
-- Go 1.27 or later
+- Go 1.27.4 or later
 - MusicXML 4.0 input for schema validation
 
 ## Installation
