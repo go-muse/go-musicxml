@@ -7,6 +7,10 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Changed
+
+- **Go 1.27.4.** The module now requires Go 1.27.4 (was 1.27.1).
+
 ## [0.2.1] - 2026-11-29
 
 The library is unchanged from 0.2.0, whose changes are listed below. The
